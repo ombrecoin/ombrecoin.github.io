@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Development Journey &mdash; Ombre &ldquo;Phoenix&rdquo; v2.0.0 | ombre.cash</title>
-  <meta name="description" content="Engineering devlog of Ombre Phoenix v2.0.0 from clean Monero baseline through v0.18.5.5 update, portable static musl Linux builds, and legacy 1.5.0 safety fixes.">
+  <meta name="description" content="Engineering devlog of Ombre Phoenix v2.0.0 from clean Monero baseline through v0.18.5.5 update, zero dev fund, pre-2026 Telegram cutoff, portable static musl Linux builds, and legacy 1.5.0 safety fixes.">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="images/favicon-32x32.png" type="image/png" sizes="32x32">
   <link rel="icon" href="images/favicon-16x16.png" type="image/png" sizes="16x16">
@@ -47,7 +47,7 @@
         <a href="index.html">Home</a>
         <a href="devlog.html" aria-current="page">Devlog</a>
         <a href="migration.html">Legacy 1.5 &amp; Snapshot</a>
-        <a href="docs.html">Docs, Build &amp; Swaps</a>
+        <a href="docs.html">Docs, Emission &amp; Build</a>
         <a href="roadmap.html">Roadmap &amp; Links</a>
       </nav>
 
@@ -66,17 +66,17 @@
     <article id="phase-3-update" class="devlog-entry">
       <div class="entry-meta">
         <span class="badge badge-done">Phase 3 Finalization</span>
-        <span>Monero v0.18.5.5 Update, Static musl Releases &amp; October 2026 Snapshot</span>
+        <span>Monero v0.18.5.5 Update, Static musl Releases, Pre-2026 Cutoff &amp; Emission Tools</span>
       </div>
-      <h2>Upgrading to Monero v0.18.5.5 and Building Portable Static Linux Releases</h2>
+      <h2>Upgrading to Monero v0.18.5.5, Finalizing Eligibility &amp; Building Portable Static Releases</h2>
       <p>
         Closing out Phase 3, Ombre integrated the latest <strong>Monero <code>v0.18.5.5</code></strong> fixes (including the alt-chain timestamp fix, canonical Ed25519 decoding, and P2P/wallet updates) onto our clean <code>main</code> branch hosted on <a href="https://sourceforge.net/p/ombre/code/">SourceForge</a>.
       </p>
       <p>
-        We also finalized a reproducible, self-contained <strong>Bootlin <code>musl</code> static release pipeline</strong> that compiles all 14 <code>x86_64</code> binaries with zero <code>PT_INTERP</code> dynamic-loader dependencies (peaking near <code>6 GB</code> RAM at <code>JOBS=4</code>), enabling a single release archive to run across roughly a decade of Linux distributions with kernel 4.9+. See the complete guide in <a href="docs.html#static-linux-build">Documentation</a>.
+        We also finalized a reproducible, self-contained <strong>Bootlin <code>musl</code> static release pipeline</strong> that compiles all 14 <code>x86_64</code> binaries with zero <code>PT_INTERP</code> dynamic-loader dependencies (peaking near <code>6 GB</code> RAM at <code>JOBS=4</code>), enabling a single release archive to run across roughly a decade of Linux distributions with kernel 4.9+. See the complete guide, multi-century emission chart, and interactive Google Sheets formula in <a href="docs.html#emission">Documentation</a>.
       </p>
       <p>
-        In parallel, we published the mid-October 2026 legacy 1.5 blockchain snapshot at block height <code>3,079,572</code> (SHA-256 <code>7a096793f5d0a6ff2d3da93b20f2e16e1e41dd7f96612d3b3aae568939c2fe01</code>) and established clear <a href="migration.html#eligibility">claim eligibility criteria</a> to protect community holders from the tens of millions of legacy coins trapped in the September 2025 TradeOgre seizure.
+        In parallel, we published the mid-October 2026 legacy 1.5 blockchain snapshot at block height <code>3,079,572</code> (SHA-256 <code>7a096793f5d0a6ff2d3da93b20f2e16e1e41dd7f96612d3b3aae568939c2fe01</code>), extracted the pre-2026 member list of the main Telegram group (closing eligibility to new joiners), and confirmed that <strong>no legacy development-fund addresses</strong> will be migrated and <strong>the project has no development fund anymore</strong>.
       </p>
     </article>
 
@@ -108,11 +108,11 @@
     <article id="phase-2" class="devlog-entry">
       <div class="entry-meta">
         <span class="badge badge-done">Phase 2 Complete</span>
-        <span>Protocol Identity, 0% Dev Fee, OmbreRX1 PoW &amp; Block 1 Claims</span>
+        <span>Protocol Identity, Zero Dev Fund, OmbreRX1 PoW &amp; Block 1 Claims</span>
       </div>
       <h2>Carving an Independent Protocol Identity and Zero Monero Leakage</h2>
       <ul>
-        <li><strong>Economics &amp; 0% Dev Tax:</strong> Configured <code>OMB</code> with 9 decimal places (<code>COIN = 10<sup>9</sup></code>), a <code>1,000,000,000 OMB</code> hard cap, emission formula <code>floor((10<sup>18</sup> - already_generated_coins) / 50,000,000)</code> with zero tail emission, a <code>60 s</code> block target, a strict 10-minute future-timestamp limit, and <strong>0% developer fee</strong>.</li>
+        <li><strong>Economics &amp; No Development Fund:</strong> Configured <code>OMB</code> with 9 decimal places (<code>COIN = 10<sup>9</sup></code>), a <code>1,000,000,000 OMB</code> hard cap, multi-century emission formula <code>floor((10<sup>18</sup> - already_generated_coins) / 50,000,000)</code> with zero tail emission, a <code>60 s</code> block target, a strict 10-minute future-timestamp limit, <strong>zero development fund (0% dev fee)</strong>, and full exclusion of legacy dev-fund addresses.</li>
         <li><strong>Domain-Separated PoW &amp; Network Isolation:</strong> Switched to RandomX v1 with Ombre&rsquo;s <code>&quot;OmbreRX1&quot;</code> Argon2 salt, removed all Monero seed nodes, checkpoints, MoneroPulse domains, update endpoints, and Ledger/Trezor dependencies, and assigned isolated ports (<code>19743/19744/19745</code> mainnet) and prefixes (<code>7/8/13</code> mainnet).</li>
         <li><strong>Early-Chain Stability &amp; Claims Consensus:</strong> Added launch-time and difficulty guards, a 4-day (<code>5,760</code>-block) <code>tx_sanity_check</code> median-offset grace period, and deterministic claims tooling (<code>utils/ombre/block1.py</code> and <code>utils/ombre/legacy.py</code>).</li>
       </ul>
@@ -125,19 +125,20 @@
       </div>
       <h2>Why Rebuild Ombre Cleanly on Modern Monero</h2>
       <p>
-        Patching the legacy CryptoNote 1.x codebase carried years of cryptographic, networking, and build debt. Phase 1 started from a clean fork of upstream Monero <code>v0.18.5.4</code> (&ldquo;Fluorine Fermi&rdquo;)&mdash;now updated to <strong><code>v0.18.5.5</code></strong>&mdash;so Ombre inherits CLSAG, Bulletproofs+, view tags, RandomX v1, Dandelion++, and Monero-compatible atomic swap primitives from block 1 without carrying legacy debt forward.
+        Patching the legacy CryptoNote 1.x codebase carried years of cryptographic, networking, and build debt. Phase 1 started from a clean fork of upstream Monero <code>v0.18.5.4</code> (&ldquo;Fluorine Fermi&rdquo;)&mdash;now updated to <strong><code>v0.18.5.5</code></strong>&mdash;so Ombre inherits CLSAG, Bulletproofs+, view tags, RandomX v1, Dandelion++, and Monero-compatible atomic swap primitives from block 1 without carrying legacy debt forward. Anyone can inspect the full history on SourceForge or ask their favorite AI assistant to audit every change.
       </p>
     </article>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div><strong>ombre.cash</strong> &mdash; Maintained by Ahmad Yoosofan (<a href="mailto:yoosofan@gmx.com">yoosofan@gmx.com</a>). Open-source experimental software provided &ldquo;AS IS&rdquo; under the 3-Clause BSD License; no financial advice. Static HTML/CSS/JS, zero trackers, zero CDNs, works without JS and over Tor.</div>
+      <div><strong>ombre.cash</strong> &mdash; Maintained by Ahmad Yoosofan (<a href="mailto:yoosofan@gmx.com">yoosofan@gmx.com</a>). No development fund (0% dev fee). Open-source experimental software provided &ldquo;AS IS&rdquo; under the 3-Clause BSD License; no financial advice. Static HTML/CSS/JS, zero trackers, zero CDNs, works without JS and over Tor.</div>
       <div class="footer-links">
         <a href="https://sourceforge.net/p/ombre/code/">SourceForge Code</a>
         <a href="https://t.me/joinchat/GS1FBBHCq6u-LdMIUoCjOw">Telegram Group</a>
         <a href="https://bitcointalk.org/index.php?topic=3063727.340">BitcoinTalk</a>
         <a href="migration.html">Legacy 1.5</a>
+        <a href="docs.html#emission">Emission</a>
         <a href="docs.html">Docs</a>
         <a href="roadmap.html">Roadmap</a>
       </div>

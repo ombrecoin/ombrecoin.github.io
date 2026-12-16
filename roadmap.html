@@ -47,7 +47,7 @@
         <a href="index.html">Home</a>
         <a href="devlog.html">Devlog</a>
         <a href="migration.html">Legacy 1.5 &amp; Snapshot</a>
-        <a href="docs.html">Docs, Build &amp; Swaps</a>
+        <a href="docs.html">Docs, Emission &amp; Build</a>
         <a href="roadmap.html" aria-current="page">Roadmap &amp; Links</a>
       </nav>
 
@@ -82,12 +82,12 @@
           <tr>
             <th scope="row">Phase 2</th>
             <td><span class="badge badge-done">Complete</span></td>
-            <td>Ombre chain identity, custom genesis, 9-decimal economics with <strong>0% dev fee</strong>, <code>&quot;OmbreRX1&quot;</code> PoW salt, launch-time &amp; difficulty guards, full Monero-service removal, <code>block1.py</code> claims consensus, and 4-day (<code>5,760</code>-block) <code>tx_sanity_check</code> grace period.</td>
+            <td>Ombre chain identity, custom genesis, 9-decimal multi-century economics with <strong>no development fund (0% dev fee)</strong> and full exclusion of legacy dev-fund addresses, <code>&quot;OmbreRX1&quot;</code> PoW salt, launch-time &amp; difficulty guards, full Monero-service removal, <code>block1.py</code> claims consensus, and 4-day (<code>5,760</code>-block) <code>tx_sanity_check</code> grace period.</td>
           </tr>
           <tr>
             <th scope="row">Phase 3</th>
             <td><span class="badge badge-done">Complete</span></td>
-            <td>Two-user isolated build/audit workflow, <code>tests/ombre/run-tests.py</code>, full pass across upstream suites (1,270 unit, 18 CTest, 175 core, 19 functional RPC) and 21 custom regression scripts (297 checks), two legacy 1.5.0 data-safety fixes, Monero <code>v0.18.5.5</code> update, and portable static <code>musl</code> Linux release build pipeline.</td>
+            <td>Two-user isolated build/audit workflow, <code>tests/ombre/run-tests.py</code>, full pass across upstream suites (1,270 unit, 18 CTest, 175 core, 19 functional RPC) and 21 custom regression scripts (297 checks), two legacy 1.5.0 data-safety fixes, Monero <code>v0.18.5.5</code> update, pre-2026 Telegram eligibility extraction, and portable static <code>musl</code> Linux release build pipeline.</td>
           </tr>
           <tr>
             <th scope="row">Phase 4</th>
@@ -97,7 +97,7 @@
           <tr>
             <th scope="row">Phase 5</th>
             <td><span class="badge badge-next">Planned</span></td>
-            <td><strong>Public Testnet &amp; Community Claims Audit</strong>: open verification of legacy 1.5 offline reserve proofs, public claims manifest review, and ecosystem stress testing.</td>
+            <td><strong>Public Testnet &amp; Community Claims Audit</strong>: open verification of legacy 1.5 offline reserve proofs (for eligible pre-2026 Telegram members), finalization of the Block 1 claims manifest and emission curve, and ecosystem stress testing.</td>
           </tr>
           <tr>
             <th scope="row">Phase 6</th>
@@ -110,7 +110,7 @@
 
     <h2 id="downloads">Downloads &amp; Checksum Verification</h2>
     <div class="callout">
-      <p><strong>Pre-Release Status:</strong> Official checksummed <code>v2.0.0</code> binaries will be published starting with the Phase 5 Public Testnet release. In the meantime, legacy 1.5 holders can download the <a href="migration.html#snapshot">October 2026 blockchain snapshot</a> and legacy 1.5 binaries from the <a href="https://github.com/ombre-project/ombre/releases">old GitHub releases</a>, or build <code>v2.0.0</code> from source using the <a href="docs.html#static-linux-build">Static Linux Release Build Guide</a>.</p>
+      <p><strong>Pre-Release Status:</strong> Official checksummed <code>v2.0.0</code> binaries will be published starting with the Phase 5 Public Testnet release. In the meantime, eligible pre-2026 legacy 1.5 holders can download the <a href="migration.html#snapshot">October 2026 blockchain snapshot</a> and legacy 1.5 binaries from the <a href="https://github.com/ombre-project/ombre/releases">old GitHub releases</a>, or anyone can build <code>v2.0.0</code> from source using the <a href="docs.html#static-linux-build">Static Linux Release Build Guide</a> (and verify the code independently with their favorite AI tool).</p>
     </div>
 
     <pre data-lang="bash"><code># Verify signed release manifests when binaries are published
@@ -132,7 +132,7 @@ sha256sum -c --ignore-missing SHA256SUMS</code></pre>
         <h3>Maintainer &amp; Direct Contact</h3>
         <ul>
           <li><strong>Lead Developer:</strong> Ahmad Yoosofan</li>
-          <li><strong>Direct Telegram (required for &ge; 70,000 OMB claims):</strong> <a href="https://t.me/yoosofan">@yoosofan</a></li>
+          <li><strong>Direct Telegram (required for eligible &ge; 70,000 OMB claims):</strong> <a href="https://t.me/yoosofan">@yoosofan</a></li>
           <li><strong>Public Email:</strong> <a href="mailto:yoosofan@gmx.com">yoosofan@gmx.com</a></li>
           <li><strong>GitHub:</strong> <a href="https://github.com/yoosofan">github.com/yoosofan</a></li>
           <li><strong>SourceForge:</strong> <a href="https://sourceforge.net/u/yoosofan/">sourceforge.net/u/yoosofan</a></li>
@@ -142,7 +142,7 @@ sha256sum -c --ignore-missing SHA256SUMS</code></pre>
       <article class="card">
         <h3>Community &amp; Market Trackers</h3>
         <ul>
-          <li><strong>Main Ombre Telegram Group:</strong> <a href="https://t.me/joinchat/GS1FBBHCq6u-LdMIUoCjOw">Join Telegram Chat</a> <span class="muted">(community-owned; not owned by Ahmad Yoosofan)</span></li>
+          <li><strong>Main Ombre Telegram Group:</strong> <a href="https://t.me/joinchat/GS1FBBHCq6u-LdMIUoCjOw">Join Telegram Chat</a> <span class="muted">(community-owned; not owned by Ahmad Yoosofan; pre-2026 member list already extracted for migration)</span></li>
           <li><strong>BitcoinTalk Thread:</strong> <a href="https://bitcointalk.org/index.php?topic=3063727.340">bitcointalk.org (topic #3063727)</a></li>
           <li><strong>LiveCoinWatch:</strong> <a href="https://www.livecoinwatch.com/price/Ombre-OMB">livecoinwatch.com/price/Ombre-OMB</a></li>
           <li><strong>Coinranking:</strong> <a href="https://coinranking.com/coin/1T83QQfq5+ombre-omb">coinranking.com (OMB)</a></li>
@@ -153,12 +153,13 @@ sha256sum -c --ignore-missing SHA256SUMS</code></pre>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div><strong>ombre.cash</strong> &mdash; Maintained by Ahmad Yoosofan (<a href="mailto:yoosofan@gmx.com">yoosofan@gmx.com</a>). Open-source experimental software provided &ldquo;AS IS&rdquo; under the 3-Clause BSD License; no financial advice. Static HTML/CSS/JS, zero trackers, zero CDNs, works without JS and over Tor.</div>
+      <div><strong>ombre.cash</strong> &mdash; Maintained by Ahmad Yoosofan (<a href="mailto:yoosofan@gmx.com">yoosofan@gmx.com</a>). No development fund (0% dev fee). Open-source experimental software provided &ldquo;AS IS&rdquo; under the 3-Clause BSD License; no financial advice. Static HTML/CSS/JS, zero trackers, zero CDNs, works without JS and over Tor.</div>
       <div class="footer-links">
         <a href="https://sourceforge.net/p/ombre/code/">SourceForge Code</a>
         <a href="https://t.me/joinchat/GS1FBBHCq6u-LdMIUoCjOw">Telegram Group</a>
         <a href="https://bitcointalk.org/index.php?topic=3063727.340">BitcoinTalk</a>
         <a href="migration.html">Legacy 1.5</a>
+        <a href="docs.html#emission">Emission</a>
         <a href="docs.html">Docs</a>
       </div>
     </div>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Legacy 1.5 Migration, Eligibility &amp; Snapshot &mdash; Ombre v2.0.0 | ombre.cash</title>
-  <meta name="description" content="Legacy Ombre 1.5 claim eligibility rules, TradeOgre collapse context, offline Docker proof-of-reserve instructions, and October 2026 block 3079572 snapshot downloads.">
+  <meta name="description" content="Legacy Ombre 1.5 claim eligibility rules (pre-2026 extracted Telegram list), zero dev-fund guarantee, TradeOgre collapse context, offline Docker signing, and October 2026 block 3079572 snapshot.">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="images/favicon-32x32.png" type="image/png" sizes="32x32">
   <link rel="icon" href="images/favicon-16x16.png" type="image/png" sizes="16x16">
@@ -47,7 +47,7 @@
         <a href="index.html">Home</a>
         <a href="devlog.html">Devlog</a>
         <a href="migration.html" aria-current="page">Legacy 1.5 &amp; Snapshot</a>
-        <a href="docs.html">Docs, Build &amp; Swaps</a>
+        <a href="docs.html">Docs, Emission &amp; Build</a>
         <a href="roadmap.html">Roadmap &amp; Links</a>
       </nav>
 
@@ -65,11 +65,12 @@
 
     <div class="toc-bar">
       <strong>On this page:</strong>
-      <a href="#eligibility">1. Claim Eligibility Criteria</a>
-      <a href="#tradeogre">2. TradeOgre Collapse Context</a>
-      <a href="#snapshot">3. October 2026 Snapshot Download</a>
-      <a href="#safety">4. Legacy Data Protections</a>
-      <a href="#tools">5. legacy.py &amp; block1.py Verification</a>
+      <a href="#eligibility">1. Eligibility Criteria (Pre-2026 Cutoff)</a>
+      <a href="#no-dev-fund">2. No Development Fund Policy</a>
+      <a href="#tradeogre">3. TradeOgre Collapse Context</a>
+      <a href="#snapshot">4. October 2026 Snapshot Download</a>
+      <a href="#safety">5. Legacy Data Protections</a>
+      <a href="#tools">6. legacy.py &amp; block1.py Verification</a>
     </div>
 
     <div class="callout callout-warn">
@@ -77,40 +78,52 @@
     </div>
 
     <h2 id="eligibility">1. Eligibility Criteria for Legacy 1.5 User Funds</h2>
+    <div class="callout callout-danger">
+      <p><strong>Strict Pre-2026 Telegram Membership Cutoff (Member List Already Extracted):</strong></p>
+      <p>
+        Only users who were already members of the <a href="https://t.me/joinchat/GS1FBBHCq6u-LdMIUoCjOw">main Ombre Telegram group</a> <strong>before 2026</strong> are eligible for legacy 1.5 fund migration. <strong>The member list of the Telegram group has already been extracted; therefore, no new user joining after that snapshot will be considered eligible for migration.</strong>
+      </p>
+    </div>
+
     <p>
-      To protect legitimate self-custody Ombre holders and keep abandoned or exchange-seized supply out of the upgraded chain, every legacy 1.5 claim must satisfy the following rules:
+      To protect legitimate self-custody Ombre holders and keep abandoned or exchange-seized supply out of the upgraded chain, every legacy 1.5 claim must satisfy all applicable rules below:
     </p>
     <div class="grid">
       <article class="card">
-        <h3>Requirement 1: Main Telegram Membership</h3>
-        <p>Claimants must be a member of the <a href="https://t.me/joinchat/GS1FBBHCq6u-LdMIUoCjOw">main Ombre Telegram group</a> to be eligible to receive migrated funds. <em>Note: this community group is not owned by Ahmad Yoosofan; always verify official claim manifests against published SHA-256 hashes and SourceForge commits.</em></p>
+        <h3>Requirement 1: Pre-2026 Telegram Member</h3>
+        <p>Claimants must appear in the <strong>already-extracted pre-2026 member list</strong> of the <a href="https://t.me/joinchat/GS1FBBHCq6u-LdMIUoCjOw">main Ombre Telegram group</a>. No new Telegram accounts or late joiners are eligible. <em>Note: this community group is not owned by Ahmad Yoosofan; always verify official manifests against published SHA-256 hashes and SourceForge commits.</em></p>
       </article>
       <article class="card">
         <h3>Wallets Under 70,000 OMB</h3>
-        <p>Holders with balances <strong>strictly less than <code>70,000 OMB</code></strong> prove ownership completely <strong>offline</strong> by generating a signed reserve proof against the <a href="#snapshot">October 2026 snapshot</a> using the legacy Ombre 1.5 release from the <a href="https://github.com/ombre-project/ombre/releases">old GitHub releases</a> running inside an isolated <strong>Docker</strong> container.</p>
+        <p>Eligible holders with balances <strong>strictly less than <code>70,000 OMB</code></strong> prove ownership completely <strong>offline</strong> by generating a signed reserve proof against the <a href="#snapshot">October 2026 snapshot</a> using the legacy Ombre 1.5 release from the <a href="https://github.com/ombre-project/ombre/releases">old GitHub releases</a> running inside an isolated <strong>Docker</strong> container.</p>
       </article>
       <article class="card">
         <h3>Wallets With 70,000 OMB or More</h3>
-        <p>Holders with balances of <strong><code>70,000 OMB</code> or more</strong> must contact <strong>Ahmad Yoosofan</strong> (<a href="https://t.me/yoosofan">@yoosofan</a>) directly inside the <a href="https://t.me/joinchat/GS1FBBHCq6u-LdMIUoCjOw">main Ombre Telegram chat</a> for additional verification before their claim is included in the block 1 manifest.</p>
+        <p>Eligible holders with balances of <strong><code>70,000 OMB</code> or more</strong> must contact <strong>Ahmad Yoosofan</strong> (<a href="https://t.me/yoosofan">@yoosofan</a>) directly inside the <a href="https://t.me/joinchat/GS1FBBHCq6u-LdMIUoCjOw">main Ombre Telegram chat</a> for additional verification before their claim is included in the block 1 manifest.</p>
       </article>
     </div>
 
-    <p class="muted">
-      Notice: Legacy 1.x project development-fund addresses are excluded from block 1 claims. Every included claim is paid to the corresponding Ombre v2.0.0 address sharing the legacy address&rsquo;s keys, is listed publicly in the claims manifest and on-chain in Block 1, and unlocks after 60 blocks (spendable from Block 61). Inclusion in Block 1 is a voluntary open-source community migration rule, not custodial redemption or assumption of third-party exchange liabilities.
-    </p>
+    <h2 id="no-dev-fund">2. Zero Development Fund &amp; Exclusion of Legacy Dev-Fund Addresses</h2>
+    <div class="callout">
+      <ul>
+        <li><strong>No legacy development-fund migration:</strong> <strong>No development-fund addresses from the legacy 1.x blockchain will be included</strong> in the new Ombre 2.0 blockchain.</li>
+        <li><strong>No development fund anymore:</strong> The Ombre <code>v2.0.0</code> project <strong>does not have any development fund</strong> (0% dev fee). 100% of newly mined block rewards go directly to miners.</li>
+        <li><strong>Publicly auditable Block 1:</strong> Every included user claim is paid to the corresponding Ombre v2.0.0 address sharing the legacy address&rsquo;s keys, is listed publicly in the claims manifest and on-chain in Block 1, and unlocks after 60 blocks (spendable from Block 61). Inclusion in Block 1 is a voluntary open-source community migration rule, not custodial redemption or assumption of third-party exchange liabilities.</li>
+      </ul>
+    </div>
 
-    <h2 id="tradeogre">2. Why These Rules Exist: The Fall of TradeOgre</h2>
+    <h2 id="tradeogre">3. Why These Rules Exist: The Fall of TradeOgre</h2>
     <div class="callout callout-danger">
       <p><strong>Protecting Ombre&rsquo;s Future Supply From Exchange-Seized Coins:</strong></p>
       <p>
         For years, <strong>TradeOgre</strong>&mdash;a centralized, no-KYC cryptocurrency exchange operating since 2018&mdash;held <strong>tens of millions of legacy Ombre coins</strong> across user deposit and exchange wallets. In <strong>September 2025</strong>, TradeOgre was abruptly shut down and dismantled by Canada&rsquo;s Royal Canadian Mounted Police (RCMP), who seized over CAD $56 million (US $40 million+) in digital assets across the platform.
       </p>
       <p>
-        Blindly migrating tens of millions of coins sitting in seized, compromised, or unreachable exchange wallets would pose a severe danger to the future of Ombre <code>v2.0.0</code>: anyone gaining control of those legacy exchange wallets could dump tens of millions of OMB onto any future exchange, crushing market liquidity and harming genuine self-custody holders and miners. Requiring Telegram community membership, offline proof-of-reserve signing for balances under <code>70,000 OMB</code>, and direct review by Ahmad Yoosofan for balances of <code>70,000 OMB</code> or more helps legitimate community members recover their balances while preventing exchange-trapped and seized supply from being dumped on the upgraded network.
+        Blindly migrating tens of millions of coins sitting in seized, compromised, or unreachable exchange wallets would pose a severe danger to the future of Ombre <code>v2.0.0</code>: anyone gaining control of those legacy exchange wallets could dump tens of millions of OMB onto any future exchange, crushing market liquidity and harming genuine self-custody holders and miners. Enforcing the already-extracted pre-2026 Telegram member list, offline proof-of-reserve signing for balances under <code>70,000 OMB</code>, and direct review by Ahmad Yoosofan for balances of <code>70,000 OMB</code> or more helps legitimate community members recover their funds while preventing exchange-trapped and seized supply from being dumped on the upgraded network.
       </p>
     </div>
 
-    <h2 id="snapshot">3. Legacy Ombre 1.5 Blockchain Snapshot (Mid-October 2026)</h2>
+    <h2 id="snapshot">4. Legacy Ombre 1.5 Blockchain Snapshot (Mid-October 2026)</h2>
     <p>
       To sign your proof of reserve offline without relying on legacy peer-to-peer nodes, use the frozen legacy 1.5 blockchain snapshot captured in <strong>mid-October 2026</strong> at block height <code>3,079,572</code>:
     </p>
@@ -164,7 +177,7 @@
       </p>
     </details>
 
-    <h2 id="safety">4. Built-In Legacy Data Protections in Ombre v2.0.0</h2>
+    <h2 id="safety">5. Built-In Legacy Data Protections in Ombre v2.0.0</h2>
     <p>
       Tested directly against real legacy Ombre <code>1.5.0</code> databases and wallets during Phase 3, both the new daemon and wallet enforce non-destructive refusal rules:
     </p>
@@ -179,9 +192,9 @@
       </article>
     </div>
 
-    <h2 id="tools">5. Address Conversion &amp; Deterministic Block 1 Audit (<code>legacy.py</code> &amp; <code>block1.py</code>)</h2>
+    <h2 id="tools">6. Address Conversion &amp; Deterministic Block 1 Audit (<code>legacy.py</code> &amp; <code>block1.py</code>)</h2>
     <p>
-      Both audit scripts ship in the <a href="https://sourceforge.net/p/ombre/code/">SourceForge repository</a> and use only the Python 3.15+ standard library (zero third-party packages):
+      Both audit scripts ship in the <a href="https://sourceforge.net/p/ombre/code/">SourceForge repository</a> and use only the Python 3.15+ standard library (zero third-party packages). You can also paste either script into your favorite AI assistant to verify how it derives keys or hashes the manifest before running it offline:
     </p>
     <ul>
       <li><strong><code>utils/ombre/legacy.py</code>:</strong> Supports legacy <code>12</code>, <code>14</code>, <code>24</code>, <code>25</code>, and <code>26</code>-word seeds (<code>kurz</code> and <code>long</code>, all 12 word lists) and legacy main addresses (<code>cash...</code>, <code>Shade...</code>, <code>Shad3...</code>). Run <code>legacy.py seed</code> strictly <strong>offline</strong>&mdash;for legacy 14-word seeds, it prints raw private spend and view keys for <code>ombre-wallet-cli --generate-from-keys</code>.</li>
@@ -203,11 +216,12 @@ python3.15 utils/ombre/block1.py hash --network mainnet --manifest &lt;manifest.
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div><strong>ombre.cash</strong> &mdash; Maintained by Ahmad Yoosofan (<a href="mailto:yoosofan@gmx.com">yoosofan@gmx.com</a>). Open-source experimental software provided &ldquo;AS IS&rdquo; under the 3-Clause BSD License; no financial advice. Static HTML/CSS/JS, zero trackers, zero CDNs, works without JS and over Tor.</div>
+      <div><strong>ombre.cash</strong> &mdash; Maintained by Ahmad Yoosofan (<a href="mailto:yoosofan@gmx.com">yoosofan@gmx.com</a>). No development fund (0% dev fee). Open-source experimental software provided &ldquo;AS IS&rdquo; under the 3-Clause BSD License; no financial advice. Static HTML/CSS/JS, zero trackers, zero CDNs, works without JS and over Tor.</div>
       <div class="footer-links">
         <a href="https://sourceforge.net/p/ombre/code/">SourceForge Code</a>
         <a href="https://t.me/joinchat/GS1FBBHCq6u-LdMIUoCjOw">Telegram Group</a>
         <a href="https://bitcointalk.org/index.php?topic=3063727.340">BitcoinTalk</a>
+        <a href="docs.html#emission">Emission</a>
         <a href="docs.html">Docs</a>
         <a href="roadmap.html">Roadmap</a>
       </div>

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Documentation, Static Linux Build &amp; Atomic Swaps &mdash; Ombre v2.0.0 | ombre.cash</title>
-  <meta name="description" content="Complete technical specifications, portable static musl Linux release build manual, node & solo-mining guide, and decentralized Monero-compatible atomic swaps for Ombre Phoenix v2.0.0.">
+  <title>Documentation, Emission, Static Build &amp; Atomic Swaps &mdash; Ombre v2.0.0 | ombre.cash</title>
+  <meta name="description" content="Complete technical specifications, multi-century emission chart and Google Sheets formula, portable static musl Linux release build manual, AI code verification, node guide, and atomic swaps for Ombre Phoenix v2.0.0.">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="images/favicon-32x32.png" type="image/png" sizes="32x32">
   <link rel="icon" href="images/favicon-16x16.png" type="image/png" sizes="16x16">
@@ -47,7 +47,7 @@
         <a href="index.html">Home</a>
         <a href="devlog.html">Devlog</a>
         <a href="migration.html">Legacy 1.5 &amp; Snapshot</a>
-        <a href="docs.html" aria-current="page">Docs, Build &amp; Swaps</a>
+        <a href="docs.html" aria-current="page">Docs, Emission &amp; Build</a>
         <a href="roadmap.html">Roadmap &amp; Links</a>
       </nav>
 
@@ -58,20 +58,22 @@
   </header>
 
   <main id="main-content" class="container">
-    <h1>Technical Documentation, Build Guide &amp; Atomic Swaps</h1>
+    <h1>Technical Documentation, Emission, Build Guide &amp; Atomic Swaps</h1>
     <p class="lead">
-      Verified protocol constants, portable static Linux release build manual (targeting ~10 years of <code>x86_64</code> Linux distributions), node and solo-mining reference, and decentralized atomic swap guidance for Ombre &ldquo;Phoenix&rdquo; <code>v2.0.0</code>.
+      Verified protocol constants, multi-century emission schedule with copyable Google Sheets/Excel/Calc formulas, independent AI-assisted code verification, portable static Linux release build manual (targeting ~10 years of <code>x86_64</code> Linux distributions), node &amp; solo-mining reference, and decentralized atomic swaps for Ombre &ldquo;Phoenix&rdquo; <code>v2.0.0</code>.
     </p>
 
     <div class="toc-bar">
       <strong>Sections:</strong>
       <a href="#specs">1. Protocol Specs</a>
-      <a href="#ports">2. Ports &amp; Prefixes</a>
-      <a href="#binaries">3. Binaries &amp; Env Vars</a>
-      <a href="#static-linux-build">4. Portable Static Linux Release Build</a>
-      <a href="#running">5. Running a Node &amp; Solo Mining</a>
-      <a href="#atomic-swaps">6. Decentralized Atomic Swaps</a>
-      <a href="#repos">7. Repositories</a>
+      <a href="#emission">2. Emission Curve, Centuries Table &amp; Spreadsheet Formula</a>
+      <a href="#ports">3. Ports &amp; Prefixes</a>
+      <a href="#binaries">4. Binaries &amp; Env Vars</a>
+      <a href="#static-linux-build">5. Portable Static Linux Release Build</a>
+      <a href="#running">6. Running a Node &amp; Solo Mining</a>
+      <a href="#atomic-swaps">7. Decentralized Atomic Swaps</a>
+      <a href="#ai-verify">8. Verify Code With Your Favorite AI</a>
+      <a href="#repos">9. Repositories</a>
     </div>
 
     <h2 id="specs">1. Core Protocol Specifications</h2>
@@ -105,8 +107,8 @@
             <td><code>floor((10<sup>18</sup> - already_generated_coins) / 50,000,000)</code>; Genesis Block 0 pays <code>20 OMB</code>; smooth exponential decay (~65.94-year mining half-life); <strong>zero tail emission</strong></td>
           </tr>
           <tr>
-            <th scope="row">Developer Fee / Tax</th>
-            <td><strong>0%</strong> (100% of mined block rewards go to miners; legacy 1.x dev-fund addresses excluded from Block 1 claims)</td>
+            <th scope="row">Development Fund / Dev Fee</th>
+            <td><strong>None (0% dev fee)</strong> &mdash; the project no longer has any development fund, 100% of mined rewards go to miners, and <strong>no legacy 1.x development-fund addresses are included</strong> in Block 1</td>
           </tr>
           <tr>
             <th scope="row">Block Target &amp; Future Limit</th>
@@ -136,7 +138,233 @@
       </table>
     </div>
 
-    <h2 id="ports">2. Network Ports &amp; Address Prefixes</h2>
+    <h2 id="emission">2. Multi-Century Emission Schedule &amp; Interactive Spreadsheet Formula</h2>
+    <p>
+      Ombre&rsquo;s emission formula is designed to run smoothly for <strong>centuries</strong> with no abrupt halving shocks:
+    </p>
+    <pre data-lang="text"><code>Block 0 (Genesis):       20 OMB
+Block 1 (Legacy Claims): A_1 (verified eligible legacy 1.5 balances only; zero legacy dev-fund addresses)
+Block n &gt;= 2 (Mining):   R(n) = floor( (10^18 - already_generated_coins) / 50,000,000 )  [atomic units]</code></pre>
+
+    <div class="callout callout-warn">
+      <p><strong>Illustrative Estimate Only (100M Migrated Funds):</strong> Because Block 1 claims (<code>A_1</code>) are counted inside <code>already_generated_coins</code>, they never inflate the <code>1,000,000,000 OMB</code> hard cap. <strong>The final emission curve will be finalized only after verified migrated legacy funds are locked.</strong> The chart and table below are an illustrative estimate assuming <code>100,000,000 OMB</code> migrated in Block 1. If the final migrated total is lower or higher, Block 2 starts at <code>floor((10<sup>18</sup> - 20&times;10<sup>9</sup> - A_1) / 50,000,000)</code> atomic units and all subsequent mined supply figures scale proportionally.</p>
+    </div>
+
+    <figure class="chart-figure">
+      <img src="images/emission.png" alt="Ombre Phoenix v2.0.0 multi-century emission chart showing circulating supply and block reward from year 0 to year 500 under an illustrative 100M OMB Block 1 assumption" width="1840" height="928">
+      <figcaption>
+        Ombre (<code>OMB</code>) 500-year emission curve under an illustrative <code>100,000,000 OMB</code> Block 1 migration (Block 2 reward: <code>17.999999600 OMB</code>; mining half-life: ~65.94 years; 0% dev fund; zero tail emission).
+      </figcaption>
+    </figure>
+
+    <div class="callout">
+      <p><strong>Built for Centuries &mdash; Why Joining Mining Sooner Matters:</strong></p>
+      <p>
+        With a smooth ~65.94-year mining half-life, Ombre continues issuing meaningful Proof-of-Work block rewards across decades and centuries so <strong>anyone can participate at any time</strong> to mine Ombre. At the same time, just like other Proof-of-Work coins, as more miners join over time network <strong>difficulty tends to increase</strong> and miner rewards are divided among more participants while base block rewards gradually taper&mdash;so <strong>joining Ombre mining sooner is generally better</strong> than waiting years later.
+      </p>
+    </div>
+
+    <h3>Years, Decades &amp; Centuries Emission Table (Illustrative <code>A_1 = 100,000,000 OMB</code>)</h3>
+    <p class="muted">
+      Calculated at <code>525,600</code> blocks/year (60-second block target, 365 days/year), including Genesis Block 0 (<code>20 OMB</code>) and an illustrative <code>100,000,000 OMB</code> Block 1. Block rewards are shown to 4 decimal places (exact Block 2 reward is <code>17.999999600 OMB</code>) and supply totals to the nearest whole <code>OMB</code>.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Year / Horizon</th>
+            <th scope="col" class="num">Block Height</th>
+            <th scope="col" class="num">Block Reward (OMB)</th>
+            <th scope="col" class="num">PoW Mined Supply (OMB)</th>
+            <th scope="col" class="num">Total Supply incl. Block 0 &amp; 1 (OMB)</th>
+            <th scope="col" class="num">% of 1B Cap</th>
+            <th scope="col" class="num">Remaining Supply (OMB)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>0 (Block 1&rarr;2)</strong> <span class="muted">(Launch)</span></td>
+            <td class="num"><code>1</code></td>
+            <td class="num">18.0000</td>
+            <td class="num">0</td>
+            <td class="num">100,000,020</td>
+            <td class="num">10.00%</td>
+            <td class="num">899,999,980</td>
+          </tr>
+          <tr>
+            <td>1 <span class="muted">(Year 1)</span></td>
+            <td class="num"><code>525,601</code></td>
+            <td class="num">17.8118</td>
+            <td class="num">9,411,248</td>
+            <td class="num">109,411,268</td>
+            <td class="num">10.94%</td>
+            <td class="num">890,588,732</td>
+          </tr>
+          <tr>
+            <td>2 <span class="muted">(Year 2)</span></td>
+            <td class="num"><code>1,051,201</code></td>
+            <td class="num">17.6255</td>
+            <td class="num">18,724,083</td>
+            <td class="num">118,724,103</td>
+            <td class="num">11.87%</td>
+            <td class="num">881,275,897</td>
+          </tr>
+          <tr>
+            <td>5 <span class="muted">(Year 5)</span></td>
+            <td class="num"><code>2,628,001</code></td>
+            <td class="num">17.0784</td>
+            <td class="num">46,082,347</td>
+            <td class="num">146,082,367</td>
+            <td class="num">14.61%</td>
+            <td class="num">853,917,633</td>
+          </tr>
+          <tr>
+            <td><strong>10</strong> <span class="muted">(1 Decade)</span></td>
+            <td class="num"><code>5,256,001</code></td>
+            <td class="num">16.2039</td>
+            <td class="num">89,805,158</td>
+            <td class="num">189,805,178</td>
+            <td class="num">18.98%</td>
+            <td class="num">810,194,822</td>
+          </tr>
+          <tr>
+            <td>20 <span class="muted">(2 Decades)</span></td>
+            <td class="num"><code>10,512,001</code></td>
+            <td class="num">14.5870</td>
+            <td class="num">170,649,241</td>
+            <td class="num">270,649,261</td>
+            <td class="num">27.06%</td>
+            <td class="num">729,350,739</td>
+          </tr>
+          <tr>
+            <td>30 <span class="muted">(3 Decades)</span></td>
+            <td class="num"><code>15,768,001</code></td>
+            <td class="num">13.1315</td>
+            <td class="num">243,426,419</td>
+            <td class="num">343,426,439</td>
+            <td class="num">34.34%</td>
+            <td class="num">656,573,561</td>
+          </tr>
+          <tr>
+            <td>50 <span class="muted">(Half-Century)</span></td>
+            <td class="num"><code>26,280,001</code></td>
+            <td class="num">10.6416</td>
+            <td class="num">367,919,511</td>
+            <td class="num">467,919,531</td>
+            <td class="num">46.79%</td>
+            <td class="num">532,080,469</td>
+          </tr>
+          <tr>
+            <td><strong>55.92</strong> <span class="muted">(50% of 1B Cap)</span></td>
+            <td class="num"><code>29,391,553</code></td>
+            <td class="num">9.9996</td>
+            <td class="num">400,022,181</td>
+            <td class="num">500,022,201</td>
+            <td class="num">50.00%</td>
+            <td class="num">499,977,799</td>
+          </tr>
+          <tr>
+            <td><strong>65.94</strong> <span class="muted">(Mining Half-Life)</span></td>
+            <td class="num"><code>34,658,065</code></td>
+            <td class="num">8.9999</td>
+            <td class="num">450,006,338</td>
+            <td class="num">550,006,358</td>
+            <td class="num">55.00%</td>
+            <td class="num">449,993,642</td>
+          </tr>
+          <tr>
+            <td><strong>100</strong> <span class="muted">(1 Century)</span></td>
+            <td class="num"><code>52,560,001</code></td>
+            <td class="num">6.2913</td>
+            <td class="num">585,433,722</td>
+            <td class="num">685,433,742</td>
+            <td class="num">68.54%</td>
+            <td class="num">314,566,258</td>
+          </tr>
+          <tr>
+            <td>150 <span class="muted">(1.5 Centuries)</span></td>
+            <td class="num"><code>78,840,001</code></td>
+            <td class="num">3.7194</td>
+            <td class="num">714,028,240</td>
+            <td class="num">814,028,260</td>
+            <td class="num">81.40%</td>
+            <td class="num">185,971,740</td>
+          </tr>
+          <tr>
+            <td><strong>200</strong> <span class="muted">(2 Centuries)</span></td>
+            <td class="num"><code>105,120,001</code></td>
+            <td class="num">2.1989</td>
+            <td class="num">790,053,388</td>
+            <td class="num">890,053,408</td>
+            <td class="num">89.01%</td>
+            <td class="num">109,946,592</td>
+          </tr>
+          <tr>
+            <td><strong>300</strong> <span class="muted">(3 Centuries)</span></td>
+            <td class="num"><code>157,680,001</code></td>
+            <td class="num">0.7686</td>
+            <td class="num">861,571,659</td>
+            <td class="num">961,571,679</td>
+            <td class="num">96.16%</td>
+            <td class="num">38,428,321</td>
+          </tr>
+          <tr>
+            <td><strong>400</strong> <span class="muted">(4 Centuries)</span></td>
+            <td class="num"><code>210,240,001</code></td>
+            <td class="num">0.2686</td>
+            <td class="num">886,568,587</td>
+            <td class="num">986,568,607</td>
+            <td class="num">98.66%</td>
+            <td class="num">13,431,393</td>
+          </tr>
+          <tr>
+            <td><strong>500</strong> <span class="muted">(5 Centuries)</span></td>
+            <td class="num"><code>262,800,001</code></td>
+            <td class="num">0.0939</td>
+            <td class="num">895,305,466</td>
+            <td class="num">995,305,486</td>
+            <td class="num">99.53%</td>
+            <td class="num">4,694,514</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="spreadsheet-formula">Model Any Migrated Amount in Google Sheets, LibreOffice Calc, or Excel</h3>
+    <p>
+      Want to see the exact emission table and chart for <strong>any</strong> migrated fund amount (for example <code>25,000,000</code>, <code>50,000,000</code>, <code>100,000,000</code>, or <code>200,000,000 OMB</code>)? Click <strong>Copy</strong> on the tab-separated sheet below, paste directly into cell <strong><code>A1</code></strong> of a blank Google Sheet (or LibreOffice Calc / Excel worksheet), and edit cell <strong><code>B4</code></strong> (<em>Migrated Block 1 Funds</em>). Every year, decade, and century recalculates automatically:
+    </p>
+    <pre data-lang="tsv"><code>Parameter	Value	Notes
+Maximum Supply (OMB)	1000000000	1,000,000,000 OMB hard cap (zero tail emission)
+Genesis Block 0 (OMB)	20	Fixed Block 0 genesis reward
+Migrated Block 1 Funds (OMB)	100000000	EDIT THIS CELL to test any migrated amount
+Emission Divisor (D)	50000000	Consensus emission divisor
+Blocks per Year	525600	60-second blocks * 365 days
+
+Year	Block Height	Block Reward (OMB)	PoW Mined Supply (OMB)	Total Supply incl. Block 0 & 1 (OMB)	% of 1B Cap	Remaining Supply (OMB)
+0	=1+ROUND(A9*$B$6,0)	=INT((G9/$B$5)*1000000000)/1000000000	=E9-$B$3-$B$4	=$B$2-G9	=E9/$B$2	=($B$2-$B$3-$B$4)*(1-1/$B$5)^(B9-1)
+1	=1+ROUND(A10*$B$6,0)	=INT((G10/$B$5)*1000000000)/1000000000	=E10-$B$3-$B$4	=$B$2-G10	=E10/$B$2	=($B$2-$B$3-$B$4)*(1-1/$B$5)^(B10-1)
+2	=1+ROUND(A11*$B$6,0)	=INT((G11/$B$5)*1000000000)/1000000000	=E11-$B$3-$B$4	=$B$2-G11	=E11/$B$2	=($B$2-$B$3-$B$4)*(1-1/$B$5)^(B11-1)
+5	=1+ROUND(A12*$B$6,0)	=INT((G12/$B$5)*1000000000)/1000000000	=E12-$B$3-$B$4	=$B$2-G12	=E12/$B$2	=($B$2-$B$3-$B$4)*(1-1/$B$5)^(B12-1)
+10	=1+ROUND(A13*$B$6,0)	=INT((G13/$B$5)*1000000000)/1000000000	=E13-$B$3-$B$4	=$B$2-G13	=E13/$B$2	=($B$2-$B$3-$B$4)*(1-1/$B$5)^(B13-1)
+20	=1+ROUND(A14*$B$6,0)	=INT((G14/$B$5)*1000000000)/1000000000	=E14-$B$3-$B$4	=$B$2-G14	=E14/$B$2	=($B$2-$B$3-$B$4)*(1-1/$B$5)^(B14-1)
+30	=1+ROUND(A15*$B$6,0)	=INT((G15/$B$5)*1000000000)/1000000000	=E15-$B$3-$B$4	=$B$2-G15	=E15/$B$2	=($B$2-$B$3-$B$4)*(1-1/$B$5)^(B15-1)
+50	=1+ROUND(A16*$B$6,0)	=INT((G16/$B$5)*1000000000)/1000000000	=E16-$B$3-$B$4	=$B$2-G16	=E16/$B$2	=($B$2-$B$3-$B$4)*(1-1/$B$5)^(B16-1)
+55.92	=1+ROUND(A17*$B$6,0)	=INT((G17/$B$5)*1000000000)/1000000000	=E17-$B$3-$B$4	=$B$2-G17	=E17/$B$2	=($B$2-$B$3-$B$4)*(1-1/$B$5)^(B17-1)
+65.94	=1+ROUND(A18*$B$6,0)	=INT((G18/$B$5)*1000000000)/1000000000	=E18-$B$3-$B$4	=$B$2-G18	=E18/$B$2	=($B$2-$B$3-$B$4)*(1-1/$B$5)^(B18-1)
+100	=1+ROUND(A19*$B$6,0)	=INT((G19/$B$5)*1000000000)/1000000000	=E19-$B$3-$B$4	=$B$2-G19	=E19/$B$2	=($B$2-$B$3-$B$4)*(1-1/$B$5)^(B19-1)
+150	=1+ROUND(A20*$B$6,0)	=INT((G20/$B$5)*1000000000)/1000000000	=E20-$B$3-$B$4	=$B$2-G20	=E20/$B$2	=($B$2-$B$3-$B$4)*(1-1/$B$5)^(B20-1)
+200	=1+ROUND(A21*$B$6,0)	=INT((G21/$B$5)*1000000000)/1000000000	=E21-$B$3-$B$4	=$B$2-G21	=E21/$B$2	=($B$2-$B$3-$B$4)*(1-1/$B$5)^(B21-1)
+300	=1+ROUND(A22*$B$6,0)	=INT((G22/$B$5)*1000000000)/1000000000	=E22-$B$3-$B$4	=$B$2-G22	=E22/$B$2	=($B$2-$B$3-$B$4)*(1-1/$B$5)^(B22-1)
+400	=1+ROUND(A23*$B$6,0)	=INT((G23/$B$5)*1000000000)/1000000000	=E23-$B$3-$B$4	=$B$2-G23	=E23/$B$2	=($B$2-$B$3-$B$4)*(1-1/$B$5)^(B23-1)
+500	=1+ROUND(A24*$B$6,0)	=INT((G24/$B$5)*1000000000)/1000000000	=E24-$B$3-$B$4	=$B$2-G24	=E24/$B$2	=($B$2-$B$3-$B$4)*(1-1/$B$5)^(B24-1)</code></pre>
+    <ul>
+      <li><strong>Plot your own curve in Google Sheets:</strong> Format column <code>F</code> as <em>Percent</em>, select columns <code>A</code> (Year), <code>E</code> (Total Supply), and <code>C</code> (Block Reward), then choose <strong>Insert &rarr; Chart &rarr; Combo / Line chart</strong> (assign Block Reward to the right vertical axis).</li>
+      <li><strong>Locale tip:</strong> If your spreadsheet uses European locale settings (comma as decimal separator), replace the comma inside <code>ROUND(A9*$B$6,0)</code> with a semicolon: <code>ROUND(A9*$B$6;0)</code>.</li>
+      <li><strong>Why this formula matches consensus:</strong> For <code>D = 50,000,000</code>, the discrete recurrence <code>A(n) = A(n-1) + (M - A(n-1))/D</code> has exact closed-form remaining supply <code>(M - A_0 - A_1) * (1 - 1/D)^(Height - 1)</code>, and <code>INT((Remaining / D) * 10^9) / 10^9</code> truncates to Ombre&rsquo;s exact 9-decimal atomic precision.</li>
+    </ul>
+
+    <h2 id="ports">3. Network Ports &amp; Address Prefixes</h2>
     <div class="table-wrap">
       <table>
         <thead>
@@ -182,7 +410,7 @@
       </table>
     </div>
 
-    <h2 id="binaries">3. Binaries, Utilities &amp; Environment Variables</h2>
+    <h2 id="binaries">4. Binaries, Utilities &amp; Environment Variables</h2>
     <div class="grid-2">
       <div class="table-wrap">
         <table>
@@ -251,7 +479,7 @@
       </div>
     </div>
 
-    <h2 id="static-linux-build">4. Building Portable Static Linux Release Binaries (10-Year Distro Compatibility)</h2>
+    <h2 id="static-linux-build">5. Building Portable Static Linux Release Binaries (10-Year Distro Compatibility)</h2>
     <p>
       This self-contained manual builds <strong>100% statically linked <code>x86_64</code> Linux release binaries</strong> for Ombre &ldquo;Phoenix&rdquo; <code>v2.0.0</code> on a modern <strong>Debian 13 (&ldquo;Trixie&rdquo;) <code>x86_64</code></strong> host (or comparable recent Debian/Ubuntu system). Only Step 1 installs standard host build utilities via <code>apt</code>; Steps 2&ndash;8 keep the compiler toolchain, pinned static dependencies, object files, and release archive strictly inside the cloned <code>ombre/</code> directory. Deleting <code>ombre/</code> leaves the host clean.
     </p>
@@ -494,7 +722,7 @@ int main(){ std::cout &lt;&lt; "musl static OK\n"; return 0; }
       </ul>
     </details>
 
-    <h2 id="running">5. Running a Node, Wallet &amp; Solo Mining</h2>
+    <h2 id="running">6. Running a Node, Wallet &amp; Solo Mining</h2>
     <p class="muted">Mainnet commands below apply after the Phase 6 launch; add <code>--testnet</code> or <code>--stagenet</code> for test networks.</p>
     <ul>
       <li><strong>Clock accuracy:</strong> Keep NTP active (<code>systemd-timesyncd</code> or <code>chrony</code>). Ombre rejects blocks more than 10 minutes ahead of local time.</li>
@@ -511,7 +739,7 @@ int main(){ std::cout &lt;&lt; "musl static OK\n"; return 0; }
 # 3. Solo-mine directly with ombred (machines with 8 GB+ RAM; use a primary 2... address)
 OMBRE_RANDOMX_FULL_MEM=1 ./ombred   --start-mining &lt;YOUR_PRIMARY_OMBRE_ADDRESS&gt;   --mining-threads 4</code></pre>
 
-    <h2 id="atomic-swaps">6. Decentralized Atomic Swaps (Monero Atomic Swap Architecture)</h2>
+    <h2 id="atomic-swaps">7. Decentralized Atomic Swaps (Monero Atomic Swap Architecture)</h2>
     <p>
       Because centralized exchanges can delist privacy coins or collapse unexpectedly (as demonstrated by the 2025 TradeOgre seizure), Ombre <code>v2.0.0</code> is designed to interoperate with <strong>trustless peer-to-peer atomic swaps</strong> instead of relying on custodial intermediaries.
     </p>
@@ -542,7 +770,20 @@ OMBRE_RANDOMX_FULL_MEM=1 ./ombred   --start-mining &lt;YOUR_PRIMARY_OMBRE_ADDRES
       </ul>
     </div>
 
-    <h2 id="repos">7. Official Repositories &amp; References</h2>
+    <h2 id="ai-verify">8. Don&rsquo;t Trust Blindly &mdash; Verify the Code With Your Favorite AI</h2>
+    <div class="callout">
+      <p>
+        <strong>Independent Verification Is Easy Today:</strong> You no longer have to blindly accept whatever a developer, influencer, or technical expert claims. Because Ombre <code>v2.0.0</code> is completely open source on <a href="https://sourceforge.net/p/ombre/code/">SourceForge</a>, any user can clone the repository and use their favorite AI assistant (or multiple AI models side by side) to inspect the source code, explain implementation details, and verify every protocol promise directly.
+      </p>
+      <ul>
+        <li><strong>Audit monetary policy &amp; zero dev fund:</strong> Ask your AI to inspect <code>src/cryptonote_config.h</code> and <code>src/cryptonote_basic/cryptonote_basic_impl.cpp</code> to confirm the <code>1,000,000,000 OMB</code> cap, <code>50,000,000</code> divisor, zero tail emission, and zero development fee.</li>
+        <li><strong>Audit clean separation from Monero:</strong> Ask your AI to compare Ombre&rsquo;s diff against upstream Monero <code>v0.18.5.5</code> and verify that Monero seeds, checkpoints, MoneroPulse domains, and auto-update endpoints are removed.</li>
+        <li><strong>Audit legacy migration scripts before running them:</strong> Paste <code>utils/ombre/legacy.py</code> or <code>utils/ombre/block1.py</code> into your AI assistant to verify how keys are derived offline and how the Block 1 claims transaction hash is constructed.</li>
+        <li><strong>Ask deep technical questions:</strong> Use AI tools to explore RandomX <code>&quot;OmbreRX1&quot;</code> PoW separation, LMDB read-only legacy guards, or how <code>tests/ombre/run-tests.py</code> validates consensus behavior.</li>
+      </ul>
+    </div>
+
+    <h2 id="repos">9. Official Repositories &amp; References</h2>
     <ul>
       <li><strong>Ombre SourceForge Project Hub:</strong> <a href="https://sourceforge.net/p/ombre/">https://sourceforge.net/p/ombre/</a></li>
       <li><strong>Ombre v2.0.0 Main Source Code (SourceForge):</strong> <a href="https://sourceforge.net/p/ombre/code/">https://sourceforge.net/p/ombre/code/</a> (<code>git clone https://git.code.sf.net/p/ombre/code ombre</code>)</li>
@@ -554,12 +795,13 @@ OMBRE_RANDOMX_FULL_MEM=1 ./ombred   --start-mining &lt;YOUR_PRIMARY_OMBRE_ADDRES
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div><strong>ombre.cash</strong> &mdash; Maintained by Ahmad Yoosofan (<a href="mailto:yoosofan@gmx.com">yoosofan@gmx.com</a>). Open-source experimental software provided &ldquo;AS IS&rdquo; under the 3-Clause BSD License; no financial advice. Static HTML/CSS/JS, zero trackers, zero CDNs, works without JS and over Tor.</div>
+      <div><strong>ombre.cash</strong> &mdash; Maintained by Ahmad Yoosofan (<a href="mailto:yoosofan@gmx.com">yoosofan@gmx.com</a>). No development fund (0% dev fee). Open-source experimental software provided &ldquo;AS IS&rdquo; under the 3-Clause BSD License; no financial advice. Static HTML/CSS/JS, zero trackers, zero CDNs, works without JS and over Tor.</div>
       <div class="footer-links">
         <a href="https://sourceforge.net/p/ombre/code/">SourceForge Code</a>
         <a href="https://t.me/joinchat/GS1FBBHCq6u-LdMIUoCjOw">Telegram Group</a>
         <a href="https://bitcointalk.org/index.php?topic=3063727.340">BitcoinTalk</a>
         <a href="migration.html">Legacy 1.5</a>
+        <a href="docs.html#emission">Emission</a>
         <a href="roadmap.html">Roadmap</a>
       </div>
     </div>
