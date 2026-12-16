@@ -4,7 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Roadmap, Repositories &amp; Downloads &mdash; Ombre v2.0.0 | ombre.cash</title>
-  <meta name="description" content="Phase 1 to Phase 6 development roadmap, SourceForge repositories, maintainer contact info, and future checksummed downloads for Ombre Phoenix v2.0.0.">
+  <meta name="description" content="Phase 1 to Phase 6 development roadmap, SourceForge repositories, community links, maintainer contact info, and future checksummed downloads for Ombre Phoenix v2.0.0.">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="images/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="images/favicon-16x16.png" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" sizes="180x180">
   <script>
   (function () {
     document.documentElement.classList.add('js');
@@ -33,6 +37,7 @@
 
       <div class="brand-wrap">
         <a class="brand" href="index.html">
+          <img class="brand-icon" src="images/ombre-logo.png" alt="" width="24" height="24">
           <span>Ombre</span>
           <span class="brand-tag">Phoenix v2.0.0</span>
         </a>
@@ -55,7 +60,7 @@
   <main id="main-content" class="container">
     <h1>Roadmap, Repositories &amp; Downloads</h1>
     <p class="lead">
-      End-to-end release plan for Ombre &ldquo;Phoenix&rdquo; <code>v2.0.0</code>, official SourceForge repositories, maintainer contact details, and future checksummed release verification.
+      End-to-end release plan for Ombre &ldquo;Phoenix&rdquo; <code>v2.0.0</code>, official SourceForge repositories, community and tracker links, maintainer contact details, and future checksummed release verification.
     </p>
 
     <h2>Release Phases</h2>
@@ -108,12 +113,12 @@
       <p><strong>Pre-Release Status:</strong> Official checksummed <code>v2.0.0</code> binaries will be published starting with the Phase 5 Public Testnet release. In the meantime, legacy 1.5 holders can download the <a href="migration.html#snapshot">October 2026 blockchain snapshot</a> and legacy 1.5 binaries from the <a href="https://github.com/ombre-project/ombre/releases">old GitHub releases</a>, or build <code>v2.0.0</code> from source using the <a href="docs.html#static-linux-build">Static Linux Release Build Guide</a>.</p>
     </div>
 
-    <pre><code># Verify signed release manifests when binaries are published
+    <pre data-lang="bash"><code># Verify signed release manifests when binaries are published
 gpg --verify SHA256SUMS.asc SHA256SUMS
 sha256sum -c --ignore-missing SHA256SUMS</code></pre>
 
-    <h2>Repositories &amp; Maintainer</h2>
-    <div class="grid-2">
+    <h2>Repositories, Community &amp; Trackers</h2>
+    <div class="grid">
       <article class="card">
         <h3>Official Repositories</h3>
         <ul>
@@ -124,10 +129,9 @@ sha256sum -c --ignore-missing SHA256SUMS</code></pre>
         </ul>
       </article>
       <article class="card">
-        <h3>Maintainer &amp; Community Contact</h3>
+        <h3>Maintainer &amp; Direct Contact</h3>
         <ul>
           <li><strong>Lead Developer:</strong> Ahmad Yoosofan</li>
-          <li><strong>Main Telegram Group:</strong> <a href="https://t.me/REPLACE_WITH_OMBRE_GROUP">Ombre Main Telegram Chat</a></li>
           <li><strong>Direct Telegram (required for &ge; 70,000 OMB claims):</strong> <a href="https://t.me/yoosofan">@yoosofan</a></li>
           <li><strong>Public Email:</strong> <a href="mailto:yoosofan@gmx.com">yoosofan@gmx.com</a></li>
           <li><strong>GitHub:</strong> <a href="https://github.com/yoosofan">github.com/yoosofan</a></li>
@@ -135,15 +139,25 @@ sha256sum -c --ignore-missing SHA256SUMS</code></pre>
           <li><strong>Bitbucket:</strong> <a href="https://bitbucket.org/yoosofan/">bitbucket.org/yoosofan</a></li>
         </ul>
       </article>
+      <article class="card">
+        <h3>Community &amp; Market Trackers</h3>
+        <ul>
+          <li><strong>Main Ombre Telegram Group:</strong> <a href="https://t.me/joinchat/GS1FBBHCq6u-LdMIUoCjOw">Join Telegram Chat</a> <span class="muted">(community-owned; not owned by Ahmad Yoosofan)</span></li>
+          <li><strong>BitcoinTalk Thread:</strong> <a href="https://bitcointalk.org/index.php?topic=3063727.340">bitcointalk.org (topic #3063727)</a></li>
+          <li><strong>LiveCoinWatch:</strong> <a href="https://www.livecoinwatch.com/price/Ombre-OMB">livecoinwatch.com/price/Ombre-OMB</a></li>
+          <li><strong>Coinranking:</strong> <a href="https://coinranking.com/coin/1T83QQfq5+ombre-omb">coinranking.com (OMB)</a></li>
+        </ul>
+      </article>
     </div>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div><strong>ombre.cash</strong> &mdash; Maintained by Ahmad Yoosofan (<a href="mailto:yoosofan@gmx.com">yoosofan@gmx.com</a>). Static HTML/CSS/JS, zero trackers, zero CDNs, works without JS and over Tor.</div>
+      <div><strong>ombre.cash</strong> &mdash; Maintained by Ahmad Yoosofan (<a href="mailto:yoosofan@gmx.com">yoosofan@gmx.com</a>). Open-source experimental software provided &ldquo;AS IS&rdquo; under the 3-Clause BSD License; no financial advice. Static HTML/CSS/JS, zero trackers, zero CDNs, works without JS and over Tor.</div>
       <div class="footer-links">
-        <a href="index.html">Home</a>
-        <a href="devlog.html">Devlog</a>
+        <a href="https://sourceforge.net/p/ombre/code/">SourceForge Code</a>
+        <a href="https://t.me/joinchat/GS1FBBHCq6u-LdMIUoCjOw">Telegram Group</a>
+        <a href="https://bitcointalk.org/index.php?topic=3063727.340">BitcoinTalk</a>
         <a href="migration.html">Legacy 1.5</a>
         <a href="docs.html">Docs</a>
       </div>
@@ -151,4 +165,3 @@ sha256sum -c --ignore-missing SHA256SUMS</code></pre>
   </footer>
 </body>
 </html>
-

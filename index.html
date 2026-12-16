@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ombre &ldquo;Phoenix&rdquo; v2.0.0 &mdash; ombre.cash</title>
   <meta name="description" content="Ombre Phoenix v2.0.0 is a clean privacy cryptocurrency rebuild based on Monero v0.18.5.5 with 0% dev fee, OmbreRX1 PoW, and auditable block 1 legacy 1.5 claims.">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="images/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="images/favicon-16x16.png" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" sizes="180x180">
   <script>
   (function () {
     document.documentElement.classList.add('js');
@@ -33,6 +37,7 @@
 
       <div class="brand-wrap">
         <a class="brand" href="index.html">
+          <img class="brand-icon" src="images/ombre-logo.png" alt="" width="24" height="24">
           <span>Ombre</span>
           <span class="brand-tag">Phoenix v2.0.0</span>
         </a>
@@ -68,7 +73,7 @@
     </section>
 
     <div class="callout callout-warn">
-      <p><strong>Pre-Release Notice:</strong> No public mainnet or testnet is live yet. Mainnet currently ships without seed nodes and uses a launch placeholder until Phase 6. Legacy 1.5 holders should join the <a href="https://t.me/REPLACE_WITH_OMBRE_GROUP">main Ombre Telegram group</a>, review the <a href="migration.html">eligibility rules and October 2026 snapshot</a>, and keep all legacy seeds and <code>.keys</code> files safely offline.</p>
+      <p><strong>Pre-Release Notice:</strong> No public mainnet or testnet is live yet. Mainnet currently ships without seed nodes and uses a launch placeholder until Phase 6. Legacy 1.5 holders should join the <a href="https://t.me/joinchat/GS1FBBHCq6u-LdMIUoCjOw">main Ombre Telegram group</a> (community-owned; not owned by Ahmad Yoosofan), review the <a href="migration.html">eligibility rules and October 2026 snapshot</a>, and keep all legacy seeds and <code>.keys</code> files safely offline.</p>
     </div>
 
     <h2>Core Principles of Ombre v2.0.0</h2>
@@ -87,7 +92,7 @@
       </article>
       <article class="card">
         <h3>Clean Separation &amp; Self-Contained Source</h3>
-        <p>Zero Monero seed nodes, checkpoints, MoneroPulse domains, update endpoints, or Ledger/Trezor hardware-wallet dependencies. All source code lives on <a href="https://sourceforge.net/p/ombre/code/">SourceForge</a>; GitHub hosts only this static website and legacy 1.x archive releases.</p>
+        <p>Zero Monero seed nodes, checkpoints, MoneroPulse domains, update endpoints, or Ledger/Trezor hardware-wallet dependencies. All v2.0.0 source code lives on <a href="https://sourceforge.net/p/ombre/code/">SourceForge</a>; GitHub hosts only this static website and legacy 1.x archive releases.</p>
       </article>
     </div>
 
@@ -137,8 +142,8 @@
       </table>
     </div>
 
-    <h2>Maintainer, Repositories &amp; Community</h2>
-    <div class="grid-2">
+    <h2>Maintainer, Repositories, Community &amp; Trackers</h2>
+    <div class="grid">
       <article class="card">
         <h3>Lead Developer &amp; Maintainer</h3>
         <ul>
@@ -151,13 +156,21 @@
         </ul>
       </article>
       <article class="card">
-        <h3>Official Project Links</h3>
+        <h3>Official Repositories</h3>
         <ul>
-          <li><strong>Main Telegram Community:</strong> <a href="https://t.me/REPLACE_WITH_OMBRE_GROUP">Ombre Main Telegram Chat</a> (required for legacy 1.5 claims)</li>
           <li><strong>SourceForge Project Hub:</strong> <a href="https://sourceforge.net/p/ombre/">sourceforge.net/p/ombre</a></li>
           <li><strong>Ombre v2.0.0 Core Code (SourceForge):</strong> <a href="https://sourceforge.net/p/ombre/code/">sourceforge.net/p/ombre/code</a></li>
           <li><strong>Legacy 1.x Releases (Old GitHub):</strong> <a href="https://github.com/ombre-project/ombre/releases">github.com/ombre-project/ombre/releases</a></li>
           <li><strong>Website Source Only (GitHub Pages):</strong> <a href="https://github.com/ombrecoin/ombrecoin.github.io">github.com/ombrecoin/ombrecoin.github.io</a></li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Community &amp; Market Trackers</h3>
+        <ul>
+          <li><strong>Main Ombre Telegram Group:</strong> <a href="https://t.me/joinchat/GS1FBBHCq6u-LdMIUoCjOw">Join Telegram Chat</a> <span class="muted">(community-owned; not owned by Ahmad Yoosofan; membership required for legacy 1.5 claims)</span></li>
+          <li><strong>BitcoinTalk Thread:</strong> <a href="https://bitcointalk.org/index.php?topic=3063727.340">bitcointalk.org (topic #3063727)</a></li>
+          <li><strong>LiveCoinWatch:</strong> <a href="https://www.livecoinwatch.com/price/Ombre-OMB">livecoinwatch.com/price/Ombre-OMB</a></li>
+          <li><strong>Coinranking:</strong> <a href="https://coinranking.com/coin/1T83QQfq5+ombre-omb">coinranking.com (OMB)</a></li>
         </ul>
       </article>
     </div>
@@ -165,10 +178,11 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div><strong>ombre.cash</strong> &mdash; Maintained by Ahmad Yoosofan (<a href="mailto:yoosofan@gmx.com">yoosofan@gmx.com</a>). Static HTML/CSS/JS, zero trackers, zero CDNs, works without JS and over Tor.</div>
+      <div><strong>ombre.cash</strong> &mdash; Maintained by Ahmad Yoosofan (<a href="mailto:yoosofan@gmx.com">yoosofan@gmx.com</a>). Open-source experimental software provided &ldquo;AS IS&rdquo; under the 3-Clause BSD License; no financial advice. Static HTML/CSS/JS, zero trackers, zero CDNs, works without JS and over Tor.</div>
       <div class="footer-links">
         <a href="https://sourceforge.net/p/ombre/code/">SourceForge Code</a>
-        <a href="https://t.me/REPLACE_WITH_OMBRE_GROUP">Telegram</a>
+        <a href="https://t.me/joinchat/GS1FBBHCq6u-LdMIUoCjOw">Telegram Group</a>
+        <a href="https://bitcointalk.org/index.php?topic=3063727.340">BitcoinTalk</a>
         <a href="migration.html">Legacy 1.5</a>
         <a href="docs.html">Docs</a>
         <a href="roadmap.html">Roadmap</a>
@@ -177,4 +191,3 @@
   </footer>
 </body>
 </html>
-

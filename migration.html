@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Legacy 1.5 Migration, Eligibility &amp; Snapshot &mdash; Ombre v2.0.0 | ombre.cash</title>
   <meta name="description" content="Legacy Ombre 1.5 claim eligibility rules, TradeOgre collapse context, offline Docker proof-of-reserve instructions, and October 2026 block 3079572 snapshot downloads.">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="images/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="images/favicon-16x16.png" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" sizes="180x180">
   <script>
   (function () {
     document.documentElement.classList.add('js');
@@ -33,6 +37,7 @@
 
       <div class="brand-wrap">
         <a class="brand" href="index.html">
+          <img class="brand-icon" src="images/ombre-logo.png" alt="" width="24" height="24">
           <span>Ombre</span>
           <span class="brand-tag">Phoenix v2.0.0</span>
         </a>
@@ -60,11 +65,11 @@
 
     <div class="toc-bar">
       <strong>On this page:</strong>
-      <a href="#eligibility">Claim Eligibility Criteria</a>
-      <a href="#tradeogre">Why Verification Exists (TradeOgre Collapse)</a>
-      <a href="#snapshot">October 2026 Snapshot Download</a>
-      <a href="#safety">Legacy Data Protections</a>
-      <a href="#tools">legacy.py &amp; block1.py Verification</a>
+      <a href="#eligibility">1. Claim Eligibility Criteria</a>
+      <a href="#tradeogre">2. TradeOgre Collapse Context</a>
+      <a href="#snapshot">3. October 2026 Snapshot Download</a>
+      <a href="#safety">4. Legacy Data Protections</a>
+      <a href="#tools">5. legacy.py &amp; block1.py Verification</a>
     </div>
 
     <div class="callout callout-warn">
@@ -73,12 +78,12 @@
 
     <h2 id="eligibility">1. Eligibility Criteria for Legacy 1.5 User Funds</h2>
     <p>
-      To protect legitimate Ombre holders and keep abandoned or exchange-seized supply out of the upgraded chain, every legacy 1.5 claim must satisfy the following rules:
+      To protect legitimate self-custody Ombre holders and keep abandoned or exchange-seized supply out of the upgraded chain, every legacy 1.5 claim must satisfy the following rules:
     </p>
     <div class="grid">
       <article class="card">
         <h3>Requirement 1: Main Telegram Membership</h3>
-        <p>Claimants must be a member of the <a href="https://t.me/REPLACE_WITH_OMBRE_GROUP">main Ombre Telegram group</a> to be eligible to receive migrated funds. Announcements, audit windows, and claim submission status are coordinated there.</p>
+        <p>Claimants must be a member of the <a href="https://t.me/joinchat/GS1FBBHCq6u-LdMIUoCjOw">main Ombre Telegram group</a> to be eligible to receive migrated funds. <em>Note: this community group is not owned by Ahmad Yoosofan; always verify official claim manifests against published SHA-256 hashes and SourceForge commits.</em></p>
       </article>
       <article class="card">
         <h3>Wallets Under 70,000 OMB</h3>
@@ -86,12 +91,12 @@
       </article>
       <article class="card">
         <h3>Wallets With 70,000 OMB or More</h3>
-        <p>Holders with balances of <strong><code>70,000 OMB</code> or more</strong> must contact <strong>Ahmad Yoosofan</strong> (<a href="https://t.me/yoosofan">@yoosofan</a>) directly inside the <a href="https://t.me/REPLACE_WITH_OMBRE_GROUP">main Ombre Telegram chat</a> for additional verification before their claim is included in the block 1 manifest.</p>
+        <p>Holders with balances of <strong><code>70,000 OMB</code> or more</strong> must contact <strong>Ahmad Yoosofan</strong> (<a href="https://t.me/yoosofan">@yoosofan</a>) directly inside the <a href="https://t.me/joinchat/GS1FBBHCq6u-LdMIUoCjOw">main Ombre Telegram chat</a> for additional verification before their claim is included in the block 1 manifest.</p>
       </article>
     </div>
 
     <p class="muted">
-      Note: Legacy 1.x project development-fund addresses are excluded from block 1 claims. Every included claim is paid to the corresponding Ombre v2.0.0 address sharing the legacy address&rsquo;s keys, and claim outputs unlock after 60 blocks (spendable from Block 61).
+      Notice: Legacy 1.x project development-fund addresses are excluded from block 1 claims. Every included claim is paid to the corresponding Ombre v2.0.0 address sharing the legacy address&rsquo;s keys, is listed publicly in the claims manifest and on-chain in Block 1, and unlocks after 60 blocks (spendable from Block 61). Inclusion in Block 1 is a voluntary open-source community migration rule, not custodial redemption or assumption of third-party exchange liabilities.
     </p>
 
     <h2 id="tradeogre">2. Why These Rules Exist: The Fall of TradeOgre</h2>
@@ -101,7 +106,7 @@
         For years, <strong>TradeOgre</strong>&mdash;a centralized, no-KYC cryptocurrency exchange operating since 2018&mdash;held <strong>tens of millions of legacy Ombre coins</strong> across user deposit and exchange wallets. In <strong>September 2025</strong>, TradeOgre was abruptly shut down and dismantled by Canada&rsquo;s Royal Canadian Mounted Police (RCMP), who seized over CAD $56 million (US $40 million+) in digital assets across the platform.
       </p>
       <p>
-        Blindly migrating tens of millions of coins sitting in seized, compromised, or unreachable exchange wallets would create a severe existential threat to Ombre <code>v2.0.0</code>: any party gaining control of those legacy exchange wallets could dump tens of millions of OMB onto future exchanges, collapsing liquidity and punishing genuine self-custody holders and miners. Requiring Telegram community participation, offline proof-of-reserve signing for balances under <code>70,000 OMB</code>, and direct review by Ahmad Yoosofan for balances of <code>70,000 OMB</code> or more ensures that real community members recover their funds while exchange-trapped and seized balances cannot be weaponized against the upgraded network.
+        Blindly migrating tens of millions of coins sitting in seized, compromised, or unreachable exchange wallets would pose a severe danger to the future of Ombre <code>v2.0.0</code>: anyone gaining control of those legacy exchange wallets could dump tens of millions of OMB onto any future exchange, crushing market liquidity and harming genuine self-custody holders and miners. Requiring Telegram community membership, offline proof-of-reserve signing for balances under <code>70,000 OMB</code>, and direct review by Ahmad Yoosofan for balances of <code>70,000 OMB</code> or more helps legitimate community members recover their balances while preventing exchange-trapped and seized supply from being dumped on the upgraded network.
       </p>
     </div>
 
@@ -147,11 +152,11 @@
     </div>
 
     <details>
-      <summary>Verify the downloaded snapshot checksum (and why MEGA and Google Drive show different sizes)</summary>
+      <summary>Verify the downloaded snapshot checksum (and why MEGA and Google Drive display different sizes)</summary>
       <p>
-        Web storage dashboards mix decimal (base-10, <code>1 GB = 1,000<sup>3</sup></code> bytes) and binary (base-2, <code>1 GiB = 1,024<sup>3</sup></code> bytes) rounding, which makes the exact same archive appear ~7.4% larger or smaller in the browser UI. Always verify integrity with <code>sha256sum</code> after downloading:
+        Cloud storage dashboards mix decimal (base-10, <code>1 GB = 1,000<sup>3</sup></code> bytes) and binary (base-2, <code>1 GiB = 1,024<sup>3</sup></code> bytes) units, which makes the exact same archive appear ~7.4% larger or smaller in the browser UI. Always verify integrity with <code>sha256sum</code> after downloading:
       </p>
-      <pre><code>sha256sum &lt;downloaded-snapshot-file&gt;
+      <pre data-lang="bash"><code>sha256sum &lt;downloaded-snapshot-file&gt;
 # Expected output:
 # 7a096793f5d0a6ff2d3da93b20f2e16e1e41dd7f96612d3b3aae568939c2fe01</code></pre>
       <p>
@@ -182,7 +187,7 @@
       <li><strong><code>utils/ombre/legacy.py</code>:</strong> Supports legacy <code>12</code>, <code>14</code>, <code>24</code>, <code>25</code>, and <code>26</code>-word seeds (<code>kurz</code> and <code>long</code>, all 12 word lists) and legacy main addresses (<code>cash...</code>, <code>Shade...</code>, <code>Shad3...</code>). Run <code>legacy.py seed</code> strictly <strong>offline</strong>&mdash;for legacy 14-word seeds, it prints raw private spend and view keys for <code>ombre-wallet-cli --generate-from-keys</code>.</li>
       <li><strong><code>utils/ombre/block1.py</code>:</strong> Deterministically builds, hashes, and mines the single block 1 claims transaction from the public manifest so any user can confirm the manifest hash matches <code>BLOCK1_CLAIMS_TX_HASH</code> in <code>src/cryptonote_config.h</code>.</li>
     </ul>
-    <pre><code># Print the Ombre v2.0.0 address sharing a legacy address's keys
+    <pre data-lang="bash"><code># Print the Ombre v2.0.0 address sharing a legacy address's keys
 python3.15 utils/ombre/legacy.py address &lt;LEGACY_ADDRESS&gt;
 
 # Independently verify the published claims manifest against consensus
@@ -198,10 +203,11 @@ python3.15 utils/ombre/block1.py hash --network mainnet --manifest &lt;manifest.
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div><strong>ombre.cash</strong> &mdash; Maintained by Ahmad Yoosofan (<a href="mailto:yoosofan@gmx.com">yoosofan@gmx.com</a>). Static HTML/CSS/JS, zero trackers, zero CDNs, works without JS and over Tor.</div>
+      <div><strong>ombre.cash</strong> &mdash; Maintained by Ahmad Yoosofan (<a href="mailto:yoosofan@gmx.com">yoosofan@gmx.com</a>). Open-source experimental software provided &ldquo;AS IS&rdquo; under the 3-Clause BSD License; no financial advice. Static HTML/CSS/JS, zero trackers, zero CDNs, works without JS and over Tor.</div>
       <div class="footer-links">
-        <a href="index.html">Home</a>
-        <a href="devlog.html">Devlog</a>
+        <a href="https://sourceforge.net/p/ombre/code/">SourceForge Code</a>
+        <a href="https://t.me/joinchat/GS1FBBHCq6u-LdMIUoCjOw">Telegram Group</a>
+        <a href="https://bitcointalk.org/index.php?topic=3063727.340">BitcoinTalk</a>
         <a href="docs.html">Docs</a>
         <a href="roadmap.html">Roadmap</a>
       </div>
@@ -209,5 +215,3 @@ python3.15 utils/ombre/block1.py hash --network mainnet --manifest &lt;manifest.
   </footer>
 </body>
 </html>
-
-

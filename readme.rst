@@ -5,11 +5,11 @@ Ombre "Phoenix" v2.0.0 — Official Website
 This repository hosts **only** the static website for **Ombre ("Phoenix" v2.0.0)**,
 published at `https://ombre.cash/ <https://ombre.cash/>`_ via GitHub Pages.
 
-All Ombre source code, build scripts, and consensus repositories are hosted on
+All Ombre v2.0.0 source code, build scripts, and consensus repositories are hosted on
 **SourceForge** — not in this repository.
 
-Project Repositories
-====================
+Project Repositories & External Links
+=====================================
 
 * **Ombre Core Source Code (SourceForge):**
   `https://sourceforge.net/p/ombre/code/ <https://sourceforge.net/p/ombre/code/>`_
@@ -20,27 +20,39 @@ Project Repositories
   `https://github.com/ombre-project/ombre/releases <https://github.com/ombre-project/ombre/releases>`_
 * **Official Website Repository (this repo, GitHub Pages only):**
   `https://github.com/ombrecoin/ombrecoin.github.io <https://github.com/ombrecoin/ombrecoin.github.io>`_
+* **BitcoinTalk Community Thread:**
+  `https://bitcointalk.org/index.php?topic=3063727.340 <https://bitcointalk.org/index.php?topic=3063727.340>`_
+* **Market Trackers:**
+  `LiveCoinWatch <https://www.livecoinwatch.com/price/Ombre-OMB>`_ |
+  `Coinranking <https://coinranking.com/coin/1T83QQfq5+ombre-omb>`_
 
 Website Architecture
 ====================
 
-This site is intentionally written in **pure HTML, one CSS file, and one vanilla
-JavaScript file** with zero build tools, zero third-party CDNs, zero analytics,
-and full usability with JavaScript disabled or over Tor.
+This site is written in **pure HTML, one CSS file, and one vanilla JavaScript file**
+with zero build tools, zero third-party CDNs, zero analytics, and full usability with
+JavaScript disabled or over Tor. Code blocks include non-selectable line numbers and a
+one-click copy button implemented in pure CSS and vanilla JS.
 
 .. code-block:: text
 
    .
-   ├── index.html      # Project overview, v2.0.0 specs, current status, maintainer info
-   ├── devlog.html     # Development Journey (Phase 1–3 engineering chronicle & updates)
-   ├── migration.html  # Legacy 1.5 eligibility, TradeOgre context, Oct 2026 snapshot & claims
-   ├── docs.html       # Specs, static Linux release build guide, node/mining, atomic swaps
-   ├── roadmap.html    # Phases 1–6 release plan, SourceForge repos & future downloads
-   ├── style.css       # Full-width responsive layout + light/dark mode variables
-   ├── app.js          # Theme toggle + mobile menu toggle (progressive enhancement)
-   ├── CNAME           # Custom domain binding (ombre.cash)
-   ├── .nojekyll       # Serves static files directly without Jekyll processing
-   └── README.rst      # This file
+   ├── index.html                 # Overview, v2.0.0 specs, status, links & maintainer info
+   ├── devlog.html                # Development Journey (Phase 1–3 engineering log)
+   ├── migration.html             # Legacy 1.5 rules, TradeOgre context, Oct 2026 snapshot
+   ├── docs.html                  # Specs, static Linux release build guide, node, atomic swaps
+   ├── roadmap.html               # Phases 1–6 plan, SourceForge repos & future downloads
+   ├── style.css                  # Full-width layout, light/dark mode & code block styling
+   ├── app.js                     # Theme toggle, mobile nav, code line numbers & copy button
+   ├── favicon.ico                # Multi-size Ombre favicon (16/32/48px)
+   ├── images/
+   │   ├── ombre-logo.png         # 256x256 transparent Ombre header mark (auto-inverts in dark mode)
+   │   ├── favicon-32x32.png      # 32x32 PNG favicon
+   │   ├── favicon-16x16.png      # 16x16 PNG favicon
+   │   └── apple-touch-icon.png   # 180x180 touch icon
+   ├── CNAME                      # Custom domain binding (ombre.cash)
+   ├── .nojekyll                  # Serves static files directly without Jekyll
+   └── README.rst                 # This file
 
 Local Preview
 =============
@@ -54,12 +66,13 @@ repository root:
 
 Then open ``http://127.0.0.1:8000/`` in Firefox, Chrome, or Opera.
 
-Maintainer & Contact
-====================
+Maintainer & Community
+======================
 
-* **Maintainer:** Ahmad Yoosofan
-* **Main Telegram Group:** `https://t.me/REPLACE_WITH_OMBRE_GROUP <https://t.me/REPLACE_WITH_OMBRE_GROUP>`_
-* **Telegram:** `@yoosofan <https://t.me/yoosofan>`_
+* **Lead Developer & Maintainer:** Ahmad Yoosofan
+* **Main Community Telegram Group (community-owned; not owned by Ahmad Yoosofan):**
+  `https://t.me/joinchat/GS1FBBHCq6u-LdMIUoCjOw <https://t.me/joinchat/GS1FBBHCq6u-LdMIUoCjOw>`_
+* **Direct Telegram:** `@yoosofan <https://t.me/yoosofan>`_
 * **GitHub:** `yoosofan <https://github.com/yoosofan>`_
 * **SourceForge:** `yoosofan <https://sourceforge.net/u/yoosofan/>`_
 * **Bitbucket:** `yoosofan <https://bitbucket.org/yoosofan/>`_
@@ -69,6 +82,3 @@ License
 =======
 
 See ``LICENSE.txt`` in this repository.
-
-
-

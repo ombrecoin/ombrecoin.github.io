@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Documentation, Static Linux Build &amp; Atomic Swaps &mdash; Ombre v2.0.0 | ombre.cash</title>
   <meta name="description" content="Complete technical specifications, portable static musl Linux release build manual, node & solo-mining guide, and decentralized Monero-compatible atomic swaps for Ombre Phoenix v2.0.0.">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="images/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="images/favicon-16x16.png" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" sizes="180x180">
   <script>
   (function () {
     document.documentElement.classList.add('js');
@@ -33,6 +37,7 @@
 
       <div class="brand-wrap">
         <a class="brand" href="index.html">
+          <img class="brand-icon" src="images/ombre-logo.png" alt="" width="24" height="24">
           <span>Ombre</span>
           <span class="brand-tag">Phoenix v2.0.0</span>
         </a>
@@ -293,11 +298,7 @@
     <p>
       On Debian 13, <code>libtool</code> provides <code>libtoolize</code> while <code>/usr/bin/libtool</code> lives in <code>libtool-bin</code>; both are required by <code>contrib/depends</code>.
     </p>
-    <pre><code>sudo apt update &amp;&amp; sudo apt install -y \
-  ca-certificates git build-essential cmake pkg-config \
-  curl tar bzip2 xz-utils patch file \
-  autoconf automake libtool libtool-bin \
-  bsdmainutils bison gperf python3
+    <pre data-lang="bash"><code>sudo apt update &amp;&amp; sudo apt install -y   ca-certificates git build-essential cmake pkg-config   curl tar bzip2 xz-utils patch file   autoconf automake libtool libtool-bin   bsdmainutils bison gperf python3
 
 for cmd in git gcc g++ make cmake curl tar bzip2 xz patch file readelf autoconf automake libtool libtoolize pkg-config python3 bison gperf; do
   command -v "$cmd" &gt;/dev/null || echo "MISSING: $cmd"
@@ -347,7 +348,7 @@ echo "STEP 1 OK"</code></pre>
         </tbody>
       </table>
     </div>
-    <pre><code>free -h &amp;&amp; nproc &amp;&amp; df -Th .
+    <pre data-lang="bash"><code>free -h &amp;&amp; nproc &amp;&amp; df -Th .
 
 # Export your chosen parallel job count (example: 4 on 8-16 GB+ systems)
 export JOBS=4
@@ -355,11 +356,7 @@ echo "JOBS=$JOBS"</code></pre>
 
     <details>
       <summary>Optional: Add a temporary 4 GB swap file if available RAM is under 6 GB</summary>
-      <pre><code>sudo fallocate -l 4G /swapfile &amp;&amp; \
-sudo chmod 600 /swapfile &amp;&amp; \
-sudo mkswap /swapfile &amp;&amp; \
-sudo swapon /swapfile &amp;&amp; \
-free -h
+      <pre data-lang="bash"><code>sudo fallocate -l 4G /swapfile &amp;&amp; sudo chmod 600 /swapfile &amp;&amp; sudo mkswap /swapfile &amp;&amp; sudo swapon /swapfile &amp;&amp; free -h
 
 # Remove after the build finishes:
 # sudo swapoff /swapfile &amp;&amp; sudo rm /swapfile</code></pre>
@@ -369,54 +366,24 @@ free -h
     <p>
       All bundled third-party code under <code>external/</code> is tracked directly in the repository (no Git submodules are required).
     </p>
-    <pre><code>git clone https://git.code.sf.net/p/ombre/code ombre &amp;&amp; \
-cd ombre &amp;&amp; \
-export OMBRE_ROOT="$PWD" &amp;&amp; \
-git log --oneline -1 &amp;&amp; \
-echo "STEP 3 OK"</code></pre>
+    <pre data-lang="bash"><code>git clone https://git.code.sf.net/p/ombre/code ombre &amp;&amp; cd ombre &amp;&amp; export OMBRE_ROOT="$PWD" &amp;&amp; git log --oneline -1 &amp;&amp; echo "STEP 3 OK"</code></pre>
 
     <h3>Step 4: Download, Verify, Relocate, and Smoke-Test the Bootlin <code>musl</code> Toolchain</h3>
     <p>
       Appending (never prepending) <code>$OMBRE_ROOT/build/toolchain/bin</code> to <code>PATH</code> prevents Bootlin&rsquo;s bundled Python from shadowing the host&rsquo;s <code>/usr/bin/python3</code>. The final smoke test confirms <code>-no-pie -static</code> cancels an earlier <code>-pie</code> flag and produces a C++ binary with zero <code>PT_INTERP</code> dynamic loader header.
     </p>
-    <pre><code>rm -rf "$OMBRE_ROOT/build/toolchain" &amp;&amp; \
-mkdir -p "$OMBRE_ROOT/build/toolchain" &amp;&amp; \
-cd "$OMBRE_ROOT/build/toolchain" &amp;&amp; \
-BASE_URL="https://toolchains.bootlin.com/downloads/releases/toolchains/x86-64/tarballs" &amp;&amp; \
-TC="x86-64--musl--stable-2021.11-5" &amp;&amp; \
-curl -fL --retry 5 --retry-delay 5 --retry-connrefused -C - -o "${TC}.tar.bz2" "${BASE_URL}/${TC}.tar.bz2" &amp;&amp; \
-curl -fL --retry 5 --retry-delay 5 --retry-connrefused -o "${TC}.sha256" "${BASE_URL}/${TC}.sha256" &amp;&amp; \
-sha256sum -c "${TC}.sha256" &amp;&amp; \
-tar -xjf "${TC}.tar.bz2" --strip-components=1 &amp;&amp; \
-rm -f "${TC}.tar.bz2" "${TC}.sha256" &amp;&amp; \
-./relocate-sdk.sh &amp;&amp; \
-test -x bin/x86_64-buildroot-linux-musl-gcc &amp;&amp; \
-for f in bin/x86_64-buildroot-linux-musl-*; do
+    <pre data-lang="bash"><code>rm -rf "$OMBRE_ROOT/build/toolchain" &amp;&amp; mkdir -p "$OMBRE_ROOT/build/toolchain" &amp;&amp; cd "$OMBRE_ROOT/build/toolchain" &amp;&amp; BASE_URL="https://toolchains.bootlin.com/downloads/releases/toolchains/x86-64/tarballs" &amp;&amp; TC="x86-64--musl--stable-2021.11-5" &amp;&amp; curl -fL --retry 5 --retry-delay 5 --retry-connrefused -C - -o "${TC}.tar.bz2" "${BASE_URL}/${TC}.tar.bz2" &amp;&amp; curl -fL --retry 5 --retry-delay 5 --retry-connrefused -o "${TC}.sha256" "${BASE_URL}/${TC}.sha256" &amp;&amp; sha256sum -c "${TC}.sha256" &amp;&amp; tar -xjf "${TC}.tar.bz2" --strip-components=1 &amp;&amp; rm -f "${TC}.tar.bz2" "${TC}.sha256" &amp;&amp; ./relocate-sdk.sh &amp;&amp; test -x bin/x86_64-buildroot-linux-musl-gcc &amp;&amp; for f in bin/x86_64-buildroot-linux-musl-*; do
   tool="${f#bin/x86_64-buildroot-linux-musl-}"
   ln -sf "x86_64-buildroot-linux-musl-${tool}" "bin/x86_64-pc-linux-musl-${tool}"
-done &amp;&amp; \
-case ":$PATH:" in *":$OMBRE_ROOT/build/toolchain/bin:"*) ;; *) export PATH="$PATH:$OMBRE_ROOT/build/toolchain/bin" ;; esac &amp;&amp; \
-cd "$OMBRE_ROOT" &amp;&amp; \
-which x86_64-pc-linux-musl-gcc x86_64-pc-linux-musl-g++ python3 &amp;&amp; \
-x86_64-pc-linux-musl-gcc --version | head -n 1 &amp;&amp; \
-x86_64-pc-linux-musl-g++ --version | head -n 1 &amp;&amp; \
-printf '#include &lt;iostream&gt;\nint main(){ std::cout &lt;&lt; "musl static OK\\n"; return 0; }\n' | \
-  x86_64-pc-linux-musl-g++ -x c++ -fPIC -pie -no-pie -static - -o "$OMBRE_ROOT/build/toolchain/musl-test" &amp;&amp; \
-file "$OMBRE_ROOT/build/toolchain/musl-test" &amp;&amp; \
-! readelf -l "$OMBRE_ROOT/build/toolchain/musl-test" | grep -q INTERP &amp;&amp; \
-"$OMBRE_ROOT/build/toolchain/musl-test" &amp;&amp; \
-rm -f "$OMBRE_ROOT/build/toolchain/musl-test" &amp;&amp; \
-echo "STEP 4 OK"</code></pre>
+done &amp;&amp; case ":$PATH:" in *":$OMBRE_ROOT/build/toolchain/bin:"*) ;; *) export PATH="$PATH:$OMBRE_ROOT/build/toolchain/bin" ;; esac &amp;&amp; cd "$OMBRE_ROOT" &amp;&amp; which x86_64-pc-linux-musl-gcc x86_64-pc-linux-musl-g++ python3 &amp;&amp; x86_64-pc-linux-musl-gcc --version | head -n 1 &amp;&amp; x86_64-pc-linux-musl-g++ --version | head -n 1 &amp;&amp; printf '#include &lt;iostream&gt;
+int main(){ std::cout &lt;&lt; "musl static OK\n"; return 0; }
+' |   x86_64-pc-linux-musl-g++ -x c++ -fPIC -pie -no-pie -static - -o "$OMBRE_ROOT/build/toolchain/musl-test" &amp;&amp; file "$OMBRE_ROOT/build/toolchain/musl-test" &amp;&amp; ! readelf -l "$OMBRE_ROOT/build/toolchain/musl-test" | grep -q INTERP &amp;&amp; "$OMBRE_ROOT/build/toolchain/musl-test" &amp;&amp; rm -f "$OMBRE_ROOT/build/toolchain/musl-test" &amp;&amp; echo "STEP 4 OK"</code></pre>
 
     <h3>Step 5: Build Pinned Static Dependencies via <code>contrib/depends</code></h3>
     <p>
       Unsetting <code>CC</code>/<code>CXX</code> keeps host utilities like <code>native_ccache</code> on the host compiler (avoiding <code>glibc</code>-only header errors), while overriding <code>x86_64_linux_*</code>, <code>linux_*</code>, and <code>host_*</code> forces Boost <code>1.69.0</code>, OpenSSL, ZeroMQ, libsodium, Unbound, and Expat onto <code>x86_64-pc-linux-musl-gcc/g++</code> (<code>GCC 10.3.0</code>). Expect 20&ndash;40 minutes on the first run.
     </p>
-    <pre><code>cd "$OMBRE_ROOT" &amp;&amp; \
-unset CC CXX AR RANLIB NM STRIP &amp;&amp; \
-case ":$PATH:" in *":$OMBRE_ROOT/build/toolchain/bin:"*) ;; *) export PATH="$PATH:$OMBRE_ROOT/build/toolchain/bin" ;; esac &amp;&amp; \
-test -x "$OMBRE_ROOT/build/toolchain/bin/x86_64-pc-linux-musl-g++" || { echo "ERROR: musl toolchain missing; run Step 4 first"; false; } &amp;&amp; \
-DEPENDS_VARS=(
+    <pre data-lang="bash"><code>cd "$OMBRE_ROOT" &amp;&amp; unset CC CXX AR RANLIB NM STRIP &amp;&amp; case ":$PATH:" in *":$OMBRE_ROOT/build/toolchain/bin:"*) ;; *) export PATH="$PATH:$OMBRE_ROOT/build/toolchain/bin" ;; esac &amp;&amp; test -x "$OMBRE_ROOT/build/toolchain/bin/x86_64-pc-linux-musl-g++" || { echo "ERROR: musl toolchain missing; run Step 4 first"; false; } &amp;&amp; DEPENDS_VARS=(
   BUILD=x86_64-pc-linux-gnu
   HOST=x86_64-pc-linux-musl
   host_toolchain=x86_64-pc-linux-musl-
@@ -438,49 +405,16 @@ DEPENDS_VARS=(
   linux_RANLIB=x86_64-pc-linux-musl-ranlib
   linux_NM=x86_64-pc-linux-musl-nm
   linux_STRIP=x86_64-pc-linux-musl-strip
-) &amp;&amp; \
-rm -rf contrib/depends/work/build/x86_64-pc-linux-musl \
-       contrib/depends/work/staging/x86_64-pc-linux-musl \
-       contrib/depends/built/x86_64-pc-linux-musl \
-       contrib/depends/x86_64-pc-linux-musl &amp;&amp; \
-make -C contrib/depends download-linux -j"$JOBS" &amp;&amp; \
-make -C contrib/depends "${DEPENDS_VARS[@]}" -j"$JOBS" &amp;&amp; \
-test -f "$OMBRE_ROOT/contrib/depends/x86_64-pc-linux-musl/share/toolchain.cmake" || { echo "ERROR: toolchain.cmake was not generated"; false; } &amp;&amp; \
-grep -E 'CMAKE_(C|CXX)_COMPILER' "$OMBRE_ROOT/contrib/depends/x86_64-pc-linux-musl/share/toolchain.cmake" &amp;&amp; \
-echo "STEP 5 OK"</code></pre>
+) &amp;&amp; rm -rf contrib/depends/work/build/x86_64-pc-linux-musl        contrib/depends/work/staging/x86_64-pc-linux-musl        contrib/depends/built/x86_64-pc-linux-musl        contrib/depends/x86_64-pc-linux-musl &amp;&amp; make -C contrib/depends download-linux -j"$JOBS" &amp;&amp; make -C contrib/depends "${DEPENDS_VARS[@]}" -j"$JOBS" &amp;&amp; test -f "$OMBRE_ROOT/contrib/depends/x86_64-pc-linux-musl/share/toolchain.cmake" || { echo "ERROR: toolchain.cmake was not generated"; false; } &amp;&amp; grep -E 'CMAKE_(C|CXX)_COMPILER' "$OMBRE_ROOT/contrib/depends/x86_64-pc-linux-musl/share/toolchain.cmake" &amp;&amp; echo "STEP 5 OK"</code></pre>
 
     <h3>Step 6: Configure and Compile Static Ombre Binaries (Fail-Fast on <code>ombred</code>)</h3>
     <p>
       Passing <code>-DCMAKE_EXE_LINKER_FLAGS_RELEASE=&quot;-no-pie -static&quot;</code> places <code>-no-pie -static</code> after <code>CMakeLists.txt</code>&rsquo;s <code>-pie</code> security flag so GCC 10.3 does not emit a dynamic loader request for <code>/lib/ld-musl-x86_64.so.1</code>. Baseline <code>-DARCH=x86-64</code> ensures older CPUs without AVX/AVX2 do not hit <code>SIGILL</code>.
     </p>
-    <pre><code>cd "$OMBRE_ROOT" &amp;&amp; \
-case ":$PATH:" in *":$OMBRE_ROOT/build/toolchain/bin:"*) ;; *) export PATH="$PATH:$OMBRE_ROOT/build/toolchain/bin" ;; esac &amp;&amp; \
-test -f "$OMBRE_ROOT/contrib/depends/x86_64-pc-linux-musl/share/toolchain.cmake" || { echo "ERROR: toolchain.cmake missing; Step 5 did not finish"; false; } &amp;&amp; \
-rm -rf "$OMBRE_ROOT/build/release-static-musl" &amp;&amp; \
-cmake -DCMAKE_TOOLCHAIN_FILE="$OMBRE_ROOT/contrib/depends/x86_64-pc-linux-musl/share/toolchain.cmake" \
-      -S "$OMBRE_ROOT" \
-      -B "$OMBRE_ROOT/build/release-static-musl" \
-      -DCMAKE_BUILD_TYPE=Release \
-      -DARCH=x86-64 \
-      -DSTACK_TRACE=OFF \
-      -DUSE_READLINE=OFF \
-      -DUSE_DEVICE_TREZOR=OFF \
-      -DBUILD_TESTS=OFF \
-      -DSTATIC=ON \
-      -DCMAKE_EXE_LINKER_FLAGS="-no-pie -static" \
-      -DCMAKE_EXE_LINKER_FLAGS_RELEASE="-no-pie -static" \
-      -DCMAKE_LINK_SEARCH_START_STATIC=ON \
-      -DCMAKE_LINK_SEARCH_END_STATIC=ON &amp;&amp; \
-cmake --build "$OMBRE_ROOT/build/release-static-musl" --target daemon -j"$JOBS" &amp;&amp; \
-file "$OMBRE_ROOT/build/release-static-musl/bin/ombred" &amp;&amp; \
-! readelf -l "$OMBRE_ROOT/build/release-static-musl/bin/ombred" | grep -q INTERP &amp;&amp; \
-"$OMBRE_ROOT/build/release-static-musl/bin/ombred" --version &amp;&amp; \
-cmake --build "$OMBRE_ROOT/build/release-static-musl" -j"$JOBS" &amp;&amp; \
-ls -1 "$OMBRE_ROOT/build/release-static-musl/bin" &amp;&amp; \
-echo "STEP 6 OK"</code></pre>
+    <pre data-lang="bash"><code>cd "$OMBRE_ROOT" &amp;&amp; case ":$PATH:" in *":$OMBRE_ROOT/build/toolchain/bin:"*) ;; *) export PATH="$PATH:$OMBRE_ROOT/build/toolchain/bin" ;; esac &amp;&amp; test -f "$OMBRE_ROOT/contrib/depends/x86_64-pc-linux-musl/share/toolchain.cmake" || { echo "ERROR: toolchain.cmake missing; Step 5 did not finish"; false; } &amp;&amp; rm -rf "$OMBRE_ROOT/build/release-static-musl" &amp;&amp; cmake -DCMAKE_TOOLCHAIN_FILE="$OMBRE_ROOT/contrib/depends/x86_64-pc-linux-musl/share/toolchain.cmake"       -S "$OMBRE_ROOT"       -B "$OMBRE_ROOT/build/release-static-musl"       -DCMAKE_BUILD_TYPE=Release       -DARCH=x86-64       -DSTACK_TRACE=OFF       -DUSE_READLINE=OFF       -DUSE_DEVICE_TREZOR=OFF       -DBUILD_TESTS=OFF       -DSTATIC=ON       -DCMAKE_EXE_LINKER_FLAGS="-no-pie -static"       -DCMAKE_EXE_LINKER_FLAGS_RELEASE="-no-pie -static"       -DCMAKE_LINK_SEARCH_START_STATIC=ON       -DCMAKE_LINK_SEARCH_END_STATIC=ON &amp;&amp; cmake --build "$OMBRE_ROOT/build/release-static-musl" --target daemon -j"$JOBS" &amp;&amp; file "$OMBRE_ROOT/build/release-static-musl/bin/ombred" &amp;&amp; ! readelf -l "$OMBRE_ROOT/build/release-static-musl/bin/ombred" | grep -q INTERP &amp;&amp; "$OMBRE_ROOT/build/release-static-musl/bin/ombred" --version &amp;&amp; cmake --build "$OMBRE_ROOT/build/release-static-musl" -j"$JOBS" &amp;&amp; ls -1 "$OMBRE_ROOT/build/release-static-musl/bin" &amp;&amp; echo "STEP 6 OK"</code></pre>
 
     <h3>Step 7: Audit All 14 Binaries for Zero Dynamic Dependencies</h3>
-    <pre><code>(
+    <pre data-lang="bash"><code>(
   set -e
   cd "$OMBRE_ROOT/build/release-static-musl/bin"
   COUNT=0
@@ -502,19 +436,7 @@ echo "STEP 6 OK"</code></pre>
 )</code></pre>
 
     <h3>Step 8: Strip, Package, Checksum, and Verify Clean Git Tree</h3>
-    <pre><code>cd "$OMBRE_ROOT" &amp;&amp; \
-case ":$PATH:" in *":$OMBRE_ROOT/build/toolchain/bin:"*) ;; *) export PATH="$PATH:$OMBRE_ROOT/build/toolchain/bin" ;; esac &amp;&amp; \
-rm -rf build/dist/ombre-v2.0.0-linux-x64 &amp;&amp; \
-mkdir -p build/dist/ombre-v2.0.0-linux-x64 &amp;&amp; \
-cp build/release-static-musl/bin/* build/dist/ombre-v2.0.0-linux-x64/ &amp;&amp; \
-x86_64-pc-linux-musl-strip build/dist/ombre-v2.0.0-linux-x64/* &amp;&amp; \
-build/dist/ombre-v2.0.0-linux-x64/ombred --version &amp;&amp; \
-tar -C build/dist -cjf build/dist/ombre-linux-x64-v2.0.0.tar.bz2 ombre-v2.0.0-linux-x64 &amp;&amp; \
-(cd build/dist &amp;&amp; sha256sum ombre-linux-x64-v2.0.0.tar.bz2 &gt; ombre-linux-x64-v2.0.0.tar.bz2.sha256) &amp;&amp; \
-cat build/dist/ombre-linux-x64-v2.0.0.tar.bz2.sha256 &amp;&amp; \
-ls -lh build/dist/ombre-linux-x64-v2.0.0.tar.bz2 &amp;&amp; \
-git status --short --branch &amp;&amp; \
-echo "STEP 8 OK"</code></pre>
+    <pre data-lang="bash"><code>cd "$OMBRE_ROOT" &amp;&amp; case ":$PATH:" in *":$OMBRE_ROOT/build/toolchain/bin:"*) ;; *) export PATH="$PATH:$OMBRE_ROOT/build/toolchain/bin" ;; esac &amp;&amp; rm -rf build/dist/ombre-v2.0.0-linux-x64 &amp;&amp; mkdir -p build/dist/ombre-v2.0.0-linux-x64 &amp;&amp; cp build/release-static-musl/bin/* build/dist/ombre-v2.0.0-linux-x64/ &amp;&amp; x86_64-pc-linux-musl-strip build/dist/ombre-v2.0.0-linux-x64/* &amp;&amp; build/dist/ombre-v2.0.0-linux-x64/ombred --version &amp;&amp; tar -C build/dist -cjf build/dist/ombre-linux-x64-v2.0.0.tar.bz2 ombre-v2.0.0-linux-x64 &amp;&amp; (cd build/dist &amp;&amp; sha256sum ombre-linux-x64-v2.0.0.tar.bz2 &gt; ombre-linux-x64-v2.0.0.tar.bz2.sha256) &amp;&amp; cat build/dist/ombre-linux-x64-v2.0.0.tar.bz2.sha256 &amp;&amp; ls -lh build/dist/ombre-linux-x64-v2.0.0.tar.bz2 &amp;&amp; git status --short --branch &amp;&amp; echo "STEP 8 OK"</code></pre>
 
     <h3>Resuming, Rebuilding &amp; Real-World Release Verification</h3>
     <ul>
@@ -580,16 +502,14 @@ echo "STEP 8 OK"</code></pre>
       <li><strong>Solo mining (&ge; 8 GB RAM recommended):</strong> RandomX fast mode uses <code>2,080 MiB</code> RAM plus 2 MiB L3 cache per thread. Enable huge pages on Linux (<code>sudo sysctl -w vm.nr_hugepages=1280</code>) for ~15&ndash;30% higher hashrate.</li>
       <li><strong>RPC security:</strong> Keep unrestricted RPC (<code>19744</code>) bound to <code>127.0.0.1</code>. Always stop <code>ombred</code> cleanly with <code>exit</code> (avoid <code>kill -9</code>).</li>
     </ul>
-    <pre><code># 1. Generate a new Ombre wallet (primary mainnet addresses start with 2)
+    <pre data-lang="bash"><code># 1. Generate a new Ombre wallet (primary mainnet addresses start with 2)
 ./ombre-wallet-cli --generate-new-wallet ~/ombre-wallet --mnemonic-language English
 
 # 2. Run a pruned non-mining full node
 ./ombred --prune-blockchain --no-igd
 
 # 3. Solo-mine directly with ombred (machines with 8 GB+ RAM; use a primary 2... address)
-OMBRE_RANDOMX_FULL_MEM=1 ./ombred \
-  --start-mining &lt;YOUR_PRIMARY_OMBRE_ADDRESS&gt; \
-  --mining-threads 4</code></pre>
+OMBRE_RANDOMX_FULL_MEM=1 ./ombred   --start-mining &lt;YOUR_PRIMARY_OMBRE_ADDRESS&gt;   --mining-threads 4</code></pre>
 
     <h2 id="atomic-swaps">6. Decentralized Atomic Swaps (Monero Atomic Swap Architecture)</h2>
     <p>
@@ -622,21 +542,23 @@ OMBRE_RANDOMX_FULL_MEM=1 ./ombred \
       </ul>
     </div>
 
-    <h2 id="repos">7. Official Repositories</h2>
+    <h2 id="repos">7. Official Repositories &amp; References</h2>
     <ul>
       <li><strong>Ombre SourceForge Project Hub:</strong> <a href="https://sourceforge.net/p/ombre/">https://sourceforge.net/p/ombre/</a></li>
       <li><strong>Ombre v2.0.0 Main Source Code (SourceForge):</strong> <a href="https://sourceforge.net/p/ombre/code/">https://sourceforge.net/p/ombre/code/</a> (<code>git clone https://git.code.sf.net/p/ombre/code ombre</code>)</li>
       <li><strong>Legacy Ombre 1.x GitHub Releases (offline 1.5 reserve signing):</strong> <a href="https://github.com/ombre-project/ombre/releases">https://github.com/ombre-project/ombre/releases</a></li>
       <li><strong>Website Repository Only (GitHub Pages for <code>ombre.cash</code>):</strong> <a href="https://github.com/ombrecoin/ombrecoin.github.io">https://github.com/ombrecoin/ombrecoin.github.io</a></li>
+      <li><strong>BitcoinTalk Community Thread:</strong> <a href="https://bitcointalk.org/index.php?topic=3063727.340">https://bitcointalk.org/index.php?topic=3063727.340</a></li>
     </ul>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div><strong>ombre.cash</strong> &mdash; Maintained by Ahmad Yoosofan (<a href="mailto:yoosofan@gmx.com">yoosofan@gmx.com</a>). Static HTML/CSS/JS, zero trackers, zero CDNs, works without JS and over Tor.</div>
+      <div><strong>ombre.cash</strong> &mdash; Maintained by Ahmad Yoosofan (<a href="mailto:yoosofan@gmx.com">yoosofan@gmx.com</a>). Open-source experimental software provided &ldquo;AS IS&rdquo; under the 3-Clause BSD License; no financial advice. Static HTML/CSS/JS, zero trackers, zero CDNs, works without JS and over Tor.</div>
       <div class="footer-links">
-        <a href="index.html">Home</a>
-        <a href="devlog.html">Devlog</a>
+        <a href="https://sourceforge.net/p/ombre/code/">SourceForge Code</a>
+        <a href="https://t.me/joinchat/GS1FBBHCq6u-LdMIUoCjOw">Telegram Group</a>
+        <a href="https://bitcointalk.org/index.php?topic=3063727.340">BitcoinTalk</a>
         <a href="migration.html">Legacy 1.5</a>
         <a href="roadmap.html">Roadmap</a>
       </div>
@@ -644,4 +566,3 @@ OMBRE_RANDOMX_FULL_MEM=1 ./ombred \
   </footer>
 </body>
 </html>
-
