@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Roadmap &amp; Downloads &mdash; Ombre &ldquo;Phoenix&rdquo; v2.0.0 | ombre.cash</title>
-  <meta name="description" content="Phase 1 to Phase 6 development roadmap and upcoming checksummed downloads for Ombre Phoenix v2.0.0.">
+  <title>Roadmap, Repositories &amp; Downloads &mdash; Ombre v2.0.0 | ombre.cash</title>
+  <meta name="description" content="Phase 1 to Phase 6 development roadmap, SourceForge repositories, maintainer contact info, and future checksummed downloads for Ombre Phoenix v2.0.0.">
   <script>
   (function () {
     document.documentElement.classList.add('js');
@@ -41,9 +41,9 @@
       <nav id="site-nav" class="site-nav" aria-label="Primary">
         <a href="index.html">Home</a>
         <a href="devlog.html">Devlog</a>
-        <a href="migration.html">Legacy 1.x</a>
-        <a href="docs.html">Docs</a>
-        <a href="roadmap.html" aria-current="page">Roadmap</a>
+        <a href="migration.html">Legacy 1.5 &amp; Snapshot</a>
+        <a href="docs.html">Docs, Build &amp; Swaps</a>
+        <a href="roadmap.html" aria-current="page">Roadmap &amp; Links</a>
       </nav>
 
       <div class="header-actions">
@@ -53,9 +53,9 @@
   </header>
 
   <main id="main-content" class="container">
-    <h1>Roadmap &amp; Downloads</h1>
+    <h1>Roadmap, Repositories &amp; Downloads</h1>
     <p class="lead">
-      End-to-end release plan for Ombre &ldquo;Phoenix&rdquo; <code>v2.0.0</code>, from clean baseline to verified Mainnet launch.
+      End-to-end release plan for Ombre &ldquo;Phoenix&rdquo; <code>v2.0.0</code>, official SourceForge repositories, maintainer contact details, and future checksummed release verification.
     </p>
 
     <h2>Release Phases</h2>
@@ -72,27 +72,27 @@
           <tr>
             <th scope="row">Phase 1</th>
             <td><span class="badge badge-done">Complete</span></td>
-            <td>Clean fork of Monero <code>v0.18.5.4</code> (&ldquo;Fluorine Fermi&rdquo;) into <code>main</code>.</td>
+            <td>Clean fork baseline from upstream Monero (subsequently updated to <strong>Monero <code>v0.18.5.5</code></strong>).</td>
           </tr>
           <tr>
             <th scope="row">Phase 2</th>
             <td><span class="badge badge-done">Complete</span></td>
-            <td>Ombre chain identity, custom genesis, 9-decimal economics, launch-time &amp; difficulty guards, full Monero-service removal, branding/file headers, <code>block1.py</code> claims consensus, and 4-day (<code>5,760</code>-block) <code>tx_sanity_check</code> grace period.</td>
+            <td>Ombre chain identity, custom genesis, 9-decimal economics with <strong>0% dev fee</strong>, <code>&quot;OmbreRX1&quot;</code> PoW salt, launch-time &amp; difficulty guards, full Monero-service removal, <code>block1.py</code> claims consensus, and 4-day (<code>5,760</code>-block) <code>tx_sanity_check</code> grace period.</td>
           </tr>
           <tr>
             <th scope="row">Phase 3</th>
             <td><span class="badge badge-done">Complete</span></td>
-            <td>Two-user isolated build/audit workflow, <code>tests/ombre/run-tests.py</code>, 100% pass across all upstream suites (1,270 unit, 18 CTest, 175 core, 19 functional RPC) and 21 custom regression scripts (297 checks), plus two legacy 1.5.0 data-safety fixes.</td>
+            <td>Two-user isolated build/audit workflow, <code>tests/ombre/run-tests.py</code>, full pass across upstream suites (1,270 unit, 18 CTest, 175 core, 19 functional RPC) and 21 custom regression scripts (297 checks), two legacy 1.5.0 data-safety fixes, Monero <code>v0.18.5.5</code> update, and portable static <code>musl</code> Linux release build pipeline.</td>
           </tr>
           <tr>
             <th scope="row">Phase 4</th>
             <td><span class="badge badge-active">Next / In Progress</span></td>
-            <td>Companion ecosystem tools: <strong>XMRig</strong> port, <strong>P2Pool v4.18.1</strong> + Stratum mining pool, <strong>Onion Blockchain Explorer</strong>, and a zero-trust client-side <strong>Browser SPV wallet</strong> built on <code>monero-ts</code> WASM with legacy 14-word recovery.</td>
+            <td>Companion ecosystem tools: <strong>XMRig</strong> (<code>&quot;OmbreRX1&quot;</code>), <strong>P2Pool v4.18.1</strong> + Stratum mining pool, <strong>Onion Blockchain Explorer</strong>, zero-trust client-side <strong>Browser SPV wallet</strong> (<code>monero-ts</code> WASM with legacy 14-word recovery), and Monero-compatible <strong>atomic swap</strong> client configuration.</td>
           </tr>
           <tr>
             <th scope="row">Phase 5</th>
             <td><span class="badge badge-next">Planned</span></td>
-            <td><strong>Public Testnet &amp; Community Claims Audit</strong>: public claims manifest verification, open testing of <code>legacy.py</code> / <code>block1.py</code>, and ecosystem stress testing.</td>
+            <td><strong>Public Testnet &amp; Community Claims Audit</strong>: open verification of legacy 1.5 offline reserve proofs, public claims manifest review, and ecosystem stress testing.</td>
           </tr>
           <tr>
             <th scope="row">Phase 6</th>
@@ -105,27 +105,50 @@
 
     <h2 id="downloads">Downloads &amp; Checksum Verification</h2>
     <div class="callout">
-      <p><strong>Binaries Not Yet Published:</strong> Official checksummed release archives and signed SHA-256 manifests will be posted here starting with the Phase 5 Public Testnet release. Do not run unofficial or unsigned binaries claiming to be Ombre v2.0.0.</p>
+      <p><strong>Pre-Release Status:</strong> Official checksummed <code>v2.0.0</code> binaries will be published starting with the Phase 5 Public Testnet release. In the meantime, legacy 1.5 holders can download the <a href="migration.html#snapshot">October 2026 blockchain snapshot</a> and legacy 1.5 binaries from the <a href="https://github.com/ombre-project/ombre/releases">old GitHub releases</a>, or build <code>v2.0.0</code> from source using the <a href="docs.html#static-linux-build">Static Linux Release Build Guide</a>.</p>
     </div>
 
-    <p>When release binaries are published, every archive will ship with a detached PGP signature and a <code>SHA256SUMS</code> manifest verifiable locally:</p>
-    <pre><code># Verify the signed checksum manifest (key fingerprint will be published at release)
+    <pre><code># Verify signed release manifests when binaries are published
 gpg --verify SHA256SUMS.asc SHA256SUMS
-
-# Verify your downloaded archive matches the manifest
 sha256sum -c --ignore-missing SHA256SUMS</code></pre>
+
+    <h2>Repositories &amp; Maintainer</h2>
+    <div class="grid-2">
+      <article class="card">
+        <h3>Official Repositories</h3>
+        <ul>
+          <li><strong>SourceForge Project Hub:</strong> <a href="https://sourceforge.net/p/ombre/">sourceforge.net/p/ombre</a></li>
+          <li><strong>Ombre v2.0.0 Core Source Code (SourceForge):</strong> <a href="https://sourceforge.net/p/ombre/code/">sourceforge.net/p/ombre/code</a></li>
+          <li><strong>Legacy 1.x Releases (Old GitHub):</strong> <a href="https://github.com/ombre-project/ombre/releases">github.com/ombre-project/ombre/releases</a></li>
+          <li><strong>Static Website Only (GitHub Pages):</strong> <a href="https://github.com/ombrecoin/ombrecoin.github.io">github.com/ombrecoin/ombrecoin.github.io</a></li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Maintainer &amp; Community Contact</h3>
+        <ul>
+          <li><strong>Lead Developer:</strong> Ahmad Yoosofan</li>
+          <li><strong>Main Telegram Group:</strong> <a href="https://t.me/REPLACE_WITH_OMBRE_GROUP">Ombre Main Telegram Chat</a></li>
+          <li><strong>Direct Telegram (required for &ge; 70,000 OMB claims):</strong> <a href="https://t.me/yoosofan">@yoosofan</a></li>
+          <li><strong>Public Email:</strong> <a href="mailto:yoosofan@gmx.com">yoosofan@gmx.com</a></li>
+          <li><strong>GitHub:</strong> <a href="https://github.com/yoosofan">github.com/yoosofan</a></li>
+          <li><strong>SourceForge:</strong> <a href="https://sourceforge.net/u/yoosofan/">sourceforge.net/u/yoosofan</a></li>
+          <li><strong>Bitbucket:</strong> <a href="https://bitbucket.org/yoosofan/">bitbucket.org/yoosofan</a></li>
+        </ul>
+      </article>
+    </div>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div><strong>ombre.cash</strong> &mdash; Static HTML/CSS/JS, zero trackers, zero third-party CDNs, works without JavaScript and over Tor.</div>
+      <div><strong>ombre.cash</strong> &mdash; Maintained by Ahmad Yoosofan (<a href="mailto:yoosofan@gmx.com">yoosofan@gmx.com</a>). Static HTML/CSS/JS, zero trackers, zero CDNs, works without JS and over Tor.</div>
       <div class="footer-links">
         <a href="index.html">Home</a>
         <a href="devlog.html">Devlog</a>
-        <a href="migration.html">Legacy 1.x</a>
+        <a href="migration.html">Legacy 1.5</a>
         <a href="docs.html">Docs</a>
       </div>
     </div>
   </footer>
 </body>
 </html>
+

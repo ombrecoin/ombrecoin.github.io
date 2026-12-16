@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ombre &ldquo;Phoenix&rdquo; v2.0.0 &mdash; ombre.cash</title>
-  <meta name="description" content="Ombre Phoenix v2.0.0 is a clean privacy cryptocurrency rebuild forked from Monero v0.18.5.4 with auditable block 1 legacy 1.x claims.">
+  <meta name="description" content="Ombre Phoenix v2.0.0 is a clean privacy cryptocurrency rebuild based on Monero v0.18.5.5 with 0% dev fee, OmbreRX1 PoW, and auditable block 1 legacy 1.5 claims.">
   <script>
   (function () {
     document.documentElement.classList.add('js');
@@ -41,9 +41,9 @@
       <nav id="site-nav" class="site-nav" aria-label="Primary">
         <a href="index.html" aria-current="page">Home</a>
         <a href="devlog.html">Devlog</a>
-        <a href="migration.html">Legacy 1.x</a>
-        <a href="docs.html">Docs</a>
-        <a href="roadmap.html">Roadmap</a>
+        <a href="migration.html">Legacy 1.5 &amp; Snapshot</a>
+        <a href="docs.html">Docs, Build &amp; Swaps</a>
+        <a href="roadmap.html">Roadmap &amp; Links</a>
       </nav>
 
       <div class="header-actions">
@@ -54,39 +54,44 @@
 
   <main id="main-content" class="container">
     <section class="hero">
-      <p><span class="badge badge-active">Development Status: Closing Phase 3 &rarr; Phase 4</span></p>
+      <p><span class="badge badge-active">Development Status: Closing Phase 3 &rarr; Phase 4 (Pre-Mainnet)</span></p>
       <h1>Ombre &ldquo;Phoenix&rdquo; v2.0.0</h1>
       <p class="lead">
-        A clean, minimalist privacy cryptocurrency rebuild forked from <strong>Monero v0.18.5.4 (&ldquo;Fluorine Fermi&rdquo;)</strong>, replacing the legacy 1.x codebase while preserving legacy holders&rsquo; balances through a deterministic, independently auditable <strong>block 1 claims transaction</strong>.
+        A fast, minimalist, private Proof-of-Work cryptocurrency rebuilt cleanly on <strong>Monero v0.18.5.5</strong> (forked from <code>v0.18.5.4</code> &ldquo;Fluorine Fermi&rdquo; with all <code>v0.18.5.5</code> updates applied). Ombre v2.0.0 removes the legacy 1.x development tax completely (<strong>0% dev fee</strong>), uses domain-separated <strong>RandomX v1 (<code>&quot;OmbreRX1&quot;</code>)</strong>, supports Monero-compatible decentralized atomic swaps at the protocol level, and protects verified legacy 1.5 holders via a deterministic, auditable <strong>block 1 claims transaction</strong>.
       </p>
       <div class="btn-row">
-        <a class="btn btn-primary" href="migration.html">Legacy 1.x Migration Guide</a>
-        <a class="btn" href="devlog.html">Read the Development Journey</a>
-        <a class="btn" href="docs.html">Technical Specifications</a>
+        <a class="btn btn-primary" href="migration.html">Legacy 1.5 Claims &amp; Oct 2026 Snapshot</a>
+        <a class="btn" href="docs.html#static-linux-build">Static Linux Release Build Guide</a>
+        <a class="btn" href="docs.html#atomic-swaps">Decentralized Atomic Swaps</a>
+        <a class="btn" href="https://sourceforge.net/p/ombre/code/">SourceForge Code Repo</a>
       </div>
     </section>
 
-    <h2>Why Ombre v2.0.0 Exists</h2>
+    <div class="callout callout-warn">
+      <p><strong>Pre-Release Notice:</strong> No public mainnet or testnet is live yet. Mainnet currently ships without seed nodes and uses a launch placeholder until Phase 6. Legacy 1.5 holders should join the <a href="https://t.me/REPLACE_WITH_OMBRE_GROUP">main Ombre Telegram group</a>, review the <a href="migration.html">eligibility rules and October 2026 snapshot</a>, and keep all legacy seeds and <code>.keys</code> files safely offline.</p>
+    </div>
+
+    <h2>Core Principles of Ombre v2.0.0</h2>
     <div class="grid">
       <article class="card">
         <h3>Modern Privacy From Block 1</h3>
-        <p>Built on the latest Monero <code>v0.18.5.4</code> baseline with Hard Fork v16 active from block 1: CLSAG ring signatures, Bulletproofs+, view tags, and RandomX v1 (<code>rx/0</code>).</p>
+        <p>Built on Monero <code>v0.18.5.5</code> with Hard Fork v16 active from block 1: CLSAG ring signatures (16-ring size), Bulletproofs+, view tags, mandatory RingCT, Dandelion++, and domain-separated RandomX v1 (<code>&quot;OmbreRX1&quot;</code>).</p>
       </article>
       <article class="card">
-        <h3>Auditable Legacy 1.x Continuity</h3>
-        <p>Legacy Ombre 1.x balances are carried forward via a deterministic block 1 claims transaction built and verified by <code>utils/ombre/block1.py</code> and <code>utils/ombre/legacy.py</code>.</p>
+        <h3>0% Dev Tax &amp; Fair Continuity</h3>
+        <p>100% of mined block rewards go to miners. Legacy 1.x dev-fund addresses are excluded from block 1 claims, and strict claim verification prevents tens of millions of coins lost in the <strong>TradeOgre</strong> seizure from being dumped on the upgraded chain.</p>
       </article>
       <article class="card">
-        <h3>Zero Monero Network Leakage</h3>
-        <p>Completely stripped of Monero seed nodes, checkpoints, MoneroPulse domains, update endpoints, and Ledger HIDAPI code, with an independent genesis block and dedicated ports.</p>
+        <h3>Decentralized Atomic Swaps</h3>
+        <p>Because Ombre preserves Monero <code>v0.18.5.5</code>&rsquo;s cryptographic primitives (Ed25519 keys, RingCT, CLSAG, and wallet RPC), it supports trustless cross-chain atomic swaps (adaptor-signature protocols like Eigenwallet/COMIT and BasicSwap) without centralized exchanges.</p>
+      </article>
+      <article class="card">
+        <h3>Clean Separation &amp; Self-Contained Source</h3>
+        <p>Zero Monero seed nodes, checkpoints, MoneroPulse domains, update endpoints, or Ledger/Trezor hardware-wallet dependencies. All source code lives on <a href="https://sourceforge.net/p/ombre/code/">SourceForge</a>; GitHub hosts only this static website and legacy 1.x archive releases.</p>
       </article>
     </div>
 
-    <div class="callout callout-warn">
-      <p><strong>Pre-Release Notice:</strong> Ombre v2.0.0 is finishing Phase 3 verification and transitioning into Phase 4 ecosystem tooling (miner, P2Pool, block explorer, and client-side WASM wallet). <strong>Mainnet is not live yet.</strong> Keep your legacy 1.x seeds, <code>.keys</code> files, and chain backups safely offline until the Public Testnet Claims Audit begins.</p>
-    </div>
-
-    <h2>Quick Specification Snapshot</h2>
+    <h2>Quick Technical Snapshot</h2>
     <div class="table-wrap">
       <table>
         <thead>
@@ -97,49 +102,74 @@
         </thead>
         <tbody>
           <tr>
-            <th scope="row">Upstream Baseline</th>
-            <td>Monero <code>v0.18.5.4</code> (&ldquo;Fluorine Fermi&rdquo;)</td>
+            <th scope="row">Upstream Monero Base</th>
+            <td>Monero <code>v0.18.5.5</code> (clean rebuild from <code>v0.18.5.4</code> with all <code>v0.18.5.5</code> fixes integrated)</td>
           </tr>
           <tr>
             <th scope="row">Ticker &amp; Precision</th>
             <td><code>OMB</code> &mdash; 9 decimal places (<code>COIN = 10<sup>9</sup></code> atomic units: <code>ombre</code>, <code>milliombre</code>, <code>microombre</code>, <code>nanoombre</code>)</td>
           </tr>
           <tr>
-            <th scope="row">Maximum Supply &amp; Emission</th>
-            <td><code>1,000,000,000 OMB</code> (<code>10<sup>18</sup></code> atomic units); block reward <code>(MONEY_SUPPLY - already_generated_coins) / 50,000,000</code>, starting at <code>20 OMB</code>, zero tail emission</td>
+            <th scope="row">Supply &amp; Emission</th>
+            <td><code>1,000,000,000 OMB</code> hard cap (<code>10<sup>18</sup></code> atomic units); block reward <code>floor((10<sup>18</sup> - already_generated_coins) / 50,000,000)</code>; zero tail emission; <strong>0% dev fee</strong></td>
           </tr>
           <tr>
             <th scope="row">Block Target &amp; PoW</th>
-            <td><code>60 s</code> block target, Hard Fork v16 from block 1, RandomX v1 (<code>rx/0</code>)</td>
+            <td><code>60 s</code> block target, Hard Fork v16 from block 1, RandomX v1 with dedicated <code>&quot;OmbreRX1&quot;</code> Argon2 salt</td>
           </tr>
           <tr>
-            <th scope="row">Mainnet Ports (P2P / RPC)</th>
-            <td><code>19743</code> / <code>19744</code></td>
+            <th scope="row">Mainnet Ports (P2P / RPC / ZMQ)</th>
+            <td><code>19743</code> / <code>19744</code> / <code>19745</code></td>
           </tr>
           <tr>
             <th scope="row">Mainnet Address Prefixes</th>
-            <td><code>7</code> (standard) / <code>8</code> (integrated) / <code>13</code> (subaddress)</td>
+            <td><code>7</code> (primary <code>2...</code>) / <code>8</code> (integrated) / <code>13</code> (subaddress <code>3...</code>)</td>
           </tr>
           <tr>
             <th scope="row">URI &amp; OpenAlias</th>
             <td><code>ombre:</code> URI scheme, <code>oa1:omb</code> OpenAlias tag</td>
           </tr>
           <tr>
-            <th scope="row">Mainnet Genesis Hash</th>
-            <td><code>2332d5cb...</code></td>
+            <th scope="row">Legacy Snapshot (Mid-Oct 2026)</th>
+            <td>Block height <code>3,079,572</code> &mdash; SHA-256 <code>7a096793f5d0a6ff2d3da93b20f2e16e1e41dd7f96612d3b3aae568939c2fe01</code> (<a href="migration.html#snapshot">download mirrors</a>)</td>
           </tr>
         </tbody>
       </table>
     </div>
-    <p class="muted">See <a href="docs.html">Technical Documentation</a> for testnet/stagenet parameters, binary names, and verification details.</p>
+
+    <h2>Maintainer, Repositories &amp; Community</h2>
+    <div class="grid-2">
+      <article class="card">
+        <h3>Lead Developer &amp; Maintainer</h3>
+        <ul>
+          <li><strong>Name:</strong> Ahmad Yoosofan</li>
+          <li><strong>Telegram:</strong> <a href="https://t.me/yoosofan">@yoosofan</a></li>
+          <li><strong>Public Email:</strong> <a href="mailto:yoosofan@gmx.com">yoosofan@gmx.com</a></li>
+          <li><strong>GitHub:</strong> <a href="https://github.com/yoosofan">github.com/yoosofan</a></li>
+          <li><strong>SourceForge:</strong> <a href="https://sourceforge.net/u/yoosofan/">sourceforge.net/u/yoosofan</a></li>
+          <li><strong>Bitbucket:</strong> <a href="https://bitbucket.org/yoosofan/">bitbucket.org/yoosofan</a></li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Official Project Links</h3>
+        <ul>
+          <li><strong>Main Telegram Community:</strong> <a href="https://t.me/REPLACE_WITH_OMBRE_GROUP">Ombre Main Telegram Chat</a> (required for legacy 1.5 claims)</li>
+          <li><strong>SourceForge Project Hub:</strong> <a href="https://sourceforge.net/p/ombre/">sourceforge.net/p/ombre</a></li>
+          <li><strong>Ombre v2.0.0 Core Code (SourceForge):</strong> <a href="https://sourceforge.net/p/ombre/code/">sourceforge.net/p/ombre/code</a></li>
+          <li><strong>Legacy 1.x Releases (Old GitHub):</strong> <a href="https://github.com/ombre-project/ombre/releases">github.com/ombre-project/ombre/releases</a></li>
+          <li><strong>Website Source Only (GitHub Pages):</strong> <a href="https://github.com/ombrecoin/ombrecoin.github.io">github.com/ombrecoin/ombrecoin.github.io</a></li>
+        </ul>
+      </article>
+    </div>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div><strong>ombre.cash</strong> &mdash; Static HTML/CSS/JS, zero trackers, zero third-party CDNs, works without JavaScript and over Tor.</div>
+      <div><strong>ombre.cash</strong> &mdash; Maintained by Ahmad Yoosofan (<a href="mailto:yoosofan@gmx.com">yoosofan@gmx.com</a>). Static HTML/CSS/JS, zero trackers, zero CDNs, works without JS and over Tor.</div>
       <div class="footer-links">
-        <a href="devlog.html">Devlog</a>
-        <a href="migration.html">Legacy 1.x</a>
+        <a href="https://sourceforge.net/p/ombre/code/">SourceForge Code</a>
+        <a href="https://t.me/REPLACE_WITH_OMBRE_GROUP">Telegram</a>
+        <a href="migration.html">Legacy 1.5</a>
         <a href="docs.html">Docs</a>
         <a href="roadmap.html">Roadmap</a>
       </div>
@@ -147,3 +177,4 @@
   </footer>
 </body>
 </html>
+

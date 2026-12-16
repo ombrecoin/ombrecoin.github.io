@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Legacy 1.x Migration &amp; Claims &mdash; Ombre &ldquo;Phoenix&rdquo; v2.0.0 | ombre.cash</title>
-  <meta name="description" content="How Ombre Phoenix v2.0.0 protects legacy 1.x databases and wallets and preserves balances via legacy.py and the deterministic block 1 claims transaction.">
+  <title>Legacy 1.5 Migration, Eligibility &amp; Snapshot &mdash; Ombre v2.0.0 | ombre.cash</title>
+  <meta name="description" content="Legacy Ombre 1.5 claim eligibility rules, TradeOgre collapse context, offline Docker proof-of-reserve instructions, and October 2026 block 3079572 snapshot downloads.">
   <script>
   (function () {
     document.documentElement.classList.add('js');
@@ -41,9 +41,9 @@
       <nav id="site-nav" class="site-nav" aria-label="Primary">
         <a href="index.html">Home</a>
         <a href="devlog.html">Devlog</a>
-        <a href="migration.html" aria-current="page">Legacy 1.x</a>
-        <a href="docs.html">Docs</a>
-        <a href="roadmap.html">Roadmap</a>
+        <a href="migration.html" aria-current="page">Legacy 1.5 &amp; Snapshot</a>
+        <a href="docs.html">Docs, Build &amp; Swaps</a>
+        <a href="roadmap.html">Roadmap &amp; Links</a>
       </nav>
 
       <div class="header-actions">
@@ -53,50 +53,140 @@
   </header>
 
   <main id="main-content" class="container">
-    <h1>Legacy 1.x Migration &amp; Claims Guide</h1>
+    <h1>Legacy 1.5 Migration, Eligibility &amp; Snapshot</h1>
     <p class="lead">
-      Ombre &ldquo;Phoenix&rdquo; <code>v2.0.0</code> replaces the legacy 1.x chain with a fresh Monero <code>v0.18.5.4</code>-based blockchain while preserving legacy holders&rsquo; balances through a deterministic, publicly auditable <strong>block 1 claims transaction</strong>.
+      Ombre &ldquo;Phoenix&rdquo; <code>v2.0.0</code> replaces the legacy 1.x blockchain with a clean Monero <code>v0.18.5.5</code>-based chain while carrying forward verified legacy holders&rsquo; balances through a deterministic, publicly auditable <strong>block 1 claims transaction</strong>.
     </p>
 
-    <div class="callout callout-warn">
-      <p><strong>Safety First:</strong> Before running any conversion or upgrade tool, make an offline, read-only backup of your legacy 1.x seed phrases, <code>.keys</code> files, and any existing data directories. Never enter your seed phrase into any unverified third-party website.</p>
+    <div class="toc-bar">
+      <strong>On this page:</strong>
+      <a href="#eligibility">Claim Eligibility Criteria</a>
+      <a href="#tradeogre">Why Verification Exists (TradeOgre Collapse)</a>
+      <a href="#snapshot">October 2026 Snapshot Download</a>
+      <a href="#safety">Legacy Data Protections</a>
+      <a href="#tools">legacy.py &amp; block1.py Verification</a>
     </div>
 
-    <h2>Built-In Legacy Data Protections</h2>
+    <div class="callout callout-warn">
+      <p><strong>Never Expose Private Keys or Seeds:</strong> Back up your legacy 1.5 seed phrases and <code>.keys</code> files offline before starting. Neither Ahmad Yoosofan nor any community member will ever ask for your seed phrase or private spend key. All reserve proofs are signed strictly <strong>offline</strong>.</p>
+    </div>
+
+    <h2 id="eligibility">1. Eligibility Criteria for Legacy 1.5 User Funds</h2>
     <p>
-      During Phase 3, Ombre v2.0.0 was tested directly against real legacy Ombre <code>1.5.0</code> databases and wallets. Both the daemon and wallet enforce strict non-destructive refusal rules:
+      To protect legitimate Ombre holders and keep abandoned or exchange-seized supply out of the upgraded chain, every legacy 1.5 claim must satisfy the following rules:
     </p>
     <div class="grid">
       <article class="card">
-        <h3>Read-Only LMDB Refusal</h3>
-        <p><code>ombred</code> checks existing LMDB directories in <strong>read-only mode</strong> before opening for writing. If a legacy v1 database is detected, <code>ombred</code> refuses it cleanly and leaves every byte on disk unchanged.</p>
+        <h3>Requirement 1: Main Telegram Membership</h3>
+        <p>Claimants must be a member of the <a href="https://t.me/REPLACE_WITH_OMBRE_GROUP">main Ombre Telegram group</a> to be eligible to receive migrated funds. Announcements, audit windows, and claim submission status are coordinated there.</p>
       </article>
       <article class="card">
-        <h3>Untouched Legacy <code>.keys</code> Files</h3>
-        <p>Ombre&rsquo;s wallet detects and refuses legacy 1.x <code>.keys</code> files without modifying or rewriting them and without advising users to delete their wallet cache.</p>
+        <h3>Wallets Under 70,000 OMB</h3>
+        <p>Holders with balances <strong>strictly less than <code>70,000 OMB</code></strong> prove ownership completely <strong>offline</strong> by generating a signed reserve proof against the <a href="#snapshot">October 2026 snapshot</a> using the legacy Ombre 1.5 release from the <a href="https://github.com/ombre-project/ombre/releases">old GitHub releases</a> running inside an isolated <strong>Docker</strong> container.</p>
+      </article>
+      <article class="card">
+        <h3>Wallets With 70,000 OMB or More</h3>
+        <p>Holders with balances of <strong><code>70,000 OMB</code> or more</strong> must contact <strong>Ahmad Yoosofan</strong> (<a href="https://t.me/yoosofan">@yoosofan</a>) directly inside the <a href="https://t.me/REPLACE_WITH_OMBRE_GROUP">main Ombre Telegram chat</a> for additional verification before their claim is included in the block 1 manifest.</p>
       </article>
     </div>
 
-    <h2>Legacy Seed &amp; Address Conversion (<code>utils/ombre/legacy.py</code>)</h2>
+    <p class="muted">
+      Note: Legacy 1.x project development-fund addresses are excluded from block 1 claims. Every included claim is paid to the corresponding Ombre v2.0.0 address sharing the legacy address&rsquo;s keys, and claim outputs unlock after 60 blocks (spendable from Block 61).
+    </p>
+
+    <h2 id="tradeogre">2. Why These Rules Exist: The Fall of TradeOgre</h2>
+    <div class="callout callout-danger">
+      <p><strong>Protecting Ombre&rsquo;s Future Supply From Exchange-Seized Coins:</strong></p>
+      <p>
+        For years, <strong>TradeOgre</strong>&mdash;a centralized, no-KYC cryptocurrency exchange operating since 2018&mdash;held <strong>tens of millions of legacy Ombre coins</strong> across user deposit and exchange wallets. In <strong>September 2025</strong>, TradeOgre was abruptly shut down and dismantled by Canada&rsquo;s Royal Canadian Mounted Police (RCMP), who seized over CAD $56 million (US $40 million+) in digital assets across the platform.
+      </p>
+      <p>
+        Blindly migrating tens of millions of coins sitting in seized, compromised, or unreachable exchange wallets would create a severe existential threat to Ombre <code>v2.0.0</code>: any party gaining control of those legacy exchange wallets could dump tens of millions of OMB onto future exchanges, collapsing liquidity and punishing genuine self-custody holders and miners. Requiring Telegram community participation, offline proof-of-reserve signing for balances under <code>70,000 OMB</code>, and direct review by Ahmad Yoosofan for balances of <code>70,000 OMB</code> or more ensures that real community members recover their funds while exchange-trapped and seized balances cannot be weaponized against the upgraded network.
+      </p>
+    </div>
+
+    <h2 id="snapshot">3. Legacy Ombre 1.5 Blockchain Snapshot (Mid-October 2026)</h2>
     <p>
-      Because Ombre v2.0.0 uses updated address prefixes (Mainnet <code>7</code> / <code>8</code> / <code>13</code>) and modern Monero wallet storage, legacy credentials are converted offline using <code>utils/ombre/legacy.py</code> inside the Ombre repository.
+      To sign your proof of reserve offline without relying on legacy peer-to-peer nodes, use the frozen legacy 1.5 blockchain snapshot captured in <strong>mid-October 2026</strong> at block height <code>3,079,572</code>:
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Field</th>
+            <th scope="col">Verified Snapshot Details</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Snapshot Date</th>
+            <td>Mid-October 2026</td>
+          </tr>
+          <tr>
+            <th scope="row">Block Height</th>
+            <td><code>3,079,572</code></td>
+          </tr>
+          <tr>
+            <th scope="row">SHA-256 Checksum</th>
+            <td><code>7a096793f5d0a6ff2d3da93b20f2e16e1e41dd7f96612d3b3aae568939c2fe01</code></td>
+          </tr>
+          <tr>
+            <th scope="row">Download Mirror 1 (MEGA)</th>
+            <td><a href="https://mega.nz/file/0dsFlaza#K4O96R1dvuYTGOfDMcsDaO68ClkJcD7adrRtjTgOqvs">Download from mega.nz</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Download Mirror 2 (Google Drive)</th>
+            <td><a href="https://drive.google.com/file/d/1dO63XA7eKfqqMa4WcBjqrMmNrF7oXf5o/view?usp=sharing">Download from Google Drive</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Legacy 1.5 Software (for Docker)</th>
+            <td><a href="https://github.com/ombre-project/ombre/releases">github.com/ombre-project/ombre/releases</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <details>
+      <summary>Verify the downloaded snapshot checksum (and why MEGA and Google Drive show different sizes)</summary>
+      <p>
+        Web storage dashboards mix decimal (base-10, <code>1 GB = 1,000<sup>3</sup></code> bytes) and binary (base-2, <code>1 GiB = 1,024<sup>3</sup></code> bytes) rounding, which makes the exact same archive appear ~7.4% larger or smaller in the browser UI. Always verify integrity with <code>sha256sum</code> after downloading:
+      </p>
+      <pre><code>sha256sum &lt;downloaded-snapshot-file&gt;
+# Expected output:
+# 7a096793f5d0a6ff2d3da93b20f2e16e1e41dd7f96612d3b3aae568939c2fe01</code></pre>
+      <p>
+        Only proceed if the hash matches character for character. Run the legacy 1.5 daemon and wallet strictly offline inside Docker (e.g., <code>docker run --network none ...</code>) against a read-only copy of the snapshot when signing your proof of reserve.
+      </p>
+    </details>
+
+    <h2 id="safety">4. Built-In Legacy Data Protections in Ombre v2.0.0</h2>
+    <p>
+      Tested directly against real legacy Ombre <code>1.5.0</code> databases and wallets during Phase 3, both the new daemon and wallet enforce non-destructive refusal rules:
+    </p>
+    <div class="grid-2">
+      <article class="card">
+        <h3>Read-Only LMDB Refusal</h3>
+        <p><code>ombred</code> inspects existing LMDB directories in <strong>read-only mode</strong> before opening for writing. Legacy v1 databases are refused cleanly, leaving <code>data.mdb</code> byte-for-byte unchanged.</p>
+      </article>
+      <article class="card">
+        <h3>Untouched Legacy <code>.keys</code> Files</h3>
+        <p><code>ombre-wallet-cli</code> detects and refuses legacy 1.x <code>.keys</code> files without modifying or rewriting them and without advising users to delete wallet caches.</p>
+      </article>
+    </div>
+
+    <h2 id="tools">5. Address Conversion &amp; Deterministic Block 1 Audit (<code>legacy.py</code> &amp; <code>block1.py</code>)</h2>
+    <p>
+      Both audit scripts ship in the <a href="https://sourceforge.net/p/ombre/code/">SourceForge repository</a> and use only the Python 3.15+ standard library (zero third-party packages):
     </p>
     <ul>
-      <li><strong>Supported legacy seed lengths:</strong> <code>12</code>, <code>14</code>, <code>24</code>, <code>25</code>, and <code>26</code>-word seeds.</li>
-      <li><strong>Supported seed formats:</strong> Both <code>kurz</code> and <code>long</code> formats across all <strong>12 word lists</strong>.</li>
-      <li><strong>Supported legacy main addresses:</strong> <code>cash...</code>, <code>Shade...</code>, and <code>Shad3...</code> addresses.</li>
-      <li><strong>Output:</strong> Derives the corresponding Ombre v2.0.0 claim address and restore keys so holders can verify their claim entry and restore into <code>ombre-wallet-cli</code> (or the upcoming Phase 4 client-side Browser SPV wallet with native 14-word recovery).</li>
+      <li><strong><code>utils/ombre/legacy.py</code>:</strong> Supports legacy <code>12</code>, <code>14</code>, <code>24</code>, <code>25</code>, and <code>26</code>-word seeds (<code>kurz</code> and <code>long</code>, all 12 word lists) and legacy main addresses (<code>cash...</code>, <code>Shade...</code>, <code>Shad3...</code>). Run <code>legacy.py seed</code> strictly <strong>offline</strong>&mdash;for legacy 14-word seeds, it prints raw private spend and view keys for <code>ombre-wallet-cli --generate-from-keys</code>.</li>
+      <li><strong><code>utils/ombre/block1.py</code>:</strong> Deterministically builds, hashes, and mines the single block 1 claims transaction from the public manifest so any user can confirm the manifest hash matches <code>BLOCK1_CLAIMS_TX_HASH</code> in <code>src/cryptonote_config.h</code>.</li>
     </ul>
+    <pre><code># Print the Ombre v2.0.0 address sharing a legacy address's keys
+python3.15 utils/ombre/legacy.py address &lt;LEGACY_ADDRESS&gt;
 
-    <h2>Deterministic Block 1 Claims Transaction (<code>utils/ombre/block1.py</code>)</h2>
-    <p>
-      Legacy balances are not credited through opaque manual payouts. Instead, <code>utils/ombre/block1.py</code> deterministically builds, hashes, and mines the single block 1 claims transaction directly from the published claims manifest:
-    </p>
-    <ol>
-      <li><strong>Inspect the manifest:</strong> During the Phase 5 Public Testnet &amp; Community Claims Audit, every legacy holder can independently verify that their converted claim address and expected balance appear accurately in the published claims manifest.</li>
-      <li><strong>Reproduce the block 1 hash:</strong> Anyone can run <code>utils/ombre/block1.py</code> locally against the manifest to confirm that the transaction and block 1 hash match consensus byte for byte.</li>
-      <li><strong>Restore and verify on Testnet, then Stagenet:</strong> Before Mainnet launch, holders will be able to test restoring their converted keys on Public Testnet and Stagenet to confirm spendability end to end.</li>
-    </ol>
+# Independently verify the published claims manifest against consensus
+python3.15 utils/ombre/block1.py hash --network mainnet --manifest &lt;manifest.txt&gt;</code></pre>
 
     <details>
       <summary>Why is there a 4-day (5,760-block) early-chain grace period?</summary>
@@ -108,7 +198,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div><strong>ombre.cash</strong> &mdash; Static HTML/CSS/JS, zero trackers, zero third-party CDNs, works without JavaScript and over Tor.</div>
+      <div><strong>ombre.cash</strong> &mdash; Maintained by Ahmad Yoosofan (<a href="mailto:yoosofan@gmx.com">yoosofan@gmx.com</a>). Static HTML/CSS/JS, zero trackers, zero CDNs, works without JS and over Tor.</div>
       <div class="footer-links">
         <a href="index.html">Home</a>
         <a href="devlog.html">Devlog</a>
@@ -119,3 +209,5 @@
   </footer>
 </body>
 </html>
+
+

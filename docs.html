@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Documentation &amp; Specs &mdash; Ombre &ldquo;Phoenix&rdquo; v2.0.0 | ombre.cash</title>
-  <meta name="description" content="Complete technical specifications, network ports, address prefixes, binaries, and verification guide for Ombre Phoenix v2.0.0.">
+  <title>Documentation, Static Linux Build &amp; Atomic Swaps &mdash; Ombre v2.0.0 | ombre.cash</title>
+  <meta name="description" content="Complete technical specifications, portable static musl Linux release build manual, node & solo-mining guide, and decentralized Monero-compatible atomic swaps for Ombre Phoenix v2.0.0.">
   <script>
   (function () {
     document.documentElement.classList.add('js');
@@ -41,9 +41,9 @@
       <nav id="site-nav" class="site-nav" aria-label="Primary">
         <a href="index.html">Home</a>
         <a href="devlog.html">Devlog</a>
-        <a href="migration.html">Legacy 1.x</a>
-        <a href="docs.html" aria-current="page">Docs</a>
-        <a href="roadmap.html">Roadmap</a>
+        <a href="migration.html">Legacy 1.5 &amp; Snapshot</a>
+        <a href="docs.html" aria-current="page">Docs, Build &amp; Swaps</a>
+        <a href="roadmap.html">Roadmap &amp; Links</a>
       </nav>
 
       <div class="header-actions">
@@ -53,12 +53,23 @@
   </header>
 
   <main id="main-content" class="container">
-    <h1>Technical Documentation &amp; Specifications</h1>
+    <h1>Technical Documentation, Build Guide &amp; Atomic Swaps</h1>
     <p class="lead">
-      Canonical protocol constants, network ports, address prefixes, binaries, and test-suite verification reference for Ombre &ldquo;Phoenix&rdquo; <code>v2.0.0</code>.
+      Verified protocol constants, portable static Linux release build manual (targeting ~10 years of <code>x86_64</code> Linux distributions), node and solo-mining reference, and decentralized atomic swap guidance for Ombre &ldquo;Phoenix&rdquo; <code>v2.0.0</code>.
     </p>
 
-    <h2>1. Core Protocol Specifications</h2>
+    <div class="toc-bar">
+      <strong>Sections:</strong>
+      <a href="#specs">1. Protocol Specs</a>
+      <a href="#ports">2. Ports &amp; Prefixes</a>
+      <a href="#binaries">3. Binaries &amp; Env Vars</a>
+      <a href="#static-linux-build">4. Portable Static Linux Release Build</a>
+      <a href="#running">5. Running a Node &amp; Solo Mining</a>
+      <a href="#atomic-swaps">6. Decentralized Atomic Swaps</a>
+      <a href="#repos">7. Repositories</a>
+    </div>
+
+    <h2 id="specs">1. Core Protocol Specifications</h2>
     <div class="table-wrap">
       <table>
         <thead>
@@ -73,32 +84,36 @@
             <td>Ombre &ldquo;Phoenix&rdquo; <code>v2.0.0</code></td>
           </tr>
           <tr>
-            <th scope="row">Upstream Codebase</th>
-            <td>Monero <code>v0.18.5.4</code> (&ldquo;Fluorine Fermi&rdquo;)</td>
+            <th scope="row">Upstream Monero Base</th>
+            <td>Monero <code>v0.18.5.5</code> (clean rebuild from <code>v0.18.5.4</code> carrying all <code>v0.18.5.5</code> updates)</td>
           </tr>
           <tr>
-            <th scope="row">Ticker</th>
-            <td><code>OMB</code></td>
-          </tr>
-          <tr>
-            <th scope="row">Decimal Precision &amp; Units</th>
-            <td>9 decimal places (<code>COIN = 10<sup>9</sup></code> atomic units): <code>ombre</code>, <code>milliombre</code>, <code>microombre</code>, <code>nanoombre</code></td>
+            <th scope="row">Ticker &amp; Atomic Units</th>
+            <td><code>OMB</code> &mdash; 9 decimal places (<code>COIN = 10<sup>9</sup></code>): <code>ombre</code>, <code>milliombre</code>, <code>microombre</code>, <code>nanoombre</code></td>
           </tr>
           <tr>
             <th scope="row">Maximum Supply</th>
-            <td><code>1,000,000,000 OMB</code> (<code>10<sup>18</sup></code> atomic units)</td>
+            <td><code>1,000,000,000 OMB</code> hard cap (<code>10<sup>18</sup></code> atomic units)</td>
           </tr>
           <tr>
-            <th scope="row">Block Reward Formula</th>
-            <td><code>(MONEY_SUPPLY - already_generated_coins) / 50,000,000</code> (starts at <code>20 OMB</code>; zero tail emission)</td>
+            <th scope="row">Emission Formula</th>
+            <td><code>floor((10<sup>18</sup> - already_generated_coins) / 50,000,000)</code>; Genesis Block 0 pays <code>20 OMB</code>; smooth exponential decay (~65.94-year mining half-life); <strong>zero tail emission</strong></td>
           </tr>
           <tr>
-            <th scope="row">Block Target</th>
-            <td><code>60 s</code></td>
+            <th scope="row">Developer Fee / Tax</th>
+            <td><strong>0%</strong> (100% of mined block rewards go to miners; legacy 1.x dev-fund addresses excluded from Block 1 claims)</td>
           </tr>
           <tr>
-            <th scope="row">Consensus &amp; Cryptography</th>
-            <td>Hard Fork v16 from block 1: CLSAG, Bulletproofs+, view tags, RandomX v1 (<code>rx/0</code>)</td>
+            <th scope="row">Block Target &amp; Future Limit</th>
+            <td><code>60 s</code> block target (1,440 blocks/day; 525,600 blocks/year); strict <strong>10-minute (<code>600 s</code>)</strong> future-timestamp limit</td>
+          </tr>
+          <tr>
+            <th scope="row">Consensus &amp; PoW</th>
+            <td>Hard Fork v16 from block 1: CLSAG (16-ring size), Bulletproofs+, view tags, mandatory RingCT, RandomX v1 with Ombre&rsquo;s dedicated <code>&quot;OmbreRX1&quot;</code> Argon2 salt</td>
+          </tr>
+          <tr>
+            <th scope="row">Unlock Windows</th>
+            <td>10 blocks (~10 min) for regular transfers; 60 blocks (~60 min) for mined coinbase &amp; Block 1 claims (spendable from Block 61)</td>
           </tr>
           <tr>
             <th scope="row">Early-Chain Grace Period</th>
@@ -109,14 +124,14 @@
             <td><code>ombre:</code> URI scheme; <code>oa1:omb</code> OpenAlias tag</td>
           </tr>
           <tr>
-            <th scope="row">Mainnet Genesis Block</th>
-            <td><code>2332d5cb...</code></td>
+            <th scope="row">Clean Separation</th>
+            <td>Zero Monero seeds, checkpoints, MoneroPulse domains, auto-update endpoints, or Ledger/Trezor hardware-wallet coupling; custom mainnet genesis (<code>2332d5cb...</code>)</td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <h2>2. Network Ports &amp; Address Prefixes</h2>
+    <h2 id="ports">2. Network Ports &amp; Address Prefixes</h2>
     <div class="table-wrap">
       <table>
         <thead>
@@ -124,6 +139,7 @@
             <th scope="col">Network</th>
             <th scope="col">P2P Port</th>
             <th scope="col">RPC Port</th>
+            <th scope="col">ZMQ RPC Port</th>
             <th scope="col">Standard Prefix</th>
             <th scope="col">Integrated Prefix</th>
             <th scope="col">Subaddress Prefix</th>
@@ -134,14 +150,16 @@
             <th scope="row">Mainnet</th>
             <td><code>19743</code></td>
             <td><code>19744</code></td>
-            <td><code>7</code></td>
+            <td><code>19745</code></td>
+            <td><code>7</code> (starts with <code>2...</code>)</td>
             <td><code>8</code></td>
-            <td><code>13</code></td>
+            <td><code>13</code> (starts with <code>3...</code>)</td>
           </tr>
           <tr>
             <th scope="row">Testnet</th>
             <td><code>29743</code></td>
             <td><code>29744</code></td>
+            <td><code>29745</code></td>
             <td><code>85</code></td>
             <td><code>86</code></td>
             <td><code>91</code></td>
@@ -150,6 +168,7 @@
             <th scope="row">Stagenet</th>
             <td><code>39743</code></td>
             <td><code>39744</code></td>
+            <td><code>39745</code></td>
             <td><code>109</code></td>
             <td><code>110</code></td>
             <td><code>115</code></td>
@@ -158,81 +177,471 @@
       </table>
     </div>
 
-    <h2>3. Binaries &amp; Utilities</h2>
+    <h2 id="binaries">3. Binaries, Utilities &amp; Environment Variables</h2>
+    <div class="grid-2">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Executable / Script</th>
+              <th scope="col">Role</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>ombred</code></td>
+              <td>Full node daemon (P2P sync, consensus, JSON-RPC, read-only legacy LMDB protection)</td>
+            </tr>
+            <tr>
+              <td><code>ombre-wallet-cli</code></td>
+              <td>Interactive CLI wallet (refuses legacy 1.x <code>.keys</code> files untouched)</td>
+            </tr>
+            <tr>
+              <td><code>ombre-wallet-rpc</code></td>
+              <td>Programmatic JSON-RPC wallet for pools, explorers, and atomic swap clients</td>
+            </tr>
+            <tr>
+              <td><code>ombre-gen-ssl-cert</code>, <code>ombre-gen-trusted-multisig</code>, 9&times; <code>ombre-blockchain-*</code></td>
+              <td>SSL cert, multisig, and offline blockchain maintenance utilities (14 total binaries)</td>
+            </tr>
+            <tr>
+              <td><code>utils/ombre/legacy.py</code> &amp; <code>block1.py</code></td>
+              <td>Legacy seed/address conversion and deterministic Block 1 claims auditing (Python 3.15+ stdlib)</td>
+            </tr>
+            <tr>
+              <td><code>tests/ombre/run-tests.py</code></td>
+              <td>Unified upstream + custom Ombre regression test runner</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Environment Variable</th>
+              <th scope="col">Effect (Replaces <code>MONERO_*</code>)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>OMBRE_RANDOMX_FULL_MEM=1</code></td>
+              <td>Allocates the 2,080 MiB RandomX fast dataset during normal verification/sync (use only on systems with &ge; 4 GB RAM).</td>
+            </tr>
+            <tr>
+              <td><code>OMBRE_LOGS=&quot;*:INFO&quot;</code></td>
+              <td>Configures logging categories and verbosity levels.</td>
+            </tr>
+            <tr>
+              <td><code>OMBRE_USE_SOFTWARE_AES=1</code></td>
+              <td>Forces software AES on older CPUs or VMs without working hardware AES-NI passthrough.</td>
+            </tr>
+            <tr>
+              <td><code>DNS_PUBLIC=tcp://9.9.9.9</code></td>
+              <td>Routes DNSSEC queries over TCP (relevant for OpenAlias or DNS blocklists if a local router strips DNSSEC).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h2 id="static-linux-build">4. Building Portable Static Linux Release Binaries (10-Year Distro Compatibility)</h2>
+    <p>
+      This self-contained manual builds <strong>100% statically linked <code>x86_64</code> Linux release binaries</strong> for Ombre &ldquo;Phoenix&rdquo; <code>v2.0.0</code> on a modern <strong>Debian 13 (&ldquo;Trixie&rdquo;) <code>x86_64</code></strong> host (or comparable recent Debian/Ubuntu system). Only Step 1 installs standard host build utilities via <code>apt</code>; Steps 2&ndash;8 keep the compiler toolchain, pinned static dependencies, object files, and release archive strictly inside the cloned <code>ombre/</code> directory. Deleting <code>ombre/</code> leaves the host clean.
+    </p>
+
+    <h3>Why This Method Is Used</h3>
+    <p>
+      Modern distributions such as Debian 13 ship <code>glibc 2.41</code> and <code>GCC 14.2</code>, whereas Ombre&rsquo;s <code>contrib/depends</code> pins Boost <code>1.69.0</code>. Compiling directly with the host toolchain fails Boost under <code>glibc &ge; 2.34</code> (where <code>PTHREAD_STACK_MIN</code> is no longer a compile-time constant), and dynamically linked binaries built against <code>glibc 2.41</code> fail on older distributions with <code>GLIBC_2.xx not found</code>.
+    </p>
+    <p>
+      Using a relocatable <strong>Bootlin <code>musl</code> cross-toolchain</strong> (<code>x86-64--musl--stable-2021.11-5</code>: <code>GCC 10.3.0</code>, <code>musl</code>, Linux 4.9 headers) inside <code>ombre/build/toolchain/</code> produces portable <code>x86_64</code> executables that run with zero shared-library dependencies across roughly a decade of Linux distributions with kernel <strong>4.9 or newer</strong>: Debian 10/11/12/13, Ubuntu 18.04&ndash;26.04, RHEL/Rocky/AlmaLinux 8/9/10, Fedora, Arch, openSUSE, and Alpine.
+    </p>
+
+    <h3>Which Output Directory to Distribute</h3>
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
-            <th scope="col">Executable / Script</th>
-            <th scope="col">Role</th>
+            <th scope="col">Folder / Archive</th>
+            <th scope="col">Contents</th>
+            <th scope="col">Ship to Other Linux Distros?</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><code>ombred</code></td>
-            <td>Full node daemon (P2P sync, consensus validation, JSON-RPC, read-only legacy LMDB protection)</td>
+            <td><code>build/dist/ombre-v2.0.0-linux-x64/</code> and <code>build/dist/ombre-linux-x64-v2.0.0.tar.bz2</code></td>
+            <td>All 14 <code>x86_64</code> static <code>musl</code> binaries, <strong>stripped</strong> of debug symbols.</td>
+            <td><strong>Yes</strong> &mdash; official portable release set.</td>
           </tr>
           <tr>
-            <td><code>ombre-wallet-cli</code></td>
-            <td>Interactive command-line wallet (refuses legacy 1.x <code>.keys</code> files without modifying them)</td>
+            <td><code>build/release-static-musl/bin/</code></td>
+            <td>The same 14 static <code>musl</code> binaries, <strong>unstripped</strong> (much larger on disk).</td>
+            <td>Keep locally only if symbols are needed for debugging or profiling.</td>
           </tr>
           <tr>
-            <td><code>ombre-wallet-rpc</code></td>
-            <td>Programmatic JSON-RPC wallet daemon for services, exchanges, and pools</td>
-          </tr>
-          <tr>
-            <td><code>ombre-blockchain-*</code></td>
-            <td>Offline blockchain maintenance utilities (import, export, stats, prune, depth, ancestors)</td>
-          </tr>
-          <tr>
-            <td><code>utils/ombre/legacy.py</code></td>
-            <td>Converts legacy 12/14/24/25/26-word seeds (<code>kurz</code>/<code>long</code>, 12 word lists) and <code>cash...</code> / <code>Shade...</code> / <code>Shad3...</code> addresses</td>
-          </tr>
-          <tr>
-            <td><code>utils/ombre/block1.py</code></td>
-            <td>Builds, hashes, and mines the deterministic block 1 claims transaction</td>
-          </tr>
-          <tr>
-            <td><code>tests/ombre/run-tests.py</code></td>
-            <td>Runs the full upstream and custom Ombre verification suites</td>
+            <td><code>build/release/bin/</code> <em>(native builds only)</em></td>
+            <td>Host binaries dynamically linked against the build machine&rsquo;s <code>glibc</code>.</td>
+            <td><strong>No</strong> &mdash; fails on older distributions with <code>GLIBC_2.xx not found</code>.</td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <h2>4. Clean Separation From Upstream Monero</h2>
-    <p>Ombre v2.0.0 removes upstream Monero network dependencies so nodes and wallets never contact Monero infrastructure:</p>
+    <h3>Step 1: Install Standard Host Build Tools (One-Time Setup)</h3>
+    <p>
+      On Debian 13, <code>libtool</code> provides <code>libtoolize</code> while <code>/usr/bin/libtool</code> lives in <code>libtool-bin</code>; both are required by <code>contrib/depends</code>.
+    </p>
+    <pre><code>sudo apt update &amp;&amp; sudo apt install -y \
+  ca-certificates git build-essential cmake pkg-config \
+  curl tar bzip2 xz-utils patch file \
+  autoconf automake libtool libtool-bin \
+  bsdmainutils bison gperf python3
+
+for cmd in git gcc g++ make cmake curl tar bzip2 xz patch file readelf autoconf automake libtool libtoolize pkg-config python3 bison gperf; do
+  command -v "$cmd" &gt;/dev/null || echo "MISSING: $cmd"
+done
+echo "STEP 1 OK"</code></pre>
+
+    <h3>Step 2: Check Disk Space, Filesystem, RAM, and Set <code>JOBS</code></h3>
     <ul>
-      <li>Zero Monero DNS or hardcoded seed nodes</li>
-      <li>Zero Monero checkpoints</li>
-      <li>Zero MoneroPulse domains</li>
-      <li>Zero Monero automatic update endpoints</li>
-      <li>Zero Ledger HIDAPI code</li>
+      <li><strong>Disk &amp; filesystem:</strong> Ensure at least <strong>12&ndash;15 GB</strong> free on a native Linux filesystem (<code>ext4</code>, <code>xfs</code>, or <code>btrfs</code> mounted with <code>exec</code>) with no spaces in the directory path. Do not build on FAT32, exFAT, or NTFS (POSIX symlinks and execute bits are required).</li>
+      <li><strong>Peak memory:</strong> Compiling peaks at <strong>nearly 6 GB of RAM at <code>JOBS=4</code></strong> (single-file peak on <code>src/wallet/wallet2.cpp</code> is ~3.1 GB per compiler thread).</li>
+    </ul>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Available RAM Before Build</th>
+            <th scope="col">Swap Recommendation</th>
+            <th scope="col">Recommended <code>JOBS</code></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Under 4 GB</td>
+            <td>4 GB swap required</td>
+            <td><code>JOBS=1</code></td>
+          </tr>
+          <tr>
+            <td>4 GB &ndash; 6 GB</td>
+            <td>2&ndash;4 GB swap recommended</td>
+            <td><code>JOBS=1</code> or <code>JOBS=2</code></td>
+          </tr>
+          <tr>
+            <td>7 GB &ndash; 11 GB (e.g., 8 GB system)</td>
+            <td>Optional 2&ndash;4 GB swap</td>
+            <td><code>JOBS=2</code> (or <code>JOBS=4</code> with swap &amp; apps closed)</td>
+          </tr>
+          <tr>
+            <td>12 GB &ndash; 23 GB (e.g., 16 GB system)</td>
+            <td>None needed</td>
+            <td><code>JOBS=4</code></td>
+          </tr>
+          <tr>
+            <td>24 GB or more</td>
+            <td>None needed</td>
+            <td><code>JOBS=8</code> (capped at <code>nproc</code>)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <pre><code>free -h &amp;&amp; nproc &amp;&amp; df -Th .
+
+# Export your chosen parallel job count (example: 4 on 8-16 GB+ systems)
+export JOBS=4
+echo "JOBS=$JOBS"</code></pre>
+
+    <details>
+      <summary>Optional: Add a temporary 4 GB swap file if available RAM is under 6 GB</summary>
+      <pre><code>sudo fallocate -l 4G /swapfile &amp;&amp; \
+sudo chmod 600 /swapfile &amp;&amp; \
+sudo mkswap /swapfile &amp;&amp; \
+sudo swapon /swapfile &amp;&amp; \
+free -h
+
+# Remove after the build finishes:
+# sudo swapoff /swapfile &amp;&amp; sudo rm /swapfile</code></pre>
+    </details>
+
+    <h3>Step 3: Clone the Ombre Repository From SourceForge</h3>
+    <p>
+      All bundled third-party code under <code>external/</code> is tracked directly in the repository (no Git submodules are required).
+    </p>
+    <pre><code>git clone https://git.code.sf.net/p/ombre/code ombre &amp;&amp; \
+cd ombre &amp;&amp; \
+export OMBRE_ROOT="$PWD" &amp;&amp; \
+git log --oneline -1 &amp;&amp; \
+echo "STEP 3 OK"</code></pre>
+
+    <h3>Step 4: Download, Verify, Relocate, and Smoke-Test the Bootlin <code>musl</code> Toolchain</h3>
+    <p>
+      Appending (never prepending) <code>$OMBRE_ROOT/build/toolchain/bin</code> to <code>PATH</code> prevents Bootlin&rsquo;s bundled Python from shadowing the host&rsquo;s <code>/usr/bin/python3</code>. The final smoke test confirms <code>-no-pie -static</code> cancels an earlier <code>-pie</code> flag and produces a C++ binary with zero <code>PT_INTERP</code> dynamic loader header.
+    </p>
+    <pre><code>rm -rf "$OMBRE_ROOT/build/toolchain" &amp;&amp; \
+mkdir -p "$OMBRE_ROOT/build/toolchain" &amp;&amp; \
+cd "$OMBRE_ROOT/build/toolchain" &amp;&amp; \
+BASE_URL="https://toolchains.bootlin.com/downloads/releases/toolchains/x86-64/tarballs" &amp;&amp; \
+TC="x86-64--musl--stable-2021.11-5" &amp;&amp; \
+curl -fL --retry 5 --retry-delay 5 --retry-connrefused -C - -o "${TC}.tar.bz2" "${BASE_URL}/${TC}.tar.bz2" &amp;&amp; \
+curl -fL --retry 5 --retry-delay 5 --retry-connrefused -o "${TC}.sha256" "${BASE_URL}/${TC}.sha256" &amp;&amp; \
+sha256sum -c "${TC}.sha256" &amp;&amp; \
+tar -xjf "${TC}.tar.bz2" --strip-components=1 &amp;&amp; \
+rm -f "${TC}.tar.bz2" "${TC}.sha256" &amp;&amp; \
+./relocate-sdk.sh &amp;&amp; \
+test -x bin/x86_64-buildroot-linux-musl-gcc &amp;&amp; \
+for f in bin/x86_64-buildroot-linux-musl-*; do
+  tool="${f#bin/x86_64-buildroot-linux-musl-}"
+  ln -sf "x86_64-buildroot-linux-musl-${tool}" "bin/x86_64-pc-linux-musl-${tool}"
+done &amp;&amp; \
+case ":$PATH:" in *":$OMBRE_ROOT/build/toolchain/bin:"*) ;; *) export PATH="$PATH:$OMBRE_ROOT/build/toolchain/bin" ;; esac &amp;&amp; \
+cd "$OMBRE_ROOT" &amp;&amp; \
+which x86_64-pc-linux-musl-gcc x86_64-pc-linux-musl-g++ python3 &amp;&amp; \
+x86_64-pc-linux-musl-gcc --version | head -n 1 &amp;&amp; \
+x86_64-pc-linux-musl-g++ --version | head -n 1 &amp;&amp; \
+printf '#include &lt;iostream&gt;\nint main(){ std::cout &lt;&lt; "musl static OK\\n"; return 0; }\n' | \
+  x86_64-pc-linux-musl-g++ -x c++ -fPIC -pie -no-pie -static - -o "$OMBRE_ROOT/build/toolchain/musl-test" &amp;&amp; \
+file "$OMBRE_ROOT/build/toolchain/musl-test" &amp;&amp; \
+! readelf -l "$OMBRE_ROOT/build/toolchain/musl-test" | grep -q INTERP &amp;&amp; \
+"$OMBRE_ROOT/build/toolchain/musl-test" &amp;&amp; \
+rm -f "$OMBRE_ROOT/build/toolchain/musl-test" &amp;&amp; \
+echo "STEP 4 OK"</code></pre>
+
+    <h3>Step 5: Build Pinned Static Dependencies via <code>contrib/depends</code></h3>
+    <p>
+      Unsetting <code>CC</code>/<code>CXX</code> keeps host utilities like <code>native_ccache</code> on the host compiler (avoiding <code>glibc</code>-only header errors), while overriding <code>x86_64_linux_*</code>, <code>linux_*</code>, and <code>host_*</code> forces Boost <code>1.69.0</code>, OpenSSL, ZeroMQ, libsodium, Unbound, and Expat onto <code>x86_64-pc-linux-musl-gcc/g++</code> (<code>GCC 10.3.0</code>). Expect 20&ndash;40 minutes on the first run.
+    </p>
+    <pre><code>cd "$OMBRE_ROOT" &amp;&amp; \
+unset CC CXX AR RANLIB NM STRIP &amp;&amp; \
+case ":$PATH:" in *":$OMBRE_ROOT/build/toolchain/bin:"*) ;; *) export PATH="$PATH:$OMBRE_ROOT/build/toolchain/bin" ;; esac &amp;&amp; \
+test -x "$OMBRE_ROOT/build/toolchain/bin/x86_64-pc-linux-musl-g++" || { echo "ERROR: musl toolchain missing; run Step 4 first"; false; } &amp;&amp; \
+DEPENDS_VARS=(
+  BUILD=x86_64-pc-linux-gnu
+  HOST=x86_64-pc-linux-musl
+  host_toolchain=x86_64-pc-linux-musl-
+  x86_64_linux_CC=x86_64-pc-linux-musl-gcc
+  x86_64_linux_CXX=x86_64-pc-linux-musl-g++
+  x86_64_linux_AR=x86_64-pc-linux-musl-ar
+  x86_64_linux_RANLIB=x86_64-pc-linux-musl-ranlib
+  x86_64_linux_NM=x86_64-pc-linux-musl-nm
+  x86_64_linux_STRIP=x86_64-pc-linux-musl-strip
+  host_CC=x86_64-pc-linux-musl-gcc
+  host_CXX=x86_64-pc-linux-musl-g++
+  host_AR=x86_64-pc-linux-musl-ar
+  host_RANLIB=x86_64-pc-linux-musl-ranlib
+  host_NM=x86_64-pc-linux-musl-nm
+  host_STRIP=x86_64-pc-linux-musl-strip
+  linux_CC=x86_64-pc-linux-musl-gcc
+  linux_CXX=x86_64-pc-linux-musl-g++
+  linux_AR=x86_64-pc-linux-musl-ar
+  linux_RANLIB=x86_64-pc-linux-musl-ranlib
+  linux_NM=x86_64-pc-linux-musl-nm
+  linux_STRIP=x86_64-pc-linux-musl-strip
+) &amp;&amp; \
+rm -rf contrib/depends/work/build/x86_64-pc-linux-musl \
+       contrib/depends/work/staging/x86_64-pc-linux-musl \
+       contrib/depends/built/x86_64-pc-linux-musl \
+       contrib/depends/x86_64-pc-linux-musl &amp;&amp; \
+make -C contrib/depends download-linux -j"$JOBS" &amp;&amp; \
+make -C contrib/depends "${DEPENDS_VARS[@]}" -j"$JOBS" &amp;&amp; \
+test -f "$OMBRE_ROOT/contrib/depends/x86_64-pc-linux-musl/share/toolchain.cmake" || { echo "ERROR: toolchain.cmake was not generated"; false; } &amp;&amp; \
+grep -E 'CMAKE_(C|CXX)_COMPILER' "$OMBRE_ROOT/contrib/depends/x86_64-pc-linux-musl/share/toolchain.cmake" &amp;&amp; \
+echo "STEP 5 OK"</code></pre>
+
+    <h3>Step 6: Configure and Compile Static Ombre Binaries (Fail-Fast on <code>ombred</code>)</h3>
+    <p>
+      Passing <code>-DCMAKE_EXE_LINKER_FLAGS_RELEASE=&quot;-no-pie -static&quot;</code> places <code>-no-pie -static</code> after <code>CMakeLists.txt</code>&rsquo;s <code>-pie</code> security flag so GCC 10.3 does not emit a dynamic loader request for <code>/lib/ld-musl-x86_64.so.1</code>. Baseline <code>-DARCH=x86-64</code> ensures older CPUs without AVX/AVX2 do not hit <code>SIGILL</code>.
+    </p>
+    <pre><code>cd "$OMBRE_ROOT" &amp;&amp; \
+case ":$PATH:" in *":$OMBRE_ROOT/build/toolchain/bin:"*) ;; *) export PATH="$PATH:$OMBRE_ROOT/build/toolchain/bin" ;; esac &amp;&amp; \
+test -f "$OMBRE_ROOT/contrib/depends/x86_64-pc-linux-musl/share/toolchain.cmake" || { echo "ERROR: toolchain.cmake missing; Step 5 did not finish"; false; } &amp;&amp; \
+rm -rf "$OMBRE_ROOT/build/release-static-musl" &amp;&amp; \
+cmake -DCMAKE_TOOLCHAIN_FILE="$OMBRE_ROOT/contrib/depends/x86_64-pc-linux-musl/share/toolchain.cmake" \
+      -S "$OMBRE_ROOT" \
+      -B "$OMBRE_ROOT/build/release-static-musl" \
+      -DCMAKE_BUILD_TYPE=Release \
+      -DARCH=x86-64 \
+      -DSTACK_TRACE=OFF \
+      -DUSE_READLINE=OFF \
+      -DUSE_DEVICE_TREZOR=OFF \
+      -DBUILD_TESTS=OFF \
+      -DSTATIC=ON \
+      -DCMAKE_EXE_LINKER_FLAGS="-no-pie -static" \
+      -DCMAKE_EXE_LINKER_FLAGS_RELEASE="-no-pie -static" \
+      -DCMAKE_LINK_SEARCH_START_STATIC=ON \
+      -DCMAKE_LINK_SEARCH_END_STATIC=ON &amp;&amp; \
+cmake --build "$OMBRE_ROOT/build/release-static-musl" --target daemon -j"$JOBS" &amp;&amp; \
+file "$OMBRE_ROOT/build/release-static-musl/bin/ombred" &amp;&amp; \
+! readelf -l "$OMBRE_ROOT/build/release-static-musl/bin/ombred" | grep -q INTERP &amp;&amp; \
+"$OMBRE_ROOT/build/release-static-musl/bin/ombred" --version &amp;&amp; \
+cmake --build "$OMBRE_ROOT/build/release-static-musl" -j"$JOBS" &amp;&amp; \
+ls -1 "$OMBRE_ROOT/build/release-static-musl/bin" &amp;&amp; \
+echo "STEP 6 OK"</code></pre>
+
+    <h3>Step 7: Audit All 14 Binaries for Zero Dynamic Dependencies</h3>
+    <pre><code>(
+  set -e
+  cd "$OMBRE_ROOT/build/release-static-musl/bin"
+  COUNT=0
+  for bin in ./*; do
+    [ -x "$bin" ] || continue
+    COUNT=$((COUNT + 1))
+    file "$bin"
+    if readelf -l "$bin" | grep -q INTERP; then
+      echo "FAIL: $bin still has a dynamic interpreter (PT_INTERP)" &gt;&amp;2
+      exit 1
+    fi
+  done
+  echo "Audited $COUNT static binaries with zero PT_INTERP headers."
+  ./ombred --version
+  ./ombre-wallet-cli --version
+  ./ombre-wallet-rpc --version
+  ldd ./ombred || true
+  echo "STEP 7 OK"
+)</code></pre>
+
+    <h3>Step 8: Strip, Package, Checksum, and Verify Clean Git Tree</h3>
+    <pre><code>cd "$OMBRE_ROOT" &amp;&amp; \
+case ":$PATH:" in *":$OMBRE_ROOT/build/toolchain/bin:"*) ;; *) export PATH="$PATH:$OMBRE_ROOT/build/toolchain/bin" ;; esac &amp;&amp; \
+rm -rf build/dist/ombre-v2.0.0-linux-x64 &amp;&amp; \
+mkdir -p build/dist/ombre-v2.0.0-linux-x64 &amp;&amp; \
+cp build/release-static-musl/bin/* build/dist/ombre-v2.0.0-linux-x64/ &amp;&amp; \
+x86_64-pc-linux-musl-strip build/dist/ombre-v2.0.0-linux-x64/* &amp;&amp; \
+build/dist/ombre-v2.0.0-linux-x64/ombred --version &amp;&amp; \
+tar -C build/dist -cjf build/dist/ombre-linux-x64-v2.0.0.tar.bz2 ombre-v2.0.0-linux-x64 &amp;&amp; \
+(cd build/dist &amp;&amp; sha256sum ombre-linux-x64-v2.0.0.tar.bz2 &gt; ombre-linux-x64-v2.0.0.tar.bz2.sha256) &amp;&amp; \
+cat build/dist/ombre-linux-x64-v2.0.0.tar.bz2.sha256 &amp;&amp; \
+ls -lh build/dist/ombre-linux-x64-v2.0.0.tar.bz2 &amp;&amp; \
+git status --short --branch &amp;&amp; \
+echo "STEP 8 OK"</code></pre>
+
+    <h3>Resuming, Rebuilding &amp; Real-World Release Verification</h3>
+    <ul>
+      <li><strong>Resuming in a new shell:</strong> Inside <code>ombre/</code>, run <code>export OMBRE_ROOT=&quot;$PWD&quot; &amp;&amp; export PATH=&quot;$PATH:$OMBRE_ROOT/build/toolchain/bin&quot; &amp;&amp; export JOBS=4</code>.</li>
+      <li><strong>Incremental rebuild after <code>git pull</code>:</strong> Keep <code>build/toolchain/</code> and <code>contrib/depends/</code> intact, then run <code>cmake --build &quot;$OMBRE_ROOT/build/release-static-musl&quot; -j&quot;$JOBS&quot;</code> followed by Steps 7 and 8 (~3&ndash;6 minutes).</li>
+      <li><strong>Target-distro runtime smoke tests (beyond <code>--version</code>):</strong> Before publishing a release archive, verify on an older distro (e.g., Debian 10/11) that <code>ombred --testnet --offline --data-dir /tmp/test</code>, <code>ombre-wallet-cli</code>, and <code>ombre-wallet-rpc</code> operate cleanly under <code>musl</code>&rsquo;s smaller default thread stacks, and test on Fedora/RHEL with SELinux enforcing to confirm RandomX JIT memory (<code>execmem</code>/<code>execstack</code>) behaves as expected.</li>
     </ul>
 
-    <h2>5. Running &amp; Verifying Locally</h2>
-    <p>Basic node and wallet invocation patterns (replace paths as needed for your environment):</p>
-    <pre><code># Start the Ombre daemon (add --testnet or --stagenet for test networks)
-./ombred --data-dir ~/.ombre
+    <h3>Static Build Compatibilities &amp; Trade-Offs</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Area</th>
+            <th scope="col">Behavior / Compatibility</th>
+            <th scope="col">Limitation or Trade-Off</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Linux Distributions</th>
+            <td>Runs on Debian 10&ndash;13, Ubuntu 18.04&ndash;26.04, RHEL/Rocky/Alma 8&ndash;10, Fedora, Arch, openSUSE, and Alpine (<code>x86_64</code>) with zero runtime packages.</td>
+            <td>Requires 64-bit <code>x86_64</code> Linux kernel <strong>4.9 or newer</strong> (CentOS 7 / 3.10, <code>arm64</code>, and 32-bit <code>i686</code> are unsupported).</td>
+          </tr>
+          <tr>
+            <th scope="row">CPU Architecture</th>
+            <td><code>-DARCH=x86-64</code> avoids host-only AVX/AVX2 crashes on older CPUs while RandomX still detects AES-NI and JIT at runtime.</td>
+            <td>Non-RandomX C++ code is slightly slower than <code>-DARCH=native</code>. Use <code>OMBRE_USE_SOFTWARE_AES=1</code> on CPUs/VMs without working AES-NI.</td>
+          </tr>
+          <tr>
+            <th scope="row">Binary Security</th>
+            <td>Stack, heap, LMDB, and RandomX <code>mmap</code> regions remain kernel-randomized.</td>
+            <td><code>-no-pie -static</code> produces a non-PIE static binary so GCC 10.3 does not pull in <code>ld-musl-x86_64.so.1</code>.</td>
+          </tr>
+          <tr>
+            <th scope="row">CLI History &amp; Backtraces</th>
+            <td>Full CLI, RPC, and <code>OMBRE_LOGS</code> functionality.</td>
+            <td><code>-DUSE_READLINE=OFF</code> disables built-in arrow-key history (wrap with <code>rlwrap ./ombre-wallet-cli</code> if desired); <code>-DSTACK_TRACE=OFF</code> is required because <code>musl</code> omits GNU <code>backtrace()</code>.</td>
+          </tr>
+          <tr>
+            <th scope="row">Hardware Wallets</th>
+            <td>Software wallets (<code>ombre-wallet-cli</code>, <code>ombre-wallet-rpc</code>) are fully functional.</td>
+            <td>Ledger is removed from Ombre and Trezor is disabled (<code>-DUSE_DEVICE_TREZOR=OFF</code>).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
 
-# Open or create an Ombre wallet connected to your local daemon
-./ombre-wallet-cli --daemon-address 127.0.0.1:19744
+    <details>
+      <summary>Native Linux, Windows (MSYS2), and macOS Build Quick Reference</summary>
+      <ul>
+        <li><strong>Native Debian/Ubuntu build (fastest for local use):</strong> Install <code>git build-essential cmake pkg-config libboost-all-dev libssl-dev libzmq3-dev libunbound-dev libsodium-dev libunwind-dev liblzma-dev libreadline-dev libexpat1-dev libpgm-dev libnorm-dev ccache</code>, then run <code>cmake -S . -B build/release -DCMAKE_BUILD_TYPE=Release -DARCH=native -DBUILD_TESTS=OFF -DUSE_DEVICE_TREZOR=OFF &amp;&amp; cmake --build build/release -j4</code>.</li>
+        <li><strong>Windows (MSYS2 MINGW64, experimental on v2.0.0):</strong> Install MSYS2 to <code>C:\msys64</code>, install MinGW-w64 toolchain + Boost/OpenSSL/ZeroMQ/libsodium/Unbound packages, and run <code>make USE_SINGLE_BUILDDIR=1 release-static-win64</code>.</li>
+        <li><strong>macOS (Intel <code>-DARCH=x86-64</code> / Apple Silicon <code>-DARCH=armv8-a</code>, experimental on v2.0.0):</strong> Install Homebrew deps (<code>boost openssl@3 zeromq libsodium unbound readline ccache</code>) and pass <code>-DOPENSSL_ROOT_DIR=&quot;$(brew --prefix openssl@3)&quot; -DUSE_DEVICE_TREZOR=OFF</code>.</li>
+      </ul>
+    </details>
 
-# Run the full Ombre test and regression suite after building from source
-python3 tests/ombre/run-tests.py</code></pre>
-    <p class="muted">Full platform build instructions, exact CMake flags, and release verification commands will be added alongside the Phase 5 Public Testnet release.</p>
+    <h2 id="running">5. Running a Node, Wallet &amp; Solo Mining</h2>
+    <p class="muted">Mainnet commands below apply after the Phase 6 launch; add <code>--testnet</code> or <code>--stagenet</code> for test networks.</p>
+    <ul>
+      <li><strong>Clock accuracy:</strong> Keep NTP active (<code>systemd-timesyncd</code> or <code>chrony</code>). Ombre rejects blocks more than 10 minutes ahead of local time.</li>
+      <li><strong>Non-mining node (1 GB+ RAM):</strong> Uses ~256 MiB RandomX light cache; add <code>--prune-blockchain</code> to cut storage by roughly two-thirds.</li>
+      <li><strong>Solo mining (&ge; 8 GB RAM recommended):</strong> RandomX fast mode uses <code>2,080 MiB</code> RAM plus 2 MiB L3 cache per thread. Enable huge pages on Linux (<code>sudo sysctl -w vm.nr_hugepages=1280</code>) for ~15&ndash;30% higher hashrate.</li>
+      <li><strong>RPC security:</strong> Keep unrestricted RPC (<code>19744</code>) bound to <code>127.0.0.1</code>. Always stop <code>ombred</code> cleanly with <code>exit</code> (avoid <code>kill -9</code>).</li>
+    </ul>
+    <pre><code># 1. Generate a new Ombre wallet (primary mainnet addresses start with 2)
+./ombre-wallet-cli --generate-new-wallet ~/ombre-wallet --mnemonic-language English
+
+# 2. Run a pruned non-mining full node
+./ombred --prune-blockchain --no-igd
+
+# 3. Solo-mine directly with ombred (machines with 8 GB+ RAM; use a primary 2... address)
+OMBRE_RANDOMX_FULL_MEM=1 ./ombred \
+  --start-mining &lt;YOUR_PRIMARY_OMBRE_ADDRESS&gt; \
+  --mining-threads 4</code></pre>
+
+    <h2 id="atomic-swaps">6. Decentralized Atomic Swaps (Monero Atomic Swap Architecture)</h2>
+    <p>
+      Because centralized exchanges can delist privacy coins or collapse unexpectedly (as demonstrated by the 2025 TradeOgre seizure), Ombre <code>v2.0.0</code> is designed to interoperate with <strong>trustless peer-to-peer atomic swaps</strong> instead of relying on custodial intermediaries.
+    </p>
+
+    <h3>Protocol Compatibility Enabled by Default</h3>
+    <p>
+      Ombre <code>v2.0.0</code> preserves Monero <code>v0.18.5.5</code>&rsquo;s exact cryptographic foundation&mdash;Ed25519 split spend/view keys, RingCT, CLSAG, Bulletproofs+, and the <code>ombre-wallet-rpc</code> interface. As a result, <strong>Ombre supports Monero-style cross-chain atomic swaps at the consensus layer by default</strong> with zero protocol modifications, zero wrapped tokens, and zero centralized liquidity pools.
+    </p>
+    <p>
+      Unlike Bitcoin-to-Litecoin swaps that rely on on-chain Hash Time-Locked Contracts (HTLCs), privacy chains like Monero and Ombre intentionally omit complex scripting. Instead, Monero atomic swap protocols&mdash;such as <strong>Eigenwallet</strong> (formerly UnstoppableSwap / COMIT <code>xmr-btc-swap</code>) and <strong>BasicSwap DEX</strong>&mdash;combine <strong>cross-chain adaptor signatures</strong> (linking secp256k1/ECDSA on Bitcoin with Ed25519 on Ombre) with Bitcoin timelocks and refund transactions so neither party can steal funds.
+    </p>
+
+    <h3>How an Ombre &harr; Bitcoin Atomic Swap Works Step by Step</h3>
+    <ol>
+      <li><strong>Prepare Local Ombre Infrastructure:</strong> Sync <code>ombred</code> and start <code>ombre-wallet-rpc</code> locally (bound strictly to <code>127.0.0.1</code>). Configure your Ombre-compatible atomic swap client (a COMIT/Eigenwallet or BasicSwap client configured for Ombre&rsquo;s prefixes <code>7/8/13</code> and ports <code>19743/19744</code>) alongside your Bitcoin (or counterparty coin) wallet.</li>
+      <li><strong>Discover a Peer &amp; Negotiate Rate:</strong> Connect to a market maker over Tor/libp2p (or directly to a known peer), compare quotes, and lock the swap amount and exchange rate without creating any exchange account or KYC profile.</li>
+      <li><strong>Lock Funds on the Counterparty Chain (e.g., BTC):</strong> The buyer locks BTC in a scripted output containing two spending paths: a normal claim path (requiring a secret key share revealed during the swap) and a timelocked cancel/refund path protecting against unresponsive peers.</li>
+      <li><strong>Lock OMB on the Ombre Chain:</strong> Once BTC confirmations settle, the seller locks OMB to a shared Ed25519 Ombre address whose full private spend key is split mathematically between both parties via adaptor signatures.</li>
+      <li><strong>Atomic Reveal &amp; Settlement:</strong> When the seller claims the locked BTC using their adaptor signature, the Bitcoin transaction cryptographically leaks the missing Ed25519 key share to the buyer. The buyer immediately reconstructs the full Ombre private spend key and sweeps the OMB to their own private wallet.</li>
+      <li><strong>Automatic Safety Net:</strong> If either party drops offline before completion, the Bitcoin timelocks expire cleanly so funds can be refunded (or penalized against griefing where anti-spam deposits apply) without relying on any arbitrator.</li>
+    </ol>
+
+    <div class="callout">
+      <p><strong>Practical Notes for Swap Users &amp; Market Makers:</strong></p>
+      <ul>
+        <li><strong>Client port &amp; liquidity required:</strong> Consensus support is built into Ombre v2.0.0 out of the box, while executing live swaps requires running an Ombre-configured swap client (porting COMIT/Eigenwallet or BasicSwap parameters to Ombre&rsquo;s prefixes/ports) and at least one peer offering liquidity.</li>
+        <li><strong>Operational hygiene:</strong> Route swap discovery over Tor, keep your swap state database backed up until settlement completes, expect 30&ndash;60 minutes for cross-chain confirmations, and always test with a small amount first.</li>
+      </ul>
+    </div>
+
+    <h2 id="repos">7. Official Repositories</h2>
+    <ul>
+      <li><strong>Ombre SourceForge Project Hub:</strong> <a href="https://sourceforge.net/p/ombre/">https://sourceforge.net/p/ombre/</a></li>
+      <li><strong>Ombre v2.0.0 Main Source Code (SourceForge):</strong> <a href="https://sourceforge.net/p/ombre/code/">https://sourceforge.net/p/ombre/code/</a> (<code>git clone https://git.code.sf.net/p/ombre/code ombre</code>)</li>
+      <li><strong>Legacy Ombre 1.x GitHub Releases (offline 1.5 reserve signing):</strong> <a href="https://github.com/ombre-project/ombre/releases">https://github.com/ombre-project/ombre/releases</a></li>
+      <li><strong>Website Repository Only (GitHub Pages for <code>ombre.cash</code>):</strong> <a href="https://github.com/ombrecoin/ombrecoin.github.io">https://github.com/ombrecoin/ombrecoin.github.io</a></li>
+    </ul>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div><strong>ombre.cash</strong> &mdash; Static HTML/CSS/JS, zero trackers, zero third-party CDNs, works without JavaScript and over Tor.</div>
+      <div><strong>ombre.cash</strong> &mdash; Maintained by Ahmad Yoosofan (<a href="mailto:yoosofan@gmx.com">yoosofan@gmx.com</a>). Static HTML/CSS/JS, zero trackers, zero CDNs, works without JS and over Tor.</div>
       <div class="footer-links">
         <a href="index.html">Home</a>
         <a href="devlog.html">Devlog</a>
-        <a href="migration.html">Legacy 1.x</a>
+        <a href="migration.html">Legacy 1.5</a>
         <a href="roadmap.html">Roadmap</a>
       </div>
     </div>
   </footer>
 </body>
 </html>
+
