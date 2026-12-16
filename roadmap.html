@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roadmap &amp; Downloads &mdash; Ombre &ldquo;Phoenix&rdquo; v2.0.0 | ombre.cash</title>
+  <meta name="description" content="Phase 1 to Phase 6 development roadmap and upcoming checksummed downloads for Ombre Phoenix v2.0.0.">
+  <script>
+  (function () {
+    document.documentElement.classList.add('js');
+    try {
+      var stored = localStorage.getItem('theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (stored === 'dark' || (!stored && systemDark)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      } else if (stored === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    } catch (e) {}
+  })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-bar">
+      <div class="header-left">
+        <button id="nav-toggle" class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation menu">&#9776; Menu</button>
+      </div>
+
+      <div class="brand-wrap">
+        <a class="brand" href="index.html">
+          <span>Ombre</span>
+          <span class="brand-tag">Phoenix v2.0.0</span>
+        </a>
+      </div>
+
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="devlog.html">Devlog</a>
+        <a href="migration.html">Legacy 1.x</a>
+        <a href="docs.html">Docs</a>
+        <a href="roadmap.html" aria-current="page">Roadmap</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-pressed="false" aria-label="Switch color theme" title="Switch color theme">&#127769;</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <h1>Roadmap &amp; Downloads</h1>
+    <p class="lead">
+      End-to-end release plan for Ombre &ldquo;Phoenix&rdquo; <code>v2.0.0</code>, from clean baseline to verified Mainnet launch.
+    </p>
+
+    <h2>Release Phases</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Phase</th>
+            <th scope="col">Status</th>
+            <th scope="col">Scope &amp; Deliverables</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Phase 1</th>
+            <td><span class="badge badge-done">Complete</span></td>
+            <td>Clean fork of Monero <code>v0.18.5.4</code> (&ldquo;Fluorine Fermi&rdquo;) into <code>main</code>.</td>
+          </tr>
+          <tr>
+            <th scope="row">Phase 2</th>
+            <td><span class="badge badge-done">Complete</span></td>
+            <td>Ombre chain identity, custom genesis, 9-decimal economics, launch-time &amp; difficulty guards, full Monero-service removal, branding/file headers, <code>block1.py</code> claims consensus, and 4-day (<code>5,760</code>-block) <code>tx_sanity_check</code> grace period.</td>
+          </tr>
+          <tr>
+            <th scope="row">Phase 3</th>
+            <td><span class="badge badge-done">Complete</span></td>
+            <td>Two-user isolated build/audit workflow, <code>tests/ombre/run-tests.py</code>, 100% pass across all upstream suites (1,270 unit, 18 CTest, 175 core, 19 functional RPC) and 21 custom regression scripts (297 checks), plus two legacy 1.5.0 data-safety fixes.</td>
+          </tr>
+          <tr>
+            <th scope="row">Phase 4</th>
+            <td><span class="badge badge-active">Next / In Progress</span></td>
+            <td>Companion ecosystem tools: <strong>XMRig</strong> port, <strong>P2Pool v4.18.1</strong> + Stratum mining pool, <strong>Onion Blockchain Explorer</strong>, and a zero-trust client-side <strong>Browser SPV wallet</strong> built on <code>monero-ts</code> WASM with legacy 14-word recovery.</td>
+          </tr>
+          <tr>
+            <th scope="row">Phase 5</th>
+            <td><span class="badge badge-next">Planned</span></td>
+            <td><strong>Public Testnet &amp; Community Claims Audit</strong>: public claims manifest verification, open testing of <code>legacy.py</code> / <code>block1.py</code>, and ecosystem stress testing.</td>
+          </tr>
+          <tr>
+            <th scope="row">Phase 6</th>
+            <td><span class="badge badge-next">Planned</span></td>
+            <td><strong>Stagenet Rehearsal &amp; <code>v2.0.0</code> Mainnet Launch</strong>: full end-to-end launch rehearsal followed by checksummed, PGP-signed <code>v2.0.0</code> binaries and genesis launch.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="downloads">Downloads &amp; Checksum Verification</h2>
+    <div class="callout">
+      <p><strong>Binaries Not Yet Published:</strong> Official checksummed release archives and signed SHA-256 manifests will be posted here starting with the Phase 5 Public Testnet release. Do not run unofficial or unsigned binaries claiming to be Ombre v2.0.0.</p>
+    </div>
+
+    <p>When release binaries are published, every archive will ship with a detached PGP signature and a <code>SHA256SUMS</code> manifest verifiable locally:</p>
+    <pre><code># Verify the signed checksum manifest (key fingerprint will be published at release)
+gpg --verify SHA256SUMS.asc SHA256SUMS
+
+# Verify your downloaded archive matches the manifest
+sha256sum -c --ignore-missing SHA256SUMS</code></pre>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>ombre.cash</strong> &mdash; Static HTML/CSS/JS, zero trackers, zero third-party CDNs, works without JavaScript and over Tor.</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="devlog.html">Devlog</a>
+        <a href="migration.html">Legacy 1.x</a>
+        <a href="docs.html">Docs</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

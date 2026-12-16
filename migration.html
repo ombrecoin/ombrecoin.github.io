@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Legacy 1.x Migration &amp; Claims &mdash; Ombre &ldquo;Phoenix&rdquo; v2.0.0 | ombre.cash</title>
+  <meta name="description" content="How Ombre Phoenix v2.0.0 protects legacy 1.x databases and wallets and preserves balances via legacy.py and the deterministic block 1 claims transaction.">
+  <script>
+  (function () {
+    document.documentElement.classList.add('js');
+    try {
+      var stored = localStorage.getItem('theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (stored === 'dark' || (!stored && systemDark)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      } else if (stored === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    } catch (e) {}
+  })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-bar">
+      <div class="header-left">
+        <button id="nav-toggle" class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation menu">&#9776; Menu</button>
+      </div>
+
+      <div class="brand-wrap">
+        <a class="brand" href="index.html">
+          <span>Ombre</span>
+          <span class="brand-tag">Phoenix v2.0.0</span>
+        </a>
+      </div>
+
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="devlog.html">Devlog</a>
+        <a href="migration.html" aria-current="page">Legacy 1.x</a>
+        <a href="docs.html">Docs</a>
+        <a href="roadmap.html">Roadmap</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-pressed="false" aria-label="Switch color theme" title="Switch color theme">&#127769;</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <h1>Legacy 1.x Migration &amp; Claims Guide</h1>
+    <p class="lead">
+      Ombre &ldquo;Phoenix&rdquo; <code>v2.0.0</code> replaces the legacy 1.x chain with a fresh Monero <code>v0.18.5.4</code>-based blockchain while preserving legacy holders&rsquo; balances through a deterministic, publicly auditable <strong>block 1 claims transaction</strong>.
+    </p>
+
+    <div class="callout callout-warn">
+      <p><strong>Safety First:</strong> Before running any conversion or upgrade tool, make an offline, read-only backup of your legacy 1.x seed phrases, <code>.keys</code> files, and any existing data directories. Never enter your seed phrase into any unverified third-party website.</p>
+    </div>
+
+    <h2>Built-In Legacy Data Protections</h2>
+    <p>
+      During Phase 3, Ombre v2.0.0 was tested directly against real legacy Ombre <code>1.5.0</code> databases and wallets. Both the daemon and wallet enforce strict non-destructive refusal rules:
+    </p>
+    <div class="grid">
+      <article class="card">
+        <h3>Read-Only LMDB Refusal</h3>
+        <p><code>ombred</code> checks existing LMDB directories in <strong>read-only mode</strong> before opening for writing. If a legacy v1 database is detected, <code>ombred</code> refuses it cleanly and leaves every byte on disk unchanged.</p>
+      </article>
+      <article class="card">
+        <h3>Untouched Legacy <code>.keys</code> Files</h3>
+        <p>Ombre&rsquo;s wallet detects and refuses legacy 1.x <code>.keys</code> files without modifying or rewriting them and without advising users to delete their wallet cache.</p>
+      </article>
+    </div>
+
+    <h2>Legacy Seed &amp; Address Conversion (<code>utils/ombre/legacy.py</code>)</h2>
+    <p>
+      Because Ombre v2.0.0 uses updated address prefixes (Mainnet <code>7</code> / <code>8</code> / <code>13</code>) and modern Monero wallet storage, legacy credentials are converted offline using <code>utils/ombre/legacy.py</code> inside the Ombre repository.
+    </p>
+    <ul>
+      <li><strong>Supported legacy seed lengths:</strong> <code>12</code>, <code>14</code>, <code>24</code>, <code>25</code>, and <code>26</code>-word seeds.</li>
+      <li><strong>Supported seed formats:</strong> Both <code>kurz</code> and <code>long</code> formats across all <strong>12 word lists</strong>.</li>
+      <li><strong>Supported legacy main addresses:</strong> <code>cash...</code>, <code>Shade...</code>, and <code>Shad3...</code> addresses.</li>
+      <li><strong>Output:</strong> Derives the corresponding Ombre v2.0.0 claim address and restore keys so holders can verify their claim entry and restore into <code>ombre-wallet-cli</code> (or the upcoming Phase 4 client-side Browser SPV wallet with native 14-word recovery).</li>
+    </ul>
+
+    <h2>Deterministic Block 1 Claims Transaction (<code>utils/ombre/block1.py</code>)</h2>
+    <p>
+      Legacy balances are not credited through opaque manual payouts. Instead, <code>utils/ombre/block1.py</code> deterministically builds, hashes, and mines the single block 1 claims transaction directly from the published claims manifest:
+    </p>
+    <ol>
+      <li><strong>Inspect the manifest:</strong> During the Phase 5 Public Testnet &amp; Community Claims Audit, every legacy holder can independently verify that their converted claim address and expected balance appear accurately in the published claims manifest.</li>
+      <li><strong>Reproduce the block 1 hash:</strong> Anyone can run <code>utils/ombre/block1.py</code> locally against the manifest to confirm that the transaction and block 1 hash match consensus byte for byte.</li>
+      <li><strong>Restore and verify on Testnet, then Stagenet:</strong> Before Mainnet launch, holders will be able to test restoring their converted keys on Public Testnet and Stagenet to confirm spendability end to end.</li>
+    </ol>
+
+    <details>
+      <summary>Why is there a 4-day (5,760-block) early-chain grace period?</summary>
+      <p>
+        On a freshly launched privacy chain, early blocks have very few decoys available for ring selection. Ombre v2.0.0 includes a 4-day (<code>5,760</code>-block at <code>60 s</code> per block) early-chain <code>tx_sanity_check</code> median-offset grace period so early claim and regular transactions validate reliably while the output set grows.
+      </p>
+    </details>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>ombre.cash</strong> &mdash; Static HTML/CSS/JS, zero trackers, zero third-party CDNs, works without JavaScript and over Tor.</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="devlog.html">Devlog</a>
+        <a href="docs.html">Docs</a>
+        <a href="roadmap.html">Roadmap</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,98 +1,149 @@
-<!DOCTYPE HTML>
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-	<title>Ombre: secure and private cryptocurrency</title>
-	<meta charset="utf-8" />
-	<link rel="icon" href="images/ombre.png">
-	<link rel="stylesheet" type="text/css" media="screen" href="css/index_common.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ombre &ldquo;Phoenix&rdquo; v2.0.0 &mdash; ombre.cash</title>
+  <meta name="description" content="Ombre Phoenix v2.0.0 is a clean privacy cryptocurrency rebuild forked from Monero v0.18.5.4 with auditable block 1 legacy 1.x claims.">
+  <script>
+  (function () {
+    document.documentElement.classList.add('js');
+    try {
+      var stored = localStorage.getItem('theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (stored === 'dark' || (!stored && systemDark)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      } else if (stored === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    } catch (e) {}
+  })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
-<header>
-	<div id="top-website">
-		<img src="images/omb.png" id="ombre_logo" />
-		<nav>
-			<a href="https://t.me/joinchat/GS1FBBHCq6u-LdMIUoCjOw">Join Telegram</a>
-			<a href="downloads.html">Downloads</a>
-		</nav>
-	</div>
-	<h1>Ombre: secure and private cryptocurrency</h1>
-	<div id="empty_cell"></div>
-</header>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-<section class="two_column">
-  <div></div>
-  <h1 class="col_of"><img src="images/icons8-superpowers.svg" /></h1>
-  <div class="col_of">
-    <h3>Powered by cryptonote</h3>
-    <p>Ombre is a cryptonote currency and, being based on Monero, the codebase has been used and tested by users all over the world. Our mission is to enhance the cryptonote protocol to provide a fast, secure and user friendly coin.</p>
-  </div>
-  <div></div>
-  <h1 class="col_of"><img src="images/icons8-refresh.svg" /></h1>
-  <div class="col_of">
-    <h3>Fast transactions</h3>
-    <p>A 60 second block time makes it that transactions are confirmed quicker than most other coins, including monero. This means you will have to wait 50% or less time when buying goods or services.</p>
-  </div>
-  <div></div>
+  <header class="site-header">
+    <div class="container header-bar">
+      <div class="header-left">
+        <button id="nav-toggle" class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation menu">&#9776; Menu</button>
+      </div>
 
-  <div></div>
-  <h1 class="col_of"><img src="images/icons8-lock.svg" /></h1>
-  <div class="col_of">
-    <h3>Untracable transactions</h3>
-    <p>Your transactions are untracable: amongst several features to deliver full privacy; we enforce a ring size of 10 to ensure safety from blockchain analysis.</p>
-  </div>
-  <div></div>
-  <h1 class="col_of"><img src="images/icons8-search.svg" /></h1>
-  <div class="col_of">
-    <h3>Transparent funding</h3>
-    <p>An innovative developer funding system is build in the blockchain and gives 1% of the block reward to the project so we can fund long-term development and support.</p>
-  </div>
-  <div></div>
+      <div class="brand-wrap">
+        <a class="brand" href="index.html">
+          <span>Ombre</span>
+          <span class="brand-tag">Phoenix v2.0.0</span>
+        </a>
+      </div>
 
-  <div></div>
-  <h1 class="col_of"><img src="images/icons8-line-chart-24.png" /></h1>
-  <div class="col_of">
-    <h3>Unique emission scheme</h3>
-    <p>Ombre's block reward changes every 6-months and is inspired by real-world mining production like crude oil and coal. Such emissions are often slow at first, accelerated in the next few years before declined and depleted. This great emission scheme was first introduced in Sumokoin and reimplemented in Ombre.</p>
-  </div>
-  <div></div>
-  <h1 class="col_of"><img src="images/icons8-teamwork-50.png" /></h1>
-  <div class="col_of">
-    <h3>Nice community</h3>
-    <p>We have a vibrant community that welcomes new coin users on a daily basis. Our devs and community believe in cooperation between coins rather than competition which result in openmindness and acceptance.</p>
-  </div>
-  <div></div>
-</section>
-<footer>
-  <div id="link-icons">
-    <div></div>
-    <div>
-      <p>Exchanges</p>
-      <a target="_blank" href="https://tradeogre.com/exchange/LTC-OMB">Tradeogre: LTC-OMB</a><br /><br />
-      <a target="_blank" href="https://tradeogre.com/exchange/BTC-OMB">Tradeogre: BTC-OMB</a>
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="devlog.html">Devlog</a>
+        <a href="migration.html">Legacy 1.x</a>
+        <a href="docs.html">Docs</a>
+        <a href="roadmap.html">Roadmap</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-pressed="false" aria-label="Switch color theme" title="Switch color theme">&#127769;</button>
+      </div>
     </div>
-    <div>
-      <p>We are listed on:</p>
-      <a target="_blank" href="https://www.coingecko.com/en/coins/ombre">CoinGecko </a><br /><br />
-      <a target="_blank" href="https://www.livecoinwatch.com/price/Ombre-OMB">LiveCoinWatch</a><br /><br />
-      <a target="_blank" href="https://coinranking.com/coin/ombre-omb">CoinRanking</a>
+  </header>
+
+  <main id="main-content" class="container">
+    <section class="hero">
+      <p><span class="badge badge-active">Development Status: Closing Phase 3 &rarr; Phase 4</span></p>
+      <h1>Ombre &ldquo;Phoenix&rdquo; v2.0.0</h1>
+      <p class="lead">
+        A clean, minimalist privacy cryptocurrency rebuild forked from <strong>Monero v0.18.5.4 (&ldquo;Fluorine Fermi&rdquo;)</strong>, replacing the legacy 1.x codebase while preserving legacy holders&rsquo; balances through a deterministic, independently auditable <strong>block 1 claims transaction</strong>.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="migration.html">Legacy 1.x Migration Guide</a>
+        <a class="btn" href="devlog.html">Read the Development Journey</a>
+        <a class="btn" href="docs.html">Technical Specifications</a>
+      </div>
+    </section>
+
+    <h2>Why Ombre v2.0.0 Exists</h2>
+    <div class="grid">
+      <article class="card">
+        <h3>Modern Privacy From Block 1</h3>
+        <p>Built on the latest Monero <code>v0.18.5.4</code> baseline with Hard Fork v16 active from block 1: CLSAG ring signatures, Bulletproofs+, view tags, and RandomX v1 (<code>rx/0</code>).</p>
+      </article>
+      <article class="card">
+        <h3>Auditable Legacy 1.x Continuity</h3>
+        <p>Legacy Ombre 1.x balances are carried forward via a deterministic block 1 claims transaction built and verified by <code>utils/ombre/block1.py</code> and <code>utils/ombre/legacy.py</code>.</p>
+      </article>
+      <article class="card">
+        <h3>Zero Monero Network Leakage</h3>
+        <p>Completely stripped of Monero seed nodes, checkpoints, MoneroPulse domains, update endpoints, and Ledger HIDAPI code, with an independent genesis block and dedicated ports.</p>
+      </article>
     </div>
-    <div>
-      <p>Related links:</p>
-      <a target="_blank" href="https://github.com/ombre-project/">github</a><br /><br />
-      <a target="_blank" href="https://bitcointalk.org/index.php?topic=3063727.0">bitcointalk</a><br /><br />
-      <a target="_blank" href="https://miningpoolstats.stream/ombre">MininigPoolStats</a><br />
+
+    <div class="callout callout-warn">
+      <p><strong>Pre-Release Notice:</strong> Ombre v2.0.0 is finishing Phase 3 verification and transitioning into Phase 4 ecosystem tooling (miner, P2Pool, block explorer, and client-side WASM wallet). <strong>Mainnet is not live yet.</strong> Keep your legacy 1.x seeds, <code>.keys</code> files, and chain backups safely offline until the Public Testnet Claims Audit begins.</p>
     </div>
-  <div></div>
-  </div>
-  <div>
-    <p>Interested ?</p>
-    <p>How to contact us</p>
-    We are a small project and the best way to reach us is via our telegram group:<br />
-    <a target="_blank" href="https://t.me/joinchat/GS1FBBHCq6u-LdMIUoCjOw">
-      https://t.me/joinchat/GS1FBBHCq6u-LdMIUoCjOw
-    </a>
-  </div>  
-</footer>
-<p><small><small>Some icons are downloaded from <a href="http://icons8.com">icons8.com</a></small></small></p>
+
+    <h2>Quick Specification Snapshot</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Parameter</th>
+            <th scope="col">Ombre &ldquo;Phoenix&rdquo; v2.0.0</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Upstream Baseline</th>
+            <td>Monero <code>v0.18.5.4</code> (&ldquo;Fluorine Fermi&rdquo;)</td>
+          </tr>
+          <tr>
+            <th scope="row">Ticker &amp; Precision</th>
+            <td><code>OMB</code> &mdash; 9 decimal places (<code>COIN = 10<sup>9</sup></code> atomic units: <code>ombre</code>, <code>milliombre</code>, <code>microombre</code>, <code>nanoombre</code>)</td>
+          </tr>
+          <tr>
+            <th scope="row">Maximum Supply &amp; Emission</th>
+            <td><code>1,000,000,000 OMB</code> (<code>10<sup>18</sup></code> atomic units); block reward <code>(MONEY_SUPPLY - already_generated_coins) / 50,000,000</code>, starting at <code>20 OMB</code>, zero tail emission</td>
+          </tr>
+          <tr>
+            <th scope="row">Block Target &amp; PoW</th>
+            <td><code>60 s</code> block target, Hard Fork v16 from block 1, RandomX v1 (<code>rx/0</code>)</td>
+          </tr>
+          <tr>
+            <th scope="row">Mainnet Ports (P2P / RPC)</th>
+            <td><code>19743</code> / <code>19744</code></td>
+          </tr>
+          <tr>
+            <th scope="row">Mainnet Address Prefixes</th>
+            <td><code>7</code> (standard) / <code>8</code> (integrated) / <code>13</code> (subaddress)</td>
+          </tr>
+          <tr>
+            <th scope="row">URI &amp; OpenAlias</th>
+            <td><code>ombre:</code> URI scheme, <code>oa1:omb</code> OpenAlias tag</td>
+          </tr>
+          <tr>
+            <th scope="row">Mainnet Genesis Hash</th>
+            <td><code>2332d5cb...</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">See <a href="docs.html">Technical Documentation</a> for testnet/stagenet parameters, binary names, and verification details.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>ombre.cash</strong> &mdash; Static HTML/CSS/JS, zero trackers, zero third-party CDNs, works without JavaScript and over Tor.</div>
+      <div class="footer-links">
+        <a href="devlog.html">Devlog</a>
+        <a href="migration.html">Legacy 1.x</a>
+        <a href="docs.html">Docs</a>
+        <a href="roadmap.html">Roadmap</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

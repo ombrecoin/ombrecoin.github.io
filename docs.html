@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documentation &amp; Specs &mdash; Ombre &ldquo;Phoenix&rdquo; v2.0.0 | ombre.cash</title>
+  <meta name="description" content="Complete technical specifications, network ports, address prefixes, binaries, and verification guide for Ombre Phoenix v2.0.0.">
+  <script>
+  (function () {
+    document.documentElement.classList.add('js');
+    try {
+      var stored = localStorage.getItem('theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (stored === 'dark' || (!stored && systemDark)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      } else if (stored === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    } catch (e) {}
+  })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-bar">
+      <div class="header-left">
+        <button id="nav-toggle" class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation menu">&#9776; Menu</button>
+      </div>
+
+      <div class="brand-wrap">
+        <a class="brand" href="index.html">
+          <span>Ombre</span>
+          <span class="brand-tag">Phoenix v2.0.0</span>
+        </a>
+      </div>
+
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="devlog.html">Devlog</a>
+        <a href="migration.html">Legacy 1.x</a>
+        <a href="docs.html" aria-current="page">Docs</a>
+        <a href="roadmap.html">Roadmap</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-pressed="false" aria-label="Switch color theme" title="Switch color theme">&#127769;</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <h1>Technical Documentation &amp; Specifications</h1>
+    <p class="lead">
+      Canonical protocol constants, network ports, address prefixes, binaries, and test-suite verification reference for Ombre &ldquo;Phoenix&rdquo; <code>v2.0.0</code>.
+    </p>
+
+    <h2>1. Core Protocol Specifications</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Field</th>
+            <th scope="col">Verified Value</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Name &amp; Version</th>
+            <td>Ombre &ldquo;Phoenix&rdquo; <code>v2.0.0</code></td>
+          </tr>
+          <tr>
+            <th scope="row">Upstream Codebase</th>
+            <td>Monero <code>v0.18.5.4</code> (&ldquo;Fluorine Fermi&rdquo;)</td>
+          </tr>
+          <tr>
+            <th scope="row">Ticker</th>
+            <td><code>OMB</code></td>
+          </tr>
+          <tr>
+            <th scope="row">Decimal Precision &amp; Units</th>
+            <td>9 decimal places (<code>COIN = 10<sup>9</sup></code> atomic units): <code>ombre</code>, <code>milliombre</code>, <code>microombre</code>, <code>nanoombre</code></td>
+          </tr>
+          <tr>
+            <th scope="row">Maximum Supply</th>
+            <td><code>1,000,000,000 OMB</code> (<code>10<sup>18</sup></code> atomic units)</td>
+          </tr>
+          <tr>
+            <th scope="row">Block Reward Formula</th>
+            <td><code>(MONEY_SUPPLY - already_generated_coins) / 50,000,000</code> (starts at <code>20 OMB</code>; zero tail emission)</td>
+          </tr>
+          <tr>
+            <th scope="row">Block Target</th>
+            <td><code>60 s</code></td>
+          </tr>
+          <tr>
+            <th scope="row">Consensus &amp; Cryptography</th>
+            <td>Hard Fork v16 from block 1: CLSAG, Bulletproofs+, view tags, RandomX v1 (<code>rx/0</code>)</td>
+          </tr>
+          <tr>
+            <th scope="row">Early-Chain Grace Period</th>
+            <td>4-day (<code>5,760</code>-block) <code>tx_sanity_check</code> median-offset grace period</td>
+          </tr>
+          <tr>
+            <th scope="row">URI Scheme &amp; OpenAlias</th>
+            <td><code>ombre:</code> URI scheme; <code>oa1:omb</code> OpenAlias tag</td>
+          </tr>
+          <tr>
+            <th scope="row">Mainnet Genesis Block</th>
+            <td><code>2332d5cb...</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>2. Network Ports &amp; Address Prefixes</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Network</th>
+            <th scope="col">P2P Port</th>
+            <th scope="col">RPC Port</th>
+            <th scope="col">Standard Prefix</th>
+            <th scope="col">Integrated Prefix</th>
+            <th scope="col">Subaddress Prefix</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Mainnet</th>
+            <td><code>19743</code></td>
+            <td><code>19744</code></td>
+            <td><code>7</code></td>
+            <td><code>8</code></td>
+            <td><code>13</code></td>
+          </tr>
+          <tr>
+            <th scope="row">Testnet</th>
+            <td><code>29743</code></td>
+            <td><code>29744</code></td>
+            <td><code>85</code></td>
+            <td><code>86</code></td>
+            <td><code>91</code></td>
+          </tr>
+          <tr>
+            <th scope="row">Stagenet</th>
+            <td><code>39743</code></td>
+            <td><code>39744</code></td>
+            <td><code>109</code></td>
+            <td><code>110</code></td>
+            <td><code>115</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>3. Binaries &amp; Utilities</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Executable / Script</th>
+            <th scope="col">Role</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>ombred</code></td>
+            <td>Full node daemon (P2P sync, consensus validation, JSON-RPC, read-only legacy LMDB protection)</td>
+          </tr>
+          <tr>
+            <td><code>ombre-wallet-cli</code></td>
+            <td>Interactive command-line wallet (refuses legacy 1.x <code>.keys</code> files without modifying them)</td>
+          </tr>
+          <tr>
+            <td><code>ombre-wallet-rpc</code></td>
+            <td>Programmatic JSON-RPC wallet daemon for services, exchanges, and pools</td>
+          </tr>
+          <tr>
+            <td><code>ombre-blockchain-*</code></td>
+            <td>Offline blockchain maintenance utilities (import, export, stats, prune, depth, ancestors)</td>
+          </tr>
+          <tr>
+            <td><code>utils/ombre/legacy.py</code></td>
+            <td>Converts legacy 12/14/24/25/26-word seeds (<code>kurz</code>/<code>long</code>, 12 word lists) and <code>cash...</code> / <code>Shade...</code> / <code>Shad3...</code> addresses</td>
+          </tr>
+          <tr>
+            <td><code>utils/ombre/block1.py</code></td>
+            <td>Builds, hashes, and mines the deterministic block 1 claims transaction</td>
+          </tr>
+          <tr>
+            <td><code>tests/ombre/run-tests.py</code></td>
+            <td>Runs the full upstream and custom Ombre verification suites</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>4. Clean Separation From Upstream Monero</h2>
+    <p>Ombre v2.0.0 removes upstream Monero network dependencies so nodes and wallets never contact Monero infrastructure:</p>
+    <ul>
+      <li>Zero Monero DNS or hardcoded seed nodes</li>
+      <li>Zero Monero checkpoints</li>
+      <li>Zero MoneroPulse domains</li>
+      <li>Zero Monero automatic update endpoints</li>
+      <li>Zero Ledger HIDAPI code</li>
+    </ul>
+
+    <h2>5. Running &amp; Verifying Locally</h2>
+    <p>Basic node and wallet invocation patterns (replace paths as needed for your environment):</p>
+    <pre><code># Start the Ombre daemon (add --testnet or --stagenet for test networks)
+./ombred --data-dir ~/.ombre
+
+# Open or create an Ombre wallet connected to your local daemon
+./ombre-wallet-cli --daemon-address 127.0.0.1:19744
+
+# Run the full Ombre test and regression suite after building from source
+python3 tests/ombre/run-tests.py</code></pre>
+    <p class="muted">Full platform build instructions, exact CMake flags, and release verification commands will be added alongside the Phase 5 Public Testnet release.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>ombre.cash</strong> &mdash; Static HTML/CSS/JS, zero trackers, zero third-party CDNs, works without JavaScript and over Tor.</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="devlog.html">Devlog</a>
+        <a href="migration.html">Legacy 1.x</a>
+        <a href="roadmap.html">Roadmap</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

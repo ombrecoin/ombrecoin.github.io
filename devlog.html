@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Development Journey &mdash; Ombre &ldquo;Phoenix&rdquo; v2.0.0 | ombre.cash</title>
+  <meta name="description" content="Engineering devlog of Ombre Phoenix v2.0.0 from clean Monero v0.18.5.4 fork baseline through Phase 3 test verification and legacy 1.5.0 safety fixes.">
+  <script>
+  (function () {
+    document.documentElement.classList.add('js');
+    try {
+      var stored = localStorage.getItem('theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (stored === 'dark' || (!stored && systemDark)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      } else if (stored === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    } catch (e) {}
+  })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-bar">
+      <div class="header-left">
+        <button id="nav-toggle" class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation menu">&#9776; Menu</button>
+      </div>
+
+      <div class="brand-wrap">
+        <a class="brand" href="index.html">
+          <span>Ombre</span>
+          <span class="brand-tag">Phoenix v2.0.0</span>
+        </a>
+      </div>
+
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="devlog.html" aria-current="page">Devlog</a>
+        <a href="migration.html">Legacy 1.x</a>
+        <a href="docs.html">Docs</a>
+        <a href="roadmap.html">Roadmap</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-pressed="false" aria-label="Switch color theme" title="Switch color theme">&#127769;</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <h1>Development Journey</h1>
+    <p class="lead">
+      A transparent engineering log documenting how Ombre &ldquo;Phoenix&rdquo; <code>v2.0.0</code> was rebuilt from first principles, how its test suite was verified, and what real-world bugs were caught before launch.
+    </p>
+
+    <article id="phase-3" class="devlog-entry">
+      <div class="entry-meta">
+        <span class="badge badge-done">Phase 3 Complete</span>
+        <span>Engineering Discipline, Full Test Pass &amp; Real Legacy 1.5.0 Bug Fixes</span>
+      </div>
+      <h2>Two-User Isolated Audits, 100% Test Suite Pass, and Two Legacy Corruption Bugs Caught</h2>
+      <p>
+        Rather than relying on informal smoke checks, Phase 3 introduced a strict two-user isolated build and audit workflow alongside a unified regression runner (<code>tests/ombre/run-tests.py</code>). Every upstream Monero test suite was adapted to Ombre&rsquo;s economics, prefixes, ports, and genesis rules and brought to a full pass:
+      </p>
+      <ul>
+        <li><strong>1,270</strong> unit tests passing</li>
+        <li><strong>18</strong> CTest suites passing</li>
+        <li><strong>175</strong> core tests passing</li>
+        <li><strong>19</strong> functional RPC tests passing</li>
+        <li><strong>21</strong> custom Ombre regression scripts totaling <strong>297</strong> checks passing</li>
+      </ul>
+      <p>
+        Testing directly against real legacy Ombre <code>1.5.0</code> LMDB blockchain databases and wallet files uncovered <strong>two real legacy-data corruption bugs</strong> before release:
+      </p>
+      <details open>
+        <summary>Postmortem: Legacy LMDB &amp; Wallet File Safety Fixes</summary>
+        <ol>
+          <li><strong>Non-destructive LMDB refusal:</strong> Opening an older Ombre 1.x LMDB directory in write mode risks mutating legacy chain files on disk. <code>ombred</code> now inspects the database in strict <em>read-only</em> mode first and refuses legacy v1 LMDB directories before opening for writing, leaving the original database byte-for-byte unchanged.</li>
+          <li><strong>Untouched legacy <code>.keys</code> files:</strong> Ombre&rsquo;s wallet now detects and refuses legacy 1.x <code>.keys</code> files without rewriting them and without advising users to delete their wallet cache, directing holders to the safe conversion flow in <code>utils/ombre/legacy.py</code> instead.</li>
+        </ol>
+      </details>
+    </article>
+
+    <article id="phase-2" class="devlog-entry">
+      <div class="entry-meta">
+        <span class="badge badge-done">Phase 2 Complete</span>
+        <span>Protocol Identity, Economics &amp; Deterministic Block 1 Claims</span>
+      </div>
+      <h2>Carving an Independent Protocol Identity and Zero Monero Leakage</h2>
+      <p>
+        Phase 2 established Ombre&rsquo;s distinct chain identity across consensus, networking, CLI tooling, and file headers:
+      </p>
+      <ul>
+        <li><strong>Economics &amp; Consensus:</strong> Configured <code>OMB</code> with 9 decimal places (<code>COIN = 10<sup>9</sup></code>), a <code>1,000,000,000 OMB</code> supply cap, emission formula <code>(MONEY_SUPPLY - already_generated_coins) / 50,000,000</code> starting at <code>20 OMB</code> with zero tail emission, a <code>60 s</code> block target, and Hard Fork v16 from block 1.</li>
+        <li><strong>Clean Separation:</strong> Removed all Monero seed nodes, checkpoints, MoneroPulse domains, update endpoints, and Ledger HIDAPI code; assigned Ombre genesis (<code>2332d5cb...</code> mainnet), prefixes (<code>7/8/13</code> mainnet), ports (<code>19743/19744</code> mainnet), <code>ombre:</code> URIs, and <code>oa1:omb</code> OpenAlias tags.</li>
+        <li><strong>Early-Chain Stability:</strong> Added launch-time and difficulty guards plus a <strong>4-day (<code>5,760</code>-block) early-chain <code>tx_sanity_check</code> median-offset grace period</strong> to handle low initial output counts cleanly on a fresh chain.</li>
+        <li><strong>Deterministic Claims Consensus:</strong> Built <code>utils/ombre/block1.py</code> to construct, hash, and mine the auditable block 1 claims transaction, paired with <code>utils/ombre/legacy.py</code> for legacy seed and address conversion.</li>
+      </ul>
+    </article>
+
+    <article id="phase-1" class="devlog-entry">
+      <div class="entry-meta">
+        <span class="badge badge-done">Phase 1 Complete</span>
+        <span>Clean Fork Baseline</span>
+      </div>
+      <h2>Why Rebuild Ombre on Monero v0.18.5.4 (&ldquo;Fluorine Fermi&rdquo;)</h2>
+      <p>
+        Maintaining the aging Ombre 1.x codebase carried years of accumulated cryptographic, networking, and build debt. Phase 1 started from a clean fork of upstream <strong>Monero v0.18.5.4 (&ldquo;Fluorine Fermi&rdquo;)</strong> into <code>main</code> so Ombre could inherit modern ring signatures (CLSAG), Bulletproofs+, view tags, RandomX v1 (<code>rx/0</code>), and recent daemon/wallet security fixes without carrying legacy 1.x technical debt forward.
+      </p>
+    </article>
+
+    <article id="upcoming" class="devlog-entry">
+      <div class="entry-meta">
+        <span class="badge badge-active">Up Next: Phases 4&ndash;6</span>
+        <span>Ecosystem Porting, Public Testnet Claims Audit &amp; Mainnet Launch</span>
+      </div>
+      <h2>What Comes Next</h2>
+      <p>
+        With core daemon, wallet, consensus, and regression suites verified, development moves to Phase 4 companion software: porting <strong>XMRig</strong>, <strong>P2Pool v4.18.1</strong> plus a Stratum mining pool, the <strong>Onion Blockchain Explorer</strong>, and a zero-trust client-side <strong>Browser SPV wallet</strong> built on <code>monero-ts</code> WASM with legacy 14-word recovery. Follow detailed milestones on the <a href="roadmap.html">Roadmap</a> page.
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>ombre.cash</strong> &mdash; Static HTML/CSS/JS, zero trackers, zero third-party CDNs, works without JavaScript and over Tor.</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="migration.html">Legacy 1.x</a>
+        <a href="docs.html">Docs</a>
+        <a href="roadmap.html">Roadmap</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
