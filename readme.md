@@ -86,7 +86,7 @@ Written in **pure HTML, one CSS file, and one vanilla JavaScript file** with zer
 ├── index.html                 # Overview (est. 2018), community & history, v2.0.0 specs, emission preview & links
 ├── why-monero.html            # Base-tech selection (PQ, Bitcoin forks, Zcash, PoS, privacy & Monero v0.18.5.5)
 ├── devlog.html                # Development Journey (Phase 1–3 engineering log & community resilience)
-├── migration.html             # Pre-2026 eligibility, why community history matters, TradeOgre & snapshot
+├── migration.html             # Full migration guide: eligibility, Docker install, offline signing, Telegram DM, Block 1 & claiming
 ├── docs.html                  # Specs, centuries emission + Sheets formula, static build, atomic swaps, AI verify
 ├── roadmap.html               # Phases 1–6 plan, SourceForge repos & future downloads
 ├── style.css                  # Full-width layout, light/dark mode, charts & code block styling
