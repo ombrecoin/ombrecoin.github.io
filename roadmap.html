@@ -92,8 +92,8 @@
           </tr>
           <tr>
             <th scope="row">Phase 4</th>
-            <td><span class="badge badge-active">Next / In Progress</span></td>
-            <td>Companion ecosystem tools: <strong>XMRig</strong> (<code>&quot;OmbreRX1&quot;</code>), <strong>P2Pool v4.18.1</strong> + Stratum mining pool, <strong>Onion Blockchain Explorer</strong>, zero-trust client-side <strong>Browser SPV wallet</strong> (<code>monero-ts</code> WASM with legacy 14-word recovery), and Monero-compatible <strong>atomic swap</strong> client configuration.</td>
+            <td><span class="badge badge-active">In Progress (4.1&ndash;4.3 Done)</span></td>
+            <td>Companion ecosystem tools: <strong>Onion Block Explorer (<code>ombblocks</code>, 4.1&ndash;4.2)</strong> and <strong>0%-fee CPU Miner (<code>ombre-xmrig 6.27.0-ombre.1</code>, 4.3)</strong> are <strong>complete</strong>; <strong><code>ombre-p2pool</code> (<code>v4.18.1</code>, 4.4)</strong> + optional Stratum pool and zero-trust client-side <strong>Browser Light Wallet (WASM, 4.5)</strong> are next.</td>
           </tr>
           <tr>
             <th scope="row">Phase 5</th>
@@ -104,6 +104,58 @@
             <th scope="row">Phase 6</th>
             <td><span class="badge badge-next">Planned</span></td>
             <td><strong>Stagenet Rehearsal &amp; <code>v2.0.0</code> Mainnet Launch</strong>: full end-to-end launch rehearsal followed by checksummed, PGP-signed <code>v2.0.0</code> binaries and genesis launch.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="phase-4-breakdown">Phase 4 Ecosystem Breakdown</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Workstream</th>
+            <th scope="col">Commit / Version</th>
+            <th scope="col">Upstream Base</th>
+            <th scope="col">Status &amp; Verification Gate</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Core Baseline</th>
+            <td><code>3.14</code> (<code>9a4555241</code>)</td>
+            <td>Monero <code>v0.18.5.4</code> + <code>v0.18.5.5</code> fixes</td>
+            <td><span class="badge badge-done">Complete</span> All Phase 3 and <code>3.14</code> tests green.</td>
+          </tr>
+          <tr>
+            <th scope="row">Onion Block Explorer (<code>ombblocks</code>)</th>
+            <td><code>4.1</code> + <code>4.2</code></td>
+            <td><code>onion-monero-blockchain-explorer</code> (<code>24060c957</code>)</td>
+            <td><span class="badge badge-done">Complete</span> Published at <a href="https://sourceforge.net/p/ombre/explorer/">/p/ombre/explorer</a>; 9-decimal exact amounts, Style 2 search, Block 1 view-key exemption, <code>127.0.0.1</code> default bind; <strong>23/23</strong> checks passing.</td>
+          </tr>
+          <tr>
+            <th scope="row">CPU Miner (<code>ombre-xmrig</code>)</th>
+            <td><code>4.3</code> (<code>6.27.0-ombre.1</code>)</td>
+            <td><code>xmrig/xmrig</code> <code>v6.27.0</code> (<code>be97bc8f8</code>)</td>
+            <td><span class="badge badge-done">Complete</span> Published at <a href="https://sourceforge.net/p/ombre/xmrig/">/p/ombre/xmrig</a>; Ombre-only <code>rx/ombre</code> (<code>&quot;OmbreRX1&quot;</code>), CPU-only, 0% donation (<code>DonateStrategy</code> removed); <strong>9/9</strong> checks passing.</td>
+          </tr>
+          <tr>
+            <th scope="row">Decentralized Pool (<code>ombre-p2pool</code>) + Reference Stratum</th>
+            <td><code>4.4</code></td>
+            <td><code>SChernykh/p2pool</code> <code>v4.18.1</code></td>
+            <td><span class="badge badge-active">Next</span> Stays on <code>v4.18.1</code> (<code>v0.18.x</code> line; avoids <code>v5.0-beta</code> Monero <code>v0.19</code>/RandomX v2); <code>&quot;OmbreRX1&quot;</code> salt, isolated sidechain &amp; ports, 9-decimal zero-tail accounting, loopback ZMQ Pub (<code>19746</code>/<code>29746</code>/<code>39746</code>).</td>
+          </tr>
+          <tr>
+            <th scope="row">Browser Light Wallet (WASM)</th>
+            <td><code>4.5</code></td>
+            <td><code>woodser/monero-cpp</code> + <code>monero-ts</code> (<code>emsdk 3.1.66</code>)</td>
+            <td><span class="badge badge-next">Upcoming</span> Client-side WASM (zero server custody of view/spend keys), CORS restricted <code>ombred</code> RPC, TypeScript port of <code>utils/ombre/legacy.py</code> recovery, deep-links to <code>ombblocks</code>.</td>
+          </tr>
+          <tr>
+            <th scope="row">Static Web Portal (<code>ombre.cash</code>)</th>
+            <td>Ongoing</td>
+            <td>Pure HTML / CSS / vanilla JS</td>
+            <td><span class="badge badge-active">Active</span> Synced with completed Phase 4 repositories, build guides, and offline migration instructions ahead of Phase 5 Public Testnet.</td>
           </tr>
         </tbody>
       </table>
@@ -125,6 +177,8 @@ sha256sum -c --ignore-missing SHA256SUMS</code></pre>
         <ul>
           <li><strong>SourceForge Project Hub:</strong> <a href="https://sourceforge.net/p/ombre/">sourceforge.net/p/ombre</a></li>
           <li><strong>Ombre v2.0.0 Core Source Code (SourceForge):</strong> <a href="https://sourceforge.net/p/ombre/code/">sourceforge.net/p/ombre/code</a></li>
+          <li><strong>Block Explorer &mdash; <code>ombblocks</code> (SourceForge):</strong> <a href="https://sourceforge.net/p/ombre/explorer/">sourceforge.net/p/ombre/explorer</a></li>
+          <li><strong>CPU Miner &mdash; <code>ombre-xmrig</code> (SourceForge):</strong> <a href="https://sourceforge.net/p/ombre/xmrig/">sourceforge.net/p/ombre/xmrig</a></li>
           <li><strong>Legacy 1.x Releases (Old GitHub):</strong> <a href="https://github.com/ombre-project/ombre/releases">github.com/ombre-project/ombre/releases</a></li>
           <li><strong>Static Website Only (GitHub Pages):</strong> <a href="https://github.com/ombrecoin/ombrecoin.github.io">github.com/ombrecoin/ombrecoin.github.io</a></li>
         </ul>

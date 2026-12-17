@@ -72,9 +72,10 @@
       <a href="#binaries">4. Binaries &amp; Env Vars</a>
       <a href="#static-linux-build">5. Portable Static Linux Release Build</a>
       <a href="#running">6. Running a Node &amp; Solo Mining</a>
-      <a href="#atomic-swaps">7. Decentralized Atomic Swaps</a>
-      <a href="#ai-verify">8. Verify Code With Your Favorite AI</a>
-      <a href="#repos">9. Repositories</a>
+      <a href="#ecosystem">7. Companion Tools (Explorer &amp; Miner)</a>
+      <a href="#atomic-swaps">8. Decentralized Atomic Swaps</a>
+      <a href="#ai-verify">9. Verify Code With Your Favorite AI</a>
+      <a href="#repos">10. Repositories</a>
     </div>
 
     <h2 id="specs">1. Core Protocol Specifications</h2>
@@ -742,9 +743,113 @@ int main(){ std::cout &lt;&lt; "musl static OK\n"; return 0; }
 ./ombred --prune-blockchain --no-igd
 
 # 3. Solo-mine directly with ombred (machines with 8 GB+ RAM; use a primary 2... address)
-OMBRE_RANDOMX_FULL_MEM=1 ./ombred   --start-mining &lt;YOUR_PRIMARY_OMBRE_ADDRESS&gt;   --mining-threads 4</code></pre>
+OMBRE_RANDOMX_FULL_MEM=1 ./ombred \
+  --start-mining &lt;YOUR_PRIMARY_OMBRE_ADDRESS&gt; \
+  --mining-threads 4</code></pre>
 
-    <h2 id="atomic-swaps">7. Decentralized Atomic Swaps (Monero Atomic Swap Architecture)</h2>
+    <h2 id="ecosystem">7. Companion Ecosystem Tools (Phase 4: Explorer &amp; CPU Miner)</h2>
+    <p>
+      Alongside the core daemon and wallet (baseline commit <code>3.14</code> / <code>9a4555241</code>), Phase 4 delivers dedicated, zero-fee Ombre companion repositories hosted on SourceForge. Commits <strong>4.1&ndash;4.3</strong> are complete and passing their automated test gates; <strong>4.4</strong> (<code>ombre-p2pool</code>) and <strong>4.5</strong> (client-side WASM Light Wallet) are up next.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Tool</th>
+            <th scope="col">Version / Milestone</th>
+            <th scope="col">Upstream Base</th>
+            <th scope="col">Status &amp; Highlights</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><code>ombblocks</code> (Block Explorer)</th>
+            <td>Commits <code>4.1</code> + <code>4.2</code></td>
+            <td><code>onion-monero-blockchain-explorer</code> (<code>24060c957</code>)</td>
+            <td><span class="badge badge-done">Complete</span> Exact 9-decimal <code>OMB</code> amounts, Style 2 address search, Block 1 view-key exemption, <code>127.0.0.1</code> default bind; <strong>23/23</strong> checks passing.</td>
+          </tr>
+          <tr>
+            <th scope="row"><code>ombre-xmrig</code> (CPU Miner)</th>
+            <td>Commit <code>4.3</code> (<code>6.27.0-ombre.1</code>)</td>
+            <td><code>xmrig/xmrig</code> <code>v6.27.0</code> (<code>be97bc8f8</code>)</td>
+            <td><span class="badge badge-done">Complete</span> Ombre-only <code>rx/ombre</code> (<code>&quot;OmbreRX1&quot;</code> salt), CPU-only, <strong>0% donation</strong> (<code>DonateStrategy</code> removed); <strong>9/9</strong> checks passing.</td>
+          </tr>
+          <tr>
+            <th scope="row"><code>ombre-p2pool</code> (+ Optional Stratum)</th>
+            <td>Commit <code>4.4</code></td>
+            <td><code>SChernykh/p2pool</code> <code>v4.18.1</code> (<code>v0.18.x</code> line)</td>
+            <td><span class="badge badge-active">Next</span> Decentralized pool mining with <code>&quot;OmbreRX1&quot;</code>, isolated sidechain/ports, 9-decimal zero-tail accounting, and loopback ZMQ Pub.</td>
+          </tr>
+          <tr>
+            <th scope="row">Browser Light Wallet (WASM)</th>
+            <td>Commit <code>4.5</code></td>
+            <td><code>woodser/monero-cpp</code> + <code>monero-ts</code> (<code>emsdk 3.1.66</code>)</td>
+            <td><span class="badge badge-next">Upcoming</span> Client-side WASM (zero server custody of view/spend keys), restricted RPC CORS support, TypeScript legacy 1.x seed recovery, and <code>ombblocks</code> TXID links.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="explorer-ombblocks">7.1 Onion Blockchain Explorer (<code>ombblocks</code>)</h3>
+    <p>
+      <code>ombblocks</code> is a lightweight, JavaScript-free, privacy-respecting blockchain explorer forked from <code>onion-monero-blockchain-explorer</code> and tailored specifically for Ombre <code>v2.0.0</code>:
+    </p>
+    <ul>
+      <li><strong>Ombre-native accounting &amp; search:</strong> Renders exact 9-decimal <code>OMB</code> amounts (<code>src/amounts.h</code>), validates Ombre Style 2 addresses across mainnet/testnet/stagenet, and includes a Block 1 claims view-key exemption so inspecting Block 1 outputs works cleanly without triggering output-count limits.</li>
+      <li><strong>Safe defaults:</strong> Uses Ombre&rsquo;s default RPC ports (<code>19744</code> mainnet, <code>29744</code> testnet, <code>39744</code> stagenet) and data directory (<code>~/.ombre</code>), and binds strictly to <code>127.0.0.1</code> by default so operators place it behind a reverse proxy or Tor onion service.</li>
+      <li><strong>Prerequisites &amp; resources:</strong> Requires a built Ombre core checkout (commit <code>3.14</code> or newer, whose static libraries live in <code>build/release</code>). Compiling <code>main.cpp</code> peaks at ~<strong>3.1 GB RAM</strong> (~3 minutes on 2 cores).</li>
+    </ul>
+    <pre data-lang="bash"><code># 1. Clone the Ombre explorer from SourceForge
+git clone https://git.code.sf.net/p/ombre/explorer explorer
+cd explorer
+
+# 2. Configure and build against your built Ombre core directory
+cmake -S . -B build -D CMAKE_BUILD_TYPE=Release -D MONERO_DIR=/path/to/ombre
+make -C build -j4
+
+# 3. Verify the binary (prints: ombblocks, Ombre Blockchain Explorer:)
+./build/ombblocks --help | head -1
+
+# 4. Optional: run the 23/23 automated explorer verification suite (Python 3.15+ stdlib)
+#    Note: 'chain' mines a 65-block private testnet chain once (~19 min on 2 cores, ~300 MB RAM)
+python3.15 tests/ombre/run-tests.py selftest
+python3.15 tests/ombre/run-tests.py --ombre /path/to/ombre chain
+python3.15 tests/ombre/run-tests.py --ombre /path/to/ombre checks</code></pre>
+    <p class="muted">
+      Run <code>./ombblocks</code> from inside <code>build/</code> (where its HTML templates reside). See the explorer repository&rsquo;s <code>README.md</code> for reverse-proxy and Tor onion-service deployment examples.
+    </p>
+
+    <h3 id="miner-xmrig">7.2 Dedicated CPU Miner (<code>ombre-xmrig 6.27.0-ombre.1</code>)</h3>
+    <p>
+      <code>ombre-xmrig</code> is a stripped, Ombre-only CPU miner forked from <code>xmrig/xmrig</code> <code>v6.27.0</code>. Because Ombre uses the dedicated <code>&quot;OmbreRX1&quot;</code> Argon2 salt, unmodified stock <code>rx/0</code> miners cannot mine valid Ombre blocks.
+    </p>
+    <ul>
+      <li><strong>Ombre-only &amp; CPU-only:</strong> Supports only <code>rx/ombre</code> (<code>&quot;OmbreRX1&quot;</code>) with non-Ombre algorithms and GPU backends stripped out to minimize complexity and attack surface.</li>
+      <li><strong>0% developer donation:</strong> XMRig&rsquo;s built-in donation mechanism (<code>DonateStrategy.cpp</code> / <code>DonateStrategy.h</code>) is completely removed&mdash;100% of your hashpower mines for your own address.</li>
+      <li><strong>Lightweight build &amp; low-RAM mining:</strong> Builds in ~1 minute on 2 cores (~<strong>450 MB</strong> peak RAM) and supports RandomX light mode (<code>256 MiB</code> RAM) for older or low-memory machines in addition to full-memory fast mode.</li>
+    </ul>
+    <pre data-lang="bash"><code># 1. Install Debian/Ubuntu build dependencies (in addition to standard C++ build tools)
+sudo apt update &amp;&amp; sudo apt install -y   build-essential cmake libuv1-dev libssl-dev libhwloc-dev
+
+# 2. Clone and build ombre-xmrig from SourceForge
+git clone https://git.code.sf.net/p/ombre/xmrig ombre-xmrig
+cd ombre-xmrig
+cmake -S . -B build
+make -C build -j4
+
+# 3. Verify the version (prints: ombre-xmrig 6.27.0-ombre.1)
+./build/ombre-xmrig --version | head -1
+
+# 4. Optional: run the 9/9 automated miner test suite against a built Ombre core checkout
+python3.15 tests/ombre/run-tests.py selftest
+python3.15 tests/ombre/run-tests.py --ombre /path/to/ombre chain
+python3.15 tests/ombre/run-tests.py --ombre /path/to/ombre checks</code></pre>
+    <p class="muted">
+      Example solo and pool startup templates ship in <code>scripts/solo_mine_example.cmd</code> and <code>scripts/pool_mine_example.cmd</code> inside the repository; mainnet mining commands apply once Phase 6 launches.
+    </p>
+
+    <h2 id="atomic-swaps">8. Decentralized Atomic Swaps (Monero Atomic Swap Architecture)</h2>
     <p>
       Because centralized exchanges can delist privacy coins or collapse unexpectedly (as demonstrated by the 2025 TradeOgre seizure), Ombre <code>v2.0.0</code> is designed to interoperate with <strong>trustless peer-to-peer atomic swaps</strong> instead of relying on custodial intermediaries.
     </p>
@@ -775,7 +880,7 @@ OMBRE_RANDOMX_FULL_MEM=1 ./ombred   --start-mining &lt;YOUR_PRIMARY_OMBRE_ADDRES
       </ul>
     </div>
 
-    <h2 id="ai-verify">8. Don&rsquo;t Trust Blindly &mdash; Verify the Code With Your Favorite AI</h2>
+    <h2 id="ai-verify">9. Don&rsquo;t Trust Blindly &mdash; Verify the Code With Your Favorite AI</h2>
     <div class="callout">
       <p>
         <strong>Independent Verification Is Easy Today:</strong> You no longer have to blindly accept whatever a developer, influencer, or technical expert claims. Because Ombre <code>v2.0.0</code> is completely open source on <a href="https://sourceforge.net/p/ombre/code/">SourceForge</a>, any user can clone the repository and use their favorite AI assistant (or multiple AI models side by side) to inspect the source code, explain implementation details, and verify every protocol promise directly.
@@ -784,14 +889,17 @@ OMBRE_RANDOMX_FULL_MEM=1 ./ombred   --start-mining &lt;YOUR_PRIMARY_OMBRE_ADDRES
         <li><strong>Audit monetary policy &amp; zero dev fund:</strong> Ask your AI to inspect <code>src/cryptonote_config.h</code> and <code>src/cryptonote_basic/cryptonote_basic_impl.cpp</code> to confirm the <code>1,000,000,000 OMB</code> cap, <code>50,000,000</code> divisor, zero tail emission, and zero development fee.</li>
         <li><strong>Audit clean separation from Monero:</strong> Ask your AI to compare Ombre&rsquo;s diff against upstream Monero <code>v0.18.5.5</code> and verify that Monero seeds, checkpoints, MoneroPulse domains, and auto-update endpoints are removed.</li>
         <li><strong>Audit legacy migration scripts before running them:</strong> Paste <code>utils/ombre/legacy.py</code> or <code>utils/ombre/block1.py</code> into your AI assistant to verify how keys are derived offline and how the Block 1 claims transaction hash is constructed.</li>
+        <li><strong>Audit companion tools too:</strong> Ask your AI to check <a href="https://sourceforge.net/p/ombre/xmrig/"><code>ombre-xmrig</code></a> to confirm <code>DonateStrategy</code> is completely removed (0% miner fee) and <code>&quot;OmbreRX1&quot;</code> is active, or inspect <a href="https://sourceforge.net/p/ombre/explorer/"><code>ombblocks</code></a> to confirm exact 9-decimal accounting and <code>127.0.0.1</code> default binding.</li>
         <li><strong>Ask deep technical questions:</strong> Use AI tools to explore RandomX <code>&quot;OmbreRX1&quot;</code> PoW separation, LMDB read-only legacy guards, or how <code>tests/ombre/run-tests.py</code> validates consensus behavior.</li>
       </ul>
     </div>
 
-    <h2 id="repos">9. Official Repositories &amp; References</h2>
+    <h2 id="repos">10. Official Repositories &amp; References</h2>
     <ul>
       <li><strong>Ombre SourceForge Project Hub:</strong> <a href="https://sourceforge.net/p/ombre/">https://sourceforge.net/p/ombre/</a></li>
       <li><strong>Ombre v2.0.0 Main Source Code (SourceForge):</strong> <a href="https://sourceforge.net/p/ombre/code/">https://sourceforge.net/p/ombre/code/</a> (<code>git clone https://git.code.sf.net/p/ombre/code ombre</code>)</li>
+      <li><strong>Ombre Block Explorer &mdash; <code>ombblocks</code> (SourceForge):</strong> <a href="https://sourceforge.net/p/ombre/explorer/">https://sourceforge.net/p/ombre/explorer/</a> (<code>git clone https://git.code.sf.net/p/ombre/explorer explorer</code>)</li>
+      <li><strong>Ombre CPU Miner &mdash; <code>ombre-xmrig</code> (SourceForge):</strong> <a href="https://sourceforge.net/p/ombre/xmrig/">https://sourceforge.net/p/ombre/xmrig/</a> (<code>git clone https://git.code.sf.net/p/ombre/xmrig ombre-xmrig</code>)</li>
       <li><strong>Legacy Ombre 1.x GitHub Releases (offline 1.5 reserve signing):</strong> <a href="https://github.com/ombre-project/ombre/releases">https://github.com/ombre-project/ombre/releases</a></li>
       <li><strong>Website Repository Only (GitHub Pages for <code>ombre.cash</code>):</strong> <a href="https://github.com/ombrecoin/ombrecoin.github.io">https://github.com/ombrecoin/ombrecoin.github.io</a></li>
       <li><strong>BitcoinTalk Community Thread:</strong> <a href="https://bitcointalk.org/index.php?topic=3063727.340">https://bitcointalk.org/index.php?topic=3063727.340</a></li>

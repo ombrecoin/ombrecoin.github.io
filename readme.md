@@ -68,6 +68,8 @@ Anyone can participate in mining Ombre at any time across decades and centuries.
 ## Project Repositories & External Links
 
 * **Ombre Core Source Code (SourceForge):** [https://sourceforge.net/p/ombre/code/](https://sourceforge.net/p/ombre/code/) (`git clone https://git.code.sf.net/p/ombre/code ombre`)
+* **Block Explorer — `ombblocks` (SourceForge, Phase 4.1–4.2 Complete):** [https://sourceforge.net/p/ombre/explorer/](https://sourceforge.net/p/ombre/explorer/) (`git clone https://git.code.sf.net/p/ombre/explorer explorer`)
+* **CPU Miner — `ombre-xmrig` (SourceForge, Phase 4.3 Complete, 0% Donation):** [https://sourceforge.net/p/ombre/xmrig/](https://sourceforge.net/p/ombre/xmrig/) (`git clone https://git.code.sf.net/p/ombre/xmrig ombre-xmrig`)
 * **Ombre SourceForge Project Hub:** [https://sourceforge.net/p/ombre/](https://sourceforge.net/p/ombre/)
 * **Legacy Ombre 1.x GitHub Releases (offline 1.5 reserve signing):** [https://github.com/ombre-project/ombre/releases](https://github.com/ombre-project/ombre/releases)
 * **Official Website Repository (this repo, GitHub Pages only):** [https://github.com/ombrecoin/ombrecoin.github.io](https://github.com/ombrecoin/ombrecoin.github.io)
@@ -85,10 +87,10 @@ Written in **pure HTML, one CSS file, and one vanilla JavaScript file** with zer
 .
 ├── index.html                 # Overview (est. 2018), community & history, v2.0.0 specs, emission preview & links
 ├── why-monero.html            # Base-tech selection (PQ, Bitcoin forks, Zcash, PoS, privacy & Monero v0.18.5.5)
-├── devlog.html                # Development Journey (Phase 1–3 engineering log & community resilience)
+├── devlog.html                # Development Journey (Phases 1–4.3 engineering log & community resilience)
 ├── migration.html             # Full migration guide: eligibility, Docker install, offline signing, Telegram DM, Block 1 & claiming
-├── docs.html                  # Specs, centuries emission + Sheets formula, static build, atomic swaps, AI verify
-├── roadmap.html               # Phases 1–6 plan, SourceForge repos & future downloads
+├── docs.html                  # Specs, centuries emission + Sheets formula, static build, ombblocks & ombre-xmrig guides, atomic swaps, AI verify
+├── roadmap.html               # Phases 1–6 plan, Phase 4 breakdown (4.1–4.3 complete), SourceForge repos & downloads
 ├── style.css                  # Full-width layout, light/dark mode, charts & code block styling
 ├── app.js                     # Theme toggle, mobile nav, code line numbers & copy button
 ├── favicon.ico                # Multi-size Ombre favicon (16/32/48px)

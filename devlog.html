@@ -68,6 +68,24 @@
       <p><strong>Full History, Nothing Hidden:</strong> Created in <strong>2018</strong> (over eight years ago), Ombre is not a new coin. Its story did not begin with Phase 1 of Phoenix <code>v2.0.0</code>&mdash;it spans more than eight years of real difficulties preserved openly in our <a href="https://t.me/joinchat/GS1FBBHCq6u-LdMIUoCjOw">Telegram group</a>. Because that group stays strictly on-topic (only Ombre, never comparing other coins, never unrelated chatter), anyone or their AI tool can review the entire history effortlessly. Code can be forked or audited in a day; the long-term members who stayed through the hard years are what make Ombre irreplaceable.</p>
     </div>
 
+    <article id="phase-4-progress" class="devlog-entry">
+      <div class="entry-meta">
+        <span class="badge badge-active">Phase 4 In Progress (4.1&ndash;4.3 Complete)</span>
+        <span>Onion Block Explorer (<code>ombblocks</code>) &amp; Zero-Donation CPU Miner (<code>ombre-xmrig</code>)</span>
+      </div>
+      <h2>First Half of Phase 4 Complete: Dedicated Block Explorer and 0%-Fee CPU Miner</h2>
+      <p>
+        Built cleanly on top of Ombre core commit <code>3.14</code> (<code>9a4555241</code>, carrying Monero <code>v0.18.5.5</code>&rsquo;s fixes), the first two standalone Phase 4 companion repositories are now complete, verified by automated test gates, and published on SourceForge:
+      </p>
+      <ul>
+        <li><strong>Onion Block Explorer &mdash; <code>ombblocks</code> (Commits 4.1 &amp; 4.2):</strong> Forked from <code>onion-monero-blockchain-explorer</code> (<code>24060c957</code>) and published at <a href="https://sourceforge.net/p/ombre/explorer/">sourceforge.net/p/ombre/explorer</a>. Links directly against Ombre&rsquo;s static libraries, adds exact 9-decimal <code>OMB</code> formatting (<code>src/amounts.h</code>), Style 2 address search, a Block 1 view-key exemption so Block 1 claims inspect cleanly, and safe <code>127.0.0.1</code> default binding&mdash;passing <strong>23/23 automated checks</strong> (10 in 4.1 + 13 in 4.2) against a 65-block private testnet chain.</li>
+        <li><strong>CPU Miner &mdash; <code>ombre-xmrig 6.27.0-ombre.1</code> (Commit 4.3):</strong> Forked from <code>xmrig/xmrig</code> <code>v6.27.0</code> (<code>be97bc8f8</code>) and published at <a href="https://sourceforge.net/p/ombre/xmrig/">sourceforge.net/p/ombre/xmrig</a>. Mines exclusively <code>rx/ombre</code> (Ombre&rsquo;s <code>&quot;OmbreRX1&quot;</code> salt), strips non-Ombre algorithms and GPU backends for a lean CPU-only build, and completely removes XMRig&rsquo;s donation code (<code>DonateStrategy</code> deleted, <strong>0% fee</strong>)&mdash;passing <strong>9/9 automated checks</strong> including live light-mode block and share mining.</li>
+      </ul>
+      <p>
+        <strong>Up next in Phase 4:</strong> Porting <strong><code>ombre-p2pool</code></strong> from immutable tag <code>v4.18.1</code> (commit <code>4.4</code>, staying on the Monero <code>v0.18.x</code> line rather than <code>v5.0-beta</code>) to complete the decentralized mining stack, followed by the zero-trust client-side <strong>Browser Light Wallet (WASM)</strong> (commit <code>4.5</code>) built on <code>monero-cpp</code>/<code>monero-ts</code>. See build instructions for the completed tools in <a href="docs.html#ecosystem">Documentation</a>.
+      </p>
+    </article>
+
     <article id="phase-3-update" class="devlog-entry">
       <div class="entry-meta">
         <span class="badge badge-done">Phase 3 Finalization</span>
