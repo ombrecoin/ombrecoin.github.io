@@ -10,9 +10,9 @@ All Ombre v2.0.0 source code, build scripts, and consensus repositories are host
 
 ## Community, History & Long-Term Vision
 
-Ombre has had a long and difficult journey over the years. We have not always had a bright past, and as a community we have no interest in hiding any part of it.
+Originally created in **2018** (over eight years ago), Ombre is not a new coin—it has had a long and difficult journey over the years. We have not always had a bright past, and as a community we have no interest in hiding any part of it.
 
-* **Full, open history in Telegram:** The [main Ombre Telegram group](https://t.me/joinchat/GS1FBBHCq6u-LdMIUoCjOw) (community-owned; not owned by Ahmad Yoosofan) preserves the complete, unedited history of the coin and its challenges.
+* **Full, open history in Telegram:** The [main Ombre Telegram group](https://t.me/joinchat/GS1FBBHCq6u-LdMIUoCjOw) (community-owned; not owned by the developer) preserves the complete, unedited history of the coin and its challenges.
 * **Resilient long-term members first:** Over the years, many people have come and gone. The long-term members who stayed through every difficulty are the most valuable asset Ombre has—which is why legacy 1.5 migration prioritizes long-standing pre-2026 group members (the pre-2026 member list has already been extracted, so no new user will be considered eligible for migration).
 * **Focused, noise-free, AI-auditable record:** Our Telegram group stays strictly focused on Ombre. We do not discuss or compare other coins and do not allow unrelated chatter. Because the message history is concise and focused, anyone—or their favorite AI tool—can read and verify the full history quickly.
 * **You can fork code in a day, not a community:** Anyone can launch a new coin today, and anyone can verify open-source code with AI tools. What cannot be created overnight is a resilient, long-term community forged through years of real-world difficulties.
@@ -24,6 +24,7 @@ Ombre has had a long and difficult journey over the years. We have not always ha
 * **No Development Fund:** Ombre `v2.0.0` has **no development fund** anymore (`0%` dev fee; 100% of mined block rewards go directly to miners).
 * **No Legacy Dev-Fund Migration:** **No development-fund addresses** from the legacy 1.x blockchain are included in the new Ombre 2.0 blockchain.
 * **Monero `v0.18.5.5` Foundation:** Clean rebuild from Monero `v0.18.5.4` with all `v0.18.5.5` updates integrated, domain-separated RandomX v1 (`"OmbreRX1"`), and Monero-compatible decentralized atomic swaps supported at the protocol level.
+* **Why Monero (`why-monero.html`):** Explains why Ombre (created in 2018) evaluated post-quantum schemes (including immature/unscrutinized lattice designs), Bitcoin forks, Zcash (whose initial PQ upgrade is transparent), Particl/PoS, and Beam before selecting Monero `v0.18.5.5`, while keeping future PoS or privacy-direction decisions subject to open Telegram community discussion.
 * **Open & AI-Verifiable Code:** Do not blindly trust any expert—clone the open SourceForge codebase and verify the consensus rules, emission math, and migration scripts independently or with your favorite AI assistant.
 
 ---
@@ -70,7 +71,7 @@ Anyone can participate in mining Ombre at any time across decades and centuries.
 * **Ombre SourceForge Project Hub:** [https://sourceforge.net/p/ombre/](https://sourceforge.net/p/ombre/)
 * **Legacy Ombre 1.x GitHub Releases (offline 1.5 reserve signing):** [https://github.com/ombre-project/ombre/releases](https://github.com/ombre-project/ombre/releases)
 * **Official Website Repository (this repo, GitHub Pages only):** [https://github.com/ombrecoin/ombrecoin.github.io](https://github.com/ombrecoin/ombrecoin.github.io)
-* **Main Community Telegram Group:** [Join Telegram Chat](https://t.me/joinchat/GS1FBBHCq6u-LdMIUoCjOw) *(community-owned; not owned by Ahmad Yoosofan)*
+* **Main Community Telegram Group:** [Join Telegram Chat](https://t.me/joinchat/GS1FBBHCq6u-LdMIUoCjOw) *(community-owned; not owned by the developer)*
 * **BitcoinTalk Community Thread:** [https://bitcointalk.org/index.php?topic=3063727.340](https://bitcointalk.org/index.php?topic=3063727.340)
 * **Market Trackers:** [LiveCoinWatch](https://www.livecoinwatch.com/price/Ombre-OMB) | [Coinranking](https://coinranking.com/coin/1T83QQfq5+ombre-omb)
 
@@ -82,7 +83,8 @@ Written in **pure HTML, one CSS file, and one vanilla JavaScript file** with zer
 
 ```text
 .
-├── index.html                 # Overview, community & history, v2.0.0 specs, emission preview & links
+├── index.html                 # Overview (est. 2018), community & history, v2.0.0 specs, emission preview & links
+├── why-monero.html            # Base-tech selection (PQ, Bitcoin forks, Zcash, PoS, privacy & Monero v0.18.5.5)
 ├── devlog.html                # Development Journey (Phase 1–3 engineering log & community resilience)
 ├── migration.html             # Pre-2026 eligibility, why community history matters, TradeOgre & snapshot
 ├── docs.html                  # Specs, centuries emission + Sheets formula, static build, atomic swaps, AI verify
@@ -109,14 +111,12 @@ Open `http://127.0.0.1:8000/` in Firefox, Chrome, or Opera.
 
 ---
 
-## Maintainer & Contact
+## Community Coordination & Governance
 
-* **Lead Developer & Maintainer:** Ahmad Yoosofan
-* **Direct Telegram:** [@yoosofan](https://t.me/yoosofan)
-* **GitHub:** [github.com/yoosofan](https://github.com/yoosofan)
-* **SourceForge:** [sourceforge.net/u/yoosofan](https://sourceforge.net/u/yoosofan/)
-* **Bitbucket:** [bitbucket.org/yoosofan](https://bitbucket.org/yoosofan/)
-* **Public Email:** `yoosofan@gmx.com`
+* **Established:** Created in 2018 (8+ years of history)
+* **Main Community Telegram Group:** [Join Telegram Chat](https://t.me/joinchat/GS1FBBHCq6u-LdMIUoCjOw) *(community-owned; not owned by the developer)*
+* **Eligible Large Claims (`>= 70,000 OMB`):** Contact the lead developer directly inside the main Ombre Telegram group.
+* **Core Direction:** Ombre intends to remain privacy-focused; major protocol decisions (such as any future Proof-of-Stake discussion once post-migration supply is clear) must be discussed in the main Telegram group and are not decided by the lead developer alone.
 
 ## License
 

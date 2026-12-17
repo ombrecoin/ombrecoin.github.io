@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why Monero Was Chosen &mdash; Ombre &ldquo;Phoenix&rdquo; v2.0.0 | ombre.cash</title>
+  <meta name="description" content="How Ombre (created in 2018) evaluated post-quantum designs, Bitcoin forks, Zcash, Pirate Chain, Particl, and Beam before selecting Monero v0.18.5.5 for Phoenix v2.0.0.">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="images/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="images/favicon-16x16.png" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" sizes="180x180">
+  <script>
+  (function () {
+    document.documentElement.classList.add('js');
+    try {
+      var stored = localStorage.getItem('theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (stored === 'dark' || (!stored && systemDark)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      } else if (stored === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    } catch (e) {}
+  })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-bar">
+      <div class="header-left">
+        <button id="nav-toggle" class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation menu">&#9776; Menu</button>
+      </div>
+
+      <div class="brand-wrap">
+        <a class="brand" href="index.html">
+          <img class="brand-icon" src="images/ombre-logo.png" alt="" width="24" height="24">
+          <span>Ombre</span>
+          <span class="brand-tag">Phoenix v2.0.0</span>
+        </a>
+      </div>
+
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="why-monero.html" aria-current="page">Why Monero</a>
+        <a href="devlog.html">Devlog</a>
+        <a href="migration.html">Legacy 1.5 &amp; Snapshot</a>
+        <a href="docs.html">Docs, Emission &amp; Build</a>
+        <a href="roadmap.html">Roadmap &amp; Links</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-pressed="false" aria-label="Switch color theme" title="Switch color theme">&#127769;</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <h1>Why Ombre Chose Monero for Phoenix v2.0.0</h1>
+    <p class="lead">
+      Originally created in <strong>2018</strong> (over eight years ago), Ombre is not a brand-new coin launched overnight. Upgrading an eight-year-old privacy cryptocurrency required careful evaluation of post-quantum designs, Bitcoin-family hybrids, alternative privacy chains, and Proof-of-Stake before choosing <strong>Monero</strong> (forked from <code>v0.18.5.4</code> and updated to <code>v0.18.5.5</code>) as the cleanest, lowest-risk foundation.
+    </p>
+
+    <div class="toc-bar">
+      <strong>On this page:</strong>
+      <a href="#legacy-limits">1. Why Legacy 1.x Could Not Be Patched</a>
+      <a href="#evaluated">2. Evaluated Architectures &amp; Alternatives</a>
+      <a href="#pos-privacy">3. Proof-of-Stake &amp; Privacy-First Governance</a>
+      <a href="#why-monero">4. Why Monero v0.18.5.5 Won</a>
+      <a href="#matrix">5. Base Technology Decision Matrix</a>
+    </div>
+
+    <div class="callout">
+      <p><strong>Privacy-Focused by Commitment &mdash; Community-Governed Direction:</strong> Ombre was created in 2018 as a privacy-focused cryptocurrency and intends to <strong>remain a privacy-focused cryptocurrency</strong>. Fundamental protocol shifts&mdash;such as changing Ombre&rsquo;s privacy focus or moving to Proof-of-Stake&mdash;must be discussed openly in the <a href="https://t.me/joinchat/GS1FBBHCq6u-LdMIUoCjOw">main Ombre Telegram group</a> first; the lead developer does not make those decisions alone.</p>
+    </div>
+
+    <h2 id="legacy-limits">1. Why Legacy Ombre 1.x Could Not Be Upgraded In-Place</h2>
+    <p>
+      Legacy Ombre 1.x (launched in 2018) descended from an older Sumokoin/Ryo-derived CryptoNote codebase carrying years of cryptographic, consensus, and networking debt: legacy CryptoNight PoW, outdated ring signatures, missing Bulletproofs+ and View Tags, and a decaying legacy development tax.
+    </p>
+    <p>
+      Attempting to patch eight years of modern privacy cryptography onto a stagnant fork carries far higher audit and consensus risk than rebuilding cleanly on a hardened upstream protocol while carrying verified legacy balances forward through a deterministic, auditable <strong>Block 1 claims transaction</strong>.
+    </p>
+
+    <h2 id="evaluated">2. Evaluated Base Technologies &amp; Related Cryptocurrencies</h2>
+
+    <h3>A. Custom Post-Quantum Architectures (<code>Zakura</code>, <code>ML-DSA</code>, <code>SLH-DSA</code>, <code>FALCON</code>)</h3>
+    <p>
+      An early engineering phase explored leapfrogging classical elliptic-curve chains by adopting or building a post-quantum-ready base:
+    </p>
+    <ul>
+      <li><strong>Custom PQ Base &amp; NIST Schemes:</strong> Evaluated adapting <code>Zakura</code> and integrating post-quantum signature schemes&mdash;specifically <code>ML-DSA</code>, <code>SLH-DSA</code>, and <code>FALCON</code>&mdash;while checking real-world PQ migration status across major networks (Bitcoin post-quantum soft-fork proposals, Cosmos opt-in <code>ML-DSA</code> SDK support, and Polkadot&rsquo;s planned Substrate migration). None had reached mature, fully post-quantum production mainnets.</li>
+      <li><strong>Unproven Security Maturity:</strong> Some post-quantum algorithms have not yet been scrutinized and battle-tested carefully enough over time. That engineering caution was later reinforced when a flaw in a lattice-based post-quantum design was discovered with the help of AI.</li>
+      <li><strong>Privacy, Size &amp; Compatibility Trade-Offs:</strong> Post-quantum signatures introduce heavy transaction-size and bandwidth bloat, combining PQ signatures with strong ring-signature/zero-knowledge privacy remains active research rather than settled production code, maintaining bespoke PQ consensus carries unacceptable audit risk for a small developer team, and it breaks direct key compatibility with legacy Ombre 1.x wallets.</li>
+    </ul>
+
+    <h3>B. Bitcoin-Family Codebases &amp; Forks (<code>BTC</code>, <code>Bitcoin Knots v29.2</code>, <code>BTX</code>, <code>XBTC</code>, <code>ECX</code>, <code>BTC1</code>)</h3>
+    <p>
+      A substantial intermediate phase evaluated leaving the CryptoNote lineage altogether for a Bitcoin-derived C++ UTXO codebase:
+    </p>
+    <ul>
+      <li><strong><code>Bitcoin Knots v29.2</code> + <code>BTX</code> (BitCore) Hybrid:</strong> Explored combining Bitcoin Knots <code>v29.2</code> with <code>BTX</code>, integrating CPU-friendly <code>Yespower 1.0.1</code> Proof-of-Work, layering PQ validation (<code>ML-DSA</code> / <code>SLH-DSA</code>), and grafting CryptoNote reserve-proof mechanics onto Bitcoin to honor legacy Ombre 1.x balances.</li>
+      <li><strong>Bitcoin Hard Forks &amp; Alt-PoW Variants:</strong> Reviewed how forks such as <code>XBTC</code> (BLAKE2b), <code>BTCX</code>, <code>ECX</code>, and <code>BTC1</code> handle chain splits, PoW changes, and replay/key separation.</li>
+      <li><strong>Why Rejected:</strong> Merging <code>Bitcoin Knots</code> with <code>BTX</code>, custom PoW, PQ verification, and foreign CryptoNote proofs introduced heavy C++ consensus integration debt. More fundamentally, Bitcoin&rsquo;s UTXO model is <strong>transparent by default</strong> (conflicting with Ombre&rsquo;s commitment to stay privacy-focused), and legacy Ombre 1.x Ed25519 keys (including 14-word <code>kurz</code> seeds) do not map natively onto secp256k1 Bitcoin addresses.</li>
+    </ul>
+
+    <h3>C. Alternative Privacy Protocols (<code>Zcash</code>, <code>Ycash</code>, <code>Pirate Chain</code>, <code>Particl</code>, <code>Beam</code>)</h3>
+    <ul>
+      <li><strong><code>Zcash (ZEC)</code>, <code>Ycash</code> &amp; <code>Pirate Chain (ARRR)</code>:</strong> Evaluated zk-SNARK shielded pools and Pirate Chain&rsquo;s forced-shielding model (noting that standardized RPC interfaces aided exchange compatibility while forks like Ycash highlighted maintenance and delisting challenges). Crucially, <strong>Zcash&rsquo;s post-quantum upgrade is not yet fully developed, and its initial PQ upgrade path is fully transparent rather than shielded</strong>. Combined with heavy zk-SNARK circuit/proving complexity and zero key-derivation overlap with legacy Ombre 1.x, Zcash-family bases were ruled out.</li>
+      <li><strong><code>Particl (PART)</code>:</strong> Reviewed as a Bitcoin Core UTXO codebase extended with Confidential Transactions (CT), RingCT, and Proof-of-Stake. Rejected because it bundles PoS economics and marketplace complexity beyond Ombre&rsquo;s minimalist PoW privacy money design and lacks native compatibility with legacy CryptoNote keys.</li>
+      <li><strong><code>Beam</code> (MimbleWimble):</strong> Examined MimbleWimble&rsquo;s compact chain state and interactive transaction model. Served primarily as a cautionary precedent showing the steep long-term maintenance and ecosystem integration cost of a bespoke, non-standard codebase.</li>
+    </ul>
+
+    <h2 id="pos-privacy">3. Proof-of-Stake (PoS) &amp; Staying Privacy-Focused</h2>
+    <div class="grid-2">
+      <article class="card">
+        <h3>Why Ombre Is Not Ready for Proof-of-Stake Yet</h3>
+        <p>
+          Proof-of-Stake (PoS) has genuine advantages, <strong>but Ombre is not ready for PoS right now because of its past problems</strong>&mdash;including years of legacy chain history and uncertainty around historical coin distribution following the TradeOgre collapse. Before considering any future move toward PoS, the community needs a clearer, verified view of migrated and circulating funds in the near future after Phoenix <code>v2.0.0</code> stabilizes.
+        </p>
+        <p>
+          Even then, transitioning to PoS is a major protocol decision that <strong>must be discussed openly in the <a href="https://t.me/joinchat/GS1FBBHCq6u-LdMIUoCjOw">main Ombre Telegram group</a></strong>; the lead developer cannot decide it alone.
+        </p>
+      </article>
+      <article class="card">
+        <h3>Commitment to Privacy &amp; Community Discussion</h3>
+        <p>
+          Since its creation in <strong>2018</strong>, Ombre&rsquo;s core purpose has been private, untraceable peer-to-peer money. Choosing Monero preserves mandatory privacy by default from Block 1 rather than falling back to transparent UTXO transfers or unfinished transparent PQ upgrades.
+        </p>
+        <p>
+          We intend to <strong>remain a privacy-focused cryptocurrency</strong>. If anyone ever proposes changing that core direction, it must be discussed thoroughly in the main Ombre Telegram group first.
+        </p>
+      </article>
+    </div>
+
+    <h2 id="why-monero">4. Final Decision: Choosing Monero (<code>v0.18.5.4</code> &rarr; <code>v0.18.5.5</code>)</h2>
+    <p>
+      After evaluating custom PQ chains, Bitcoin hybrids, and alternative privacy protocols, <strong>Monero</strong> (starting from tagged <code>v0.18.5.4</code> &ldquo;Fluorine Fermi&rdquo; and updated to <strong><code>v0.18.5.5</code></strong>) provided the strongest combination of security, privacy, and continuity:
+    </p>
+    <ul>
+      <li><strong>Audited, Mandatory Privacy Out of the Box:</strong> Delivers production-hardened RingCT, CLSAG ring signatures (fixed 16-member rings), Bulletproofs+, View Tags, and Dandelion++ without inventing unverified cryptography.</li>
+      <li><strong>Native Legacy Ombre 1.x Key Continuity:</strong> Shares the Ed25519 curve and CryptoNote dual-key architecture with legacy Ombre 1.x, allowing Block 1 claims to pay directly to the Ombre <code>v2.0.0</code> addresses derived from holders&rsquo; existing legacy keys&mdash;no custodial bridges or cross-curve workarounds.</li>
+      <li><strong>Proven CPU-Friendly Proof-of-Work:</strong> Keeps the audited RandomX v1 VM/JIT while isolating the network with Ombre&rsquo;s custom Argon2 salt (<code>&quot;OmbreRX1&quot;</code>), keeping unmodified stock <code>rx/0</code> miners off the chain and raising friction against commodity <code>rx/0</code> hash-rental attacks.</li>
+      <li><strong>Clean Monetary &amp; Consensus Sovereignty:</strong> Enforces Ombre&rsquo;s exact parameters cleanly from Block 1&mdash;<code>OMB</code> with 9 decimals, <code>1,000,000,000 OMB</code> hard cap, <code>50,000,000</code> divisor, zero tail emission, <strong>no development fund (0% dev fee)</strong>, complete exclusion of legacy dev-fund addresses, 60-second block target, Hard Fork v16 from Block 1, 10-minute future-timestamp limit, and full port/prefix/service isolation from Monero.</li>
+      <li><strong>Monero-Compatible Atomic Swaps by Default:</strong> Preserving Monero&rsquo;s transaction and RPC architecture allows trustless peer-to-peer atomic swaps without centralized exchanges.</li>
+      <li><strong>Why <code>v0.18.5.5</code> Instead of Monero <code>v0.19</code> (FCMP++ / Carrot):</strong> <code>v0.18.5.5</code> is a stable, tagged, cryptographically verified release. Rebasing onto Monero <code>v0.19</code> (FCMP++, Carrot, and RandomX v2) is intentionally deferred until upstream tags and stabilizes <code>v0.19</code>, avoiding pre-release consensus churn during Ombre&rsquo;s relaunch.</li>
+    </ul>
+
+    <h2 id="matrix">5. Base Technology Decision Matrix</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Candidate Family</th>
+            <th scope="col">Representative Tech / Coins</th>
+            <th scope="col">Core Appeal</th>
+            <th scope="col">Primary Reason Rejected / Selected</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Legacy CryptoNote 1.x</th>
+            <td>Legacy Ombre 1.x (2018 Sumokoin/Ryo lineage)</td>
+            <td>Existing chain continuity</td>
+            <td><strong>Rejected:</strong> Years of cryptographic and networking debt; patching is riskier than a clean rebuild.</td>
+          </tr>
+          <tr>
+            <th scope="row">Custom Post-Quantum</th>
+            <td><code>Zakura</code>, <code>ML-DSA</code>, <code>SLH-DSA</code>, <code>FALCON</code></td>
+            <td>Quantum resistance</td>
+            <td><strong>Rejected (for v2.0.0):</strong> Immature PQ privacy primitives, insufficient long-term scrutiny (reinforced by an AI-assisted lattice PQ flaw discovery), tx bloat, and no legacy key parity.</td>
+          </tr>
+          <tr>
+            <th scope="row">Bitcoin Core / Forks</th>
+            <td><code>BTC</code>, <code>Bitcoin Knots v29.2</code>, <code>BTX</code>/<code>BTCX</code>, <code>XBTC</code>, <code>ECX</code>, <code>BTC1</code>, <code>Yespower 1.0.1</code></td>
+            <td>Mature UTXO engineering, custom PoW flexibility</td>
+            <td><strong>Rejected:</strong> Transparent by default; heavy C++ merge debt across Knots/BTX/PQ/CryptoNote proofs; incompatible secp256k1 keys.</td>
+          </tr>
+          <tr>
+            <th scope="row">Bitcoin-Derived Privacy / PoS</th>
+            <td><code>Particl (PART)</code></td>
+            <td>Bitcoin Core + CT/RingCT + PoS</td>
+            <td><strong>Rejected:</strong> Ombre is not ready for PoS until post-migration supply is clear (and PoS requires Telegram community consensus); extra scope and no legacy CryptoNote key parity.</td>
+          </tr>
+          <tr>
+            <th scope="row">zk-SNARK / MimbleWimble</th>
+            <td><code>Zcash</code>, <code>Ycash</code>, <code>Pirate Chain (ARRR)</code>, <code>Beam</code></td>
+            <td>Shielded pools (<code>ZEC</code>/<code>ARRR</code>) or compact state (<code>Beam</code>)</td>
+            <td><strong>Rejected:</strong> Zcash PQ is unfinished and starts fully transparent; high zk/bespoke codebase maintenance burden (<code>Beam</code> cautionary lesson); no legacy key compatibility.</td>
+          </tr>
+          <tr>
+            <th scope="row">Modern CryptoNote (Pre-v0.19)</th>
+            <td><strong>Monero <code>v0.18.5.4</code> &rarr; <code>v0.18.5.5</code> (&ldquo;Fluorine Fermi&rdquo;)</strong></td>
+            <td>Audited mandatory privacy, RandomX v1, Ed25519 CryptoNote lineage</td>
+            <td><strong>Selected:</strong> Lowest risk, strongest default privacy, native legacy 1.x key recovery, atomic-swap compatibility, and clean sovereign parameter control.</td>
+          </tr>
+          <tr>
+            <th scope="row">Next-Gen CryptoNote</th>
+            <td>Monero <code>v0.19</code> (FCMP++ / Carrot / RandomX v2)</td>
+            <td>Full-chain membership proofs</td>
+            <td><strong>Deferred:</strong> Re-evaluate only after upstream tags and stabilizes <code>v0.19</code>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>ombre.cash</strong> &mdash; Ombre (created in 2018) &mdash; No development fund (0% dev fee). Open-source experimental software provided &ldquo;AS IS&rdquo; under the 3-Clause BSD License; no financial advice. Static HTML/CSS/JS, zero trackers, zero CDNs, works without JS and over Tor.</div>
+      <div class="footer-links">
+        <a href="https://sourceforge.net/p/ombre/code/">SourceForge Code</a>
+        <a href="https://t.me/joinchat/GS1FBBHCq6u-LdMIUoCjOw">Telegram Group</a>
+        <a href="https://bitcointalk.org/index.php?topic=3063727.340">BitcoinTalk</a>
+        <a href="migration.html">Legacy 1.5</a>
+        <a href="docs.html#emission">Emission</a>
+        <a href="docs.html">Docs</a>
+        <a href="roadmap.html">Roadmap</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
