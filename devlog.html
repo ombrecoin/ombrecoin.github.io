@@ -49,6 +49,15 @@
         <a href="devlog.html" aria-current="page">Devlog</a>
         <a href="migration.html">Legacy 1.5 &amp; Snapshot</a>
         <a href="docs.html">Docs, Emission &amp; Build</a>
+        <details class="nav-dropdown">
+          <summary>Other Tools</summary>
+          <div class="nav-dropdown-menu">
+            <a href="tools.html">All Tools Overview</a>
+            <a href="explorer.html">Block Explorer (ombblocks)</a>
+            <a href="miner.html">CPU Miner (ombre-xmrig)</a>
+            <a href="p2pool.html">Decentralized Pool (ombre-p2pool)</a>
+          </div>
+        </details>
         <a href="roadmap.html">Roadmap &amp; Links</a>
       </nav>
 
@@ -70,19 +79,20 @@
 
     <article id="phase-4-progress" class="devlog-entry">
       <div class="entry-meta">
-        <span class="badge badge-active">Phase 4 In Progress (4.1&ndash;4.3 Complete)</span>
-        <span>Onion Block Explorer (<code>ombblocks</code>) &amp; Zero-Donation CPU Miner (<code>ombre-xmrig</code>)</span>
+        <span class="badge badge-active">Phase 4 In Progress (4.1&ndash;4.4 Complete)</span>
+        <span>Block Explorer (<code>ombblocks</code>), CPU Miner (<code>ombre-xmrig</code>) &amp; Decentralized Pool (<code>ombre-p2pool</code>)</span>
       </div>
-      <h2>First Half of Phase 4 Complete: Dedicated Block Explorer and 0%-Fee CPU Miner</h2>
+      <h2>Full Mining &amp; Explorer Stack Complete: <code>ombblocks</code>, <code>ombre-xmrig</code>, and <code>ombre-p2pool</code></h2>
       <p>
-        Built cleanly on top of Ombre core commit <code>3.14</code> (<code>9a4555241</code>, carrying Monero <code>v0.18.5.5</code>&rsquo;s fixes), the first two standalone Phase 4 companion repositories are now complete, verified by automated test gates, and published on SourceForge:
+        Built cleanly on top of Ombre core commit <code>3.14</code> (<code>9a4555241</code>, carrying Monero <code>v0.18.5.5</code>&rsquo;s fixes), all three Phase 4 infrastructure repositories are now complete, passing automated end-to-end test gates, and published on SourceForge with full dedicated documentation under <strong>Other Tools</strong>:
       </p>
       <ul>
-        <li><strong>Onion Block Explorer &mdash; <code>ombblocks</code> (Commits 4.1 &amp; 4.2):</strong> Forked from <code>onion-monero-blockchain-explorer</code> (<code>24060c957</code>) and published at <a href="https://sourceforge.net/p/ombre/explorer/">sourceforge.net/p/ombre/explorer</a>. Links directly against Ombre&rsquo;s static libraries, adds exact 9-decimal <code>OMB</code> formatting (<code>src/amounts.h</code>), Style 2 address search, a Block 1 view-key exemption so Block 1 claims inspect cleanly, and safe <code>127.0.0.1</code> default binding&mdash;passing <strong>23/23 automated checks</strong> (10 in 4.1 + 13 in 4.2) against a 65-block private testnet chain.</li>
-        <li><strong>CPU Miner &mdash; <code>ombre-xmrig 6.27.0-ombre.1</code> (Commit 4.3):</strong> Forked from <code>xmrig/xmrig</code> <code>v6.27.0</code> (<code>be97bc8f8</code>) and published at <a href="https://sourceforge.net/p/ombre/xmrig/">sourceforge.net/p/ombre/xmrig</a>. Mines exclusively <code>rx/ombre</code> (Ombre&rsquo;s <code>&quot;OmbreRX1&quot;</code> salt), strips non-Ombre algorithms and GPU backends for a lean CPU-only build, and completely removes XMRig&rsquo;s donation code (<code>DonateStrategy</code> deleted, <strong>0% fee</strong>)&mdash;passing <strong>9/9 automated checks</strong> including live light-mode block and share mining.</li>
+        <li><strong>Decentralized Pool &mdash; <code>ombre-p2pool v4.18.1-ombre.1</code> (Commit 4.4):</strong> Forked from <code>SChernykh/p2pool</code> tag <code>v4.18.1</code> (<code>abc833598</code>, staying on the Monero <code>v0.18.x</code> line rather than <code>v5.0-beta</code>) and published at <a href="https://sourceforge.net/p/ombre/p2pool/">sourceforge.net/p/ombre/p2pool</a>. Vendors RandomX v1 with <code>&quot;OmbreRX1&quot;</code>, hard-disables Tari merge mining and donations (<strong>0% pool fee</strong>), assigns non-colliding sidechain P2P ports (<code>19750</code>/<code>19751</code>/<code>19752</code>), replaces silent CLI <code>abort()</code> calls with clear exit messages, and fixes a critical early-chain PPLNS bug that would otherwise collapse multi-miner payouts until height <code>2112</code>. Passes <strong>11/11 end-to-end checks</strong> (light + full mode + <code>ombre-xmrig</code> + <code>ombblocks</code> + wallet view-tag scanning) and <strong>40/40 unit tests</strong>. <a href="p2pool.html">P2Pool Guide &rarr;</a></li>
+        <li><strong>CPU Miner &mdash; <code>ombre-xmrig 6.27.0-ombre.1</code> (Commit 4.3):</strong> Forked from <code>xmrig/xmrig</code> <code>v6.27.0</code> (<code>be97bc8f8</code>) and published at <a href="https://sourceforge.net/p/ombre/xmrig/">sourceforge.net/p/ombre/xmrig</a>. Mines exclusively <code>rx/ombre</code> (<code>&quot;OmbreRX1&quot;</code>), strips non-Ombre algorithms and GPU backends for a lean CPU-only build, and deletes XMRig&rsquo;s donation code completely (<strong>0% fee</strong>)&mdash;passing <strong>9/9 automated checks</strong>. <a href="miner.html">Miner Guide &rarr;</a></li>
+        <li><strong>Onion Block Explorer &mdash; <code>ombblocks</code> (Commits 4.1 &amp; 4.2):</strong> Forked from <code>onion-monero-blockchain-explorer</code> (<code>24060c957</code>) and published at <a href="https://sourceforge.net/p/ombre/explorer/">sourceforge.net/p/ombre/explorer</a>. Links directly against Ombre&rsquo;s static libraries, adds exact 9-decimal integer <code>OMB</code> formatting (<code>src/amounts.h</code>), Style 2 address search, a Block 1 view-key exemption, and safe <code>127.0.0.1</code> default binding&mdash;passing <strong>23/23 automated checks</strong>. <a href="explorer.html">Explorer Guide &rarr;</a></li>
       </ul>
       <p>
-        <strong>Up next in Phase 4:</strong> Porting <strong><code>ombre-p2pool</code></strong> from immutable tag <code>v4.18.1</code> (commit <code>4.4</code>, staying on the Monero <code>v0.18.x</code> line rather than <code>v5.0-beta</code>) to complete the decentralized mining stack, followed by the zero-trust client-side <strong>Browser Light Wallet (WASM)</strong> (commit <code>4.5</code>) built on <code>monero-cpp</code>/<code>monero-ts</code>. See build instructions for the completed tools in <a href="docs.html#ecosystem">Documentation</a>.
+        <strong>Remaining in Phase 4:</strong> The zero-trust client-side <strong>Browser Light Wallet (WASM)</strong> (commit <code>4.5</code>, built on <code>monero-cpp</code>/<code>monero-ts</code> with TypeScript legacy 1.x seed recovery), alongside finalizing pre-testnet core rehearsals ahead of Phase 5 Public Testnet. Browse all tools in <a href="tools.html">Other Tools</a>.
       </p>
     </article>
 
@@ -162,7 +172,7 @@
         <a href="https://bitcointalk.org/index.php?topic=3063727.340">BitcoinTalk</a>
         <a href="why-monero.html">Why Monero</a>
         <a href="migration.html">Legacy 1.5</a>
-        <a href="docs.html#emission">Emission</a>
+        <a href="tools.html">Other Tools</a>
         <a href="docs.html">Docs</a>
         <a href="roadmap.html">Roadmap</a>
       </div>

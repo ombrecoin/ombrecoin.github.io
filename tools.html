@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Other Tools &amp; Ecosystem Hub &mdash; Ombre &ldquo;Phoenix&rdquo; v2.0.0 | ombre.cash</title>
+  <meta name="description" content="Complete guide to Ombre Phoenix v2.0.0 companion tools: Onion Block Explorer (ombblocks), 0%-fee CPU Miner (ombre-xmrig), Decentralized Pool (ombre-p2pool), and upcoming WASM Browser Light Wallet.">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="images/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="images/favicon-16x16.png" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" sizes="180x180">
+  <script>
+  (function () {
+    document.documentElement.classList.add('js');
+    try {
+      var stored = localStorage.getItem('theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (stored === 'dark' || (!stored && systemDark)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      } else if (stored === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    } catch (e) {}
+  })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-bar">
+      <div class="header-left">
+        <button id="nav-toggle" class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation menu">&#9776; Menu</button>
+      </div>
+
+      <div class="brand-wrap">
+        <a class="brand" href="index.html">
+          <img class="brand-icon" src="images/ombre-logo.png" alt="" width="24" height="24">
+          <span>Ombre</span>
+          <span class="brand-tag">Phoenix v2.0.0</span>
+        </a>
+      </div>
+
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="why-monero.html">Why Monero</a>
+        <a href="devlog.html">Devlog</a>
+        <a href="migration.html">Legacy 1.5 &amp; Snapshot</a>
+        <a href="docs.html">Docs, Emission &amp; Build</a>
+        <details class="nav-dropdown is-active">
+          <summary>Other Tools</summary>
+          <div class="nav-dropdown-menu">
+            <a href="tools.html" aria-current="page">All Tools Overview</a>
+            <a href="explorer.html">Block Explorer (ombblocks)</a>
+            <a href="miner.html">CPU Miner (ombre-xmrig)</a>
+            <a href="p2pool.html">Decentralized Pool (ombre-p2pool)</a>
+          </div>
+        </details>
+        <a href="roadmap.html">Roadmap &amp; Links</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-pressed="false" aria-label="Switch color theme" title="Switch color theme">&#127769;</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <h1>Other Tools &amp; Companion Ecosystem</h1>
+    <p class="lead">
+      Ombre &ldquo;Phoenix&rdquo; <code>v2.0.0</code> ships with standalone, open-source companion tools hosted on SourceForge so anyone can run a block explorer, CPU miner, or decentralized mining pool with <strong>zero developer fees</strong> and zero reliance on centralized services.
+    </p>
+
+    <div class="toc-bar">
+      <strong>Jump to:</strong>
+      <a href="#catalog">1. Ecosystem Tool Catalog</a>
+      <a href="#stack">2. How the Tools Work Together &amp; Port Map</a>
+      <a href="#browser-wallet">3. Upcoming: Browser Light Wallet (WASM)</a>
+      <a href="#core-scripts">4. Built-In Core Audit &amp; Migration Utilities</a>
+    </div>
+
+    <h2 id="catalog">1. Companion Ecosystem Tool Catalog</h2>
+    <div class="grid">
+      <article class="card">
+        <p><span class="badge badge-done">Complete &bull; 4.1&ndash;4.2</span></p>
+        <h3>Onion Block Explorer (<code>ombblocks</code>)</h3>
+        <p>
+          Privacy-first, JavaScript-free blockchain explorer built directly against Ombre core. Features exact 9-decimal <code>OMB</code> integer formatting, Style 2 address search, Block 1 claims view-key exemption, and safe <code>127.0.0.1</code> default binding (23/23 automated checks passing).
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="explorer.html">Explorer Guide &amp; Help</a>
+          <a class="btn" href="https://sourceforge.net/p/ombre/explorer/">SourceForge Repo</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <p><span class="badge badge-done">Complete &bull; 4.3</span></p>
+        <h3>CPU Miner (<code>ombre-xmrig</code>)</h3>
+        <p>
+          Lean, CPU-only fork of XMRig <code>v6.27.0</code> (<code>6.27.0-ombre.1</code>) mining exclusively <code>rx/ombre</code> (<code>&quot;OmbreRX1&quot;</code> salt) with <strong>0% developer donation</strong> (<code>DonateStrategy</code> completely removed). Supports solo daemon mining, <code>ombre-p2pool</code> Stratum, and 256 MiB light mode (9/9 checks passing).
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="miner.html">Miner Guide &amp; Help</a>
+          <a class="btn" href="https://sourceforge.net/p/ombre/xmrig/">SourceForge Repo</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <p><span class="badge badge-done">Complete &bull; 4.4</span></p>
+        <h3>Decentralized Pool (<code>ombre-p2pool</code>)</h3>
+        <p>
+          Fork of P2Pool <code>v4.18.1</code> (<code>v4.18.1-ombre.1</code>) delivering 0%-fee, non-custodial PPLNS mining directly from block coinbases. Includes Ombre&rsquo;s <code>&quot;OmbreRX1&quot;</code> salt, isolated sidechain ports (<code>19750</code>/<code>19751</code>/<code>19752</code>), early-chain PPLNS fix, and Tari merge-mining disabled (11/11 checks + 40/40 unit tests passing).
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="p2pool.html">P2Pool Guide &amp; Help</a>
+          <a class="btn" href="https://sourceforge.net/p/ombre/p2pool/">SourceForge Repo</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <p><span class="badge badge-active">Upcoming &bull; 4.5</span></p>
+        <h3>Browser Light Wallet (WASM)</h3>
+        <p>
+          Zero-trust client-side WebAssembly wallet (based on <code>monero-cpp</code> / <code>monero-ts</code>) where spend and view keys never leave your browser, connecting to CORS-enabled restricted <code>ombred</code> RPC nodes with TypeScript legacy 1.x recovery and <code>ombblocks</code> TXID links.
+        </p>
+        <div class="btn-row">
+          <a class="btn" href="#browser-wallet">Architecture Preview</a>
+          <a class="btn" href="roadmap.html#phase-4-breakdown">Phase 4 Status</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Tool</th>
+            <th scope="col">Version / Milestone</th>
+            <th scope="col">Upstream Base</th>
+            <th scope="col">License</th>
+            <th scope="col">Test Gate</th>
+            <th scope="col">Documentation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><code>ombblocks</code></th>
+            <td>Commits <code>4.1</code> + <code>4.2</code></td>
+            <td><code>onion-monero-blockchain-explorer</code> (<code>24060c957</code>)</td>
+            <td>BSD-3-Clause</td>
+            <td>23 / 23 checks</td>
+            <td><a href="explorer.html">explorer.html</a></td>
+          </tr>
+          <tr>
+            <th scope="row"><code>ombre-xmrig</code></th>
+            <td><code>6.27.0-ombre.1</code> (<code>4.3</code>)</td>
+            <td><code>xmrig/xmrig</code> <code>v6.27.0</code></td>
+            <td>GPL-3.0</td>
+            <td>9 / 9 checks</td>
+            <td><a href="miner.html">miner.html</a></td>
+          </tr>
+          <tr>
+            <th scope="row"><code>ombre-p2pool</code></th>
+            <td><code>v4.18.1-ombre.1</code> (<code>4.4</code>)</td>
+            <td><code>SChernykh/p2pool</code> <code>v4.18.1</code></td>
+            <td>GPL-3.0</td>
+            <td>11 / 11 checks + 40 unit tests</td>
+            <td><a href="p2pool.html">p2pool.html</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Browser Light Wallet</th>
+            <td>Commit <code>4.5</code> (Upcoming)</td>
+            <td><code>monero-cpp</code> + <code>monero-ts</code> (<code>emsdk 3.1.66</code>)</td>
+            <td>MIT / BSD</td>
+            <td>In planning</td>
+            <td><a href="#browser-wallet">Preview below</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="stack">2. How the Tools Fit Together &amp; Complete Port Map</h2>
+    <p>
+      All Phase 4 tools are designed to run together on a single workstation or VPS without colliding with Monero services or exposing sensitive local ports to the public internet:
+    </p>
+    <pre data-lang="text"><code>[ombred Full Node]
+   ├── P2P:     19743 (mainnet) / 29743 (testnet) / 39743 (stagenet)
+   ├── RPC:     127.0.0.1:19744  &lt;--- ombre-wallet-cli / ombre-wallet-rpc / ombblocks / ombre-p2pool / ombre-xmrig (solo)
+   ├── ZMQ RPC: 127.0.0.1:19745
+   └── ZMQ Pub: 127.0.0.1:19746  &lt;--- ombre-p2pool (real-time chain &amp; mempool notifications)
+
+[ombre-p2pool Decentralized Pool]
+   ├── Sidechain P2P: 19750 (default) / 19751 (--mini) / 19752 (--nano)
+   └── Stratum:       3333       &lt;--- ombre-xmrig (pool miners, configurable via --stratum)
+
+[ombblocks Block Explorer]
+   └── HTTP UI / API: 127.0.0.1:8081  &lt;--- Nginx / Caddy reverse proxy or Tor .onion service</code></pre>
+
+    <div class="callout">
+      <p><strong>Security Best Practice:</strong> Keep <code>ombred</code> unrestricted RPC (<code>19744</code>), <code>ombred</code> ZMQ Pub (<code>19746</code>), and <code>ombblocks</code> (<code>8081</code>) bound to <code>127.0.0.1</code>. Expose only public P2P ports (<code>19743</code> for <code>ombred</code>, <code>19750</code>/<code>19751</code>/<code>19752</code> for <code>ombre-p2pool</code>) and place public explorer web endpoints behind TLS or a Tor onion service.</p>
+    </div>
+
+    <h2 id="browser-wallet">3. Upcoming Milestone (4.5): Zero-Trust Browser Light Wallet (WASM)</h2>
+    <p>
+      The final Phase 4 code deliverable is a pure client-side WebAssembly light wallet compiled from <code>monero-cpp</code> and <code>monero-ts</code> (built with <code>emsdk 3.1.66</code> against Ombre core commit <code>3.14</code>+):
+    </p>
+    <ul>
+      <li><strong>Zero server custody:</strong> All scanning, key derivation, and transaction signing execute locally inside your browser&rsquo;s WASM sandbox&mdash;private spend and view keys never leave your device.</li>
+      <li><strong>Self-contained static app:</strong> Can be opened locally from disk or hosted statically, connecting to any CORS-enabled restricted <code>ombred</code> RPC node (for example, <code>--rpc-restricted-bind-port 19749</code>) with direct TXID links to <code>ombblocks</code>.</li>
+      <li><strong>Legacy 1.x recovery in TypeScript:</strong> Ports <code>utils/ombre/legacy.py</code>&rsquo;s 12/14/24/25/26-word (<code>kurz</code> and <code>long</code>) derivation to TypeScript so eligible legacy holders can verify and sweep Block 1 claims without installing Python 3.15+.</li>
+    </ul>
+
+    <h2 id="core-scripts">4. Core Repository Utilities (Included in <code>/p/ombre/code</code>)</h2>
+    <p>
+      In addition to the standalone repositories above, Ombre&rsquo;s main codebase ships several offline command-line utilities:
+    </p>
+    <ul>
+      <li><strong><code>utils/ombre/legacy.py</code> &amp; <code>utils/ombre/block1.py</code>:</strong> Standard-library Python 3.15+ scripts for legacy 1.x address/seed conversion and independent Block 1 claims manifest hashing. See the <a href="migration.html#tools">Legacy 1.5 Migration Guide</a>.</li>
+      <li><strong><code>ombre-blockchain-*</code> (9 binaries):</strong> Offline LMDB utilities for exporting, importing, pruning, checking depth/ancestors, and inspecting chain statistics. See <a href="docs.html#binaries">Core Documentation</a>.</li>
+      <li><strong><code>tests/ombre/run-tests.py</code>:</strong> Automated verification harness included across Ombre core, <code>ombblocks</code>, <code>ombre-xmrig</code>, and <code>ombre-p2pool</code> so anyone&mdash;or their favorite AI assistant&mdash;can reproduce every test gate locally.</li>
+    </ul>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>ombre.cash</strong> &mdash; Ombre (created in 2018) &mdash; No development fund (0% dev fee). Open-source experimental software provided &ldquo;AS IS&rdquo; under the 3-Clause BSD License; no financial advice. Static HTML/CSS/JS, zero trackers, zero CDNs, works without JS and over Tor.</div>
+      <div class="footer-links">
+        <a href="https://sourceforge.net/p/ombre/code/">SourceForge Code</a>
+        <a href="https://t.me/joinchat/GS1FBBHCq6u-LdMIUoCjOw">Telegram Group</a>
+        <a href="https://bitcointalk.org/index.php?topic=3063727.340">BitcoinTalk</a>
+        <a href="why-monero.html">Why Monero</a>
+        <a href="migration.html">Legacy 1.5</a>
+        <a href="docs.html">Docs</a>
+        <a href="roadmap.html">Roadmap</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

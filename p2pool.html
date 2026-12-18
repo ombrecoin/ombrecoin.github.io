@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Decentralized Mining Pool (ombre-p2pool) &mdash; Ombre v2.0.0 | ombre.cash</title>
+  <meta name="description" content="Complete build, submodule warning, sidechain ports, running, CLI flags, and verification guide for ombre-p2pool v4.18.1-ombre.1, Ombre's 0%-fee decentralized PPLNS mining pool.">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="images/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="images/favicon-16x16.png" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" sizes="180x180">
+  <script>
+  (function () {
+    document.documentElement.classList.add('js');
+    try {
+      var stored = localStorage.getItem('theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (stored === 'dark' || (!stored && systemDark)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      } else if (stored === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    } catch (e) {}
+  })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-bar">
+      <div class="header-left">
+        <button id="nav-toggle" class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation menu">&#9776; Menu</button>
+      </div>
+
+      <div class="brand-wrap">
+        <a class="brand" href="index.html">
+          <img class="brand-icon" src="images/ombre-logo.png" alt="" width="24" height="24">
+          <span>Ombre</span>
+          <span class="brand-tag">Phoenix v2.0.0</span>
+        </a>
+      </div>
+
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="why-monero.html">Why Monero</a>
+        <a href="devlog.html">Devlog</a>
+        <a href="migration.html">Legacy 1.5 &amp; Snapshot</a>
+        <a href="docs.html">Docs, Emission &amp; Build</a>
+        <details class="nav-dropdown is-active">
+          <summary>Other Tools</summary>
+          <div class="nav-dropdown-menu">
+            <a href="tools.html">All Tools Overview</a>
+            <a href="explorer.html">Block Explorer (ombblocks)</a>
+            <a href="miner.html">CPU Miner (ombre-xmrig)</a>
+            <a href="p2pool.html" aria-current="page">Decentralized Pool (ombre-p2pool)</a>
+          </div>
+        </details>
+        <a href="roadmap.html">Roadmap &amp; Links</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-pressed="false" aria-label="Switch color theme" title="Switch color theme">&#127769;</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <p><span class="badge badge-done">Phase 4.4 Complete</span> <span class="muted">Version: <code>v4.18.1-ombre.1</code> &bull; License: GPL-3.0 &bull; Repository: <a href="https://sourceforge.net/p/ombre/p2pool/">sourceforge.net/p/ombre/p2pool</a></span></p>
+    <h1>Decentralized Mining Pool (<code>ombre-p2pool</code>)</h1>
+    <p class="lead">
+      <code>ombre-p2pool</code> is a peer-to-peer, non-custodial mining pool forked from <code>SChernykh/p2pool</code> tag <code>v4.18.1</code> (commit <code>abc833598</code>, the Monero <code>v0.18.x</code> line). Miners share rewards proportionally via PPLNS payouts written <strong>directly into each mined block&rsquo;s coinbase transaction</strong>&mdash;with <strong>0% pool fee</strong>, zero pool operator custody, and no minimum withdrawal threshold.
+    </p>
+
+    <div class="toc-bar">
+      <strong>On this page:</strong>
+      <a href="#differences">1. Ombre Sidechains, Ports &amp; Fixes</a>
+      <a href="#build">2. Building From Source (Clone Warning)</a>
+      <a href="#run">3. Running the Full Mining Stack</a>
+      <a href="#options">4. Essential CLI Options</a>
+      <a href="#tests">5. Automated Checks &amp; Unit Tests</a>
+    </div>
+
+    <h2 id="differences">1. Ombre-Specific Adaptations, Ports &amp; Consensus Fixes</h2>
+    <div class="grid">
+      <article class="card">
+        <h3><code>&quot;OmbreRX1&quot;</code> &amp; Exact Zero-Tail Emission</h3>
+        <p>Vendors RandomX v1 directly in <code>external/src/RandomX</code> with Ombre&rsquo;s <code>&quot;OmbreRX1&quot;</code> Argon2 salt (locked on RandomX v1, never v2), validates Ombre Style 2 addresses, and enforces Ombre&rsquo;s exact 9-decimal reward formula <code>floor((10<sup>18</sup> - A) / 50,000,000)</code>.</p>
+      </article>
+      <article class="card">
+        <h3>Early-Chain PPLNS Consensus Fix</h3>
+        <p>Upstream P2Pool caps PPLNS window weight at <code>2 &times; seed_block_difficulty</code>, which collapses payouts to a single miner on a fresh chain until height <code>2112</code> (~35 hours) while the seed block is Genesis (difficulty <code>1</code>). <code>ombre-p2pool</code> limits by window length until height <code>2112</code> so multi-miner PPLNS works from launch.</p>
+      </article>
+      <article class="card">
+        <h3>Minimal Attack Surface &amp; Clear Errors</h3>
+        <p>Hard-locks Tari merge mining and merge-mining donations <code>OFF</code> in CMake (<code>WITH_GRPC=OFF</code>, <code>WITH_MERGE_MINING_DONATION=OFF</code>), removes Monero sidechain dumps, and prints explicit CLI error reasons with exit code <code>1</code> instead of calling silent <code>abort()</code>.</p>
+      </article>
+      <article class="card">
+        <h3>60-Second Mainchain Tuning</h3>
+        <p>Lowers minimum share difficulty from <code>100,000</code> to <code>10,000</code> (smooth 10-second shares down to ~<code>1 kH/s</code>), halves max PPLNS time caps for Ombre&rsquo;s 60-second blocks, and sets a <code>1 OMB</code> anti-griefing coinbase floor (well below Ombre&rsquo;s base reward for 270+ years).</p>
+      </article>
+    </div>
+
+    <h3>Sidechain Profiles &amp; Non-Colliding Ports</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Sidechain Mode</th>
+            <th scope="col">P2Pool P2P Port</th>
+            <th scope="col">Max PPLNS Window Cap</th>
+            <th scope="col">Best For</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Default (Main)</th>
+            <td><code>19750</code></td>
+            <td>15 hours</td>
+            <td>Medium-to-high hashrate miners on the primary sidechain.</td>
+          </tr>
+          <tr>
+            <th scope="row"><code>--mini</code></th>
+            <td><code>19751</code></td>
+            <td>6 hours</td>
+            <td>Smaller CPU miners seeking more frequent sidechain shares.</td>
+          </tr>
+          <tr>
+            <th scope="row"><code>--nano</code></th>
+            <td><code>19752</code></td>
+            <td>12 hours (1,440 &times; 30 s shares)</td>
+            <td>Very small or low-power CPU miners.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li><strong>Stratum port:</strong> Defaults to <code>3333</code> (change with <code>--stratum 0.0.0.0:3334</code> if Monero P2Pool runs on the same machine).</li>
+      <li><strong>Daemon RPC &amp; ZMQ Pub convention:</strong> Mainnet RPC <code>19744</code> / ZMQ Pub <code>19746</code>; Testnet RPC <code>29744</code> / ZMQ Pub <code>29746</code>; Stagenet RPC <code>39744</code> / ZMQ Pub <code>39746</code>. Always bind <code>ombred</code>&rsquo;s <code>--zmq-pub</code> strictly to <code>127.0.0.1</code>.</li>
+      <li><strong>Peer discovery (<code>--addpeers</code>):</strong> Because <code>ombre-p2pool</code> has no hardcoded seed nodes yet, join peers by passing <code>--addpeers &lt;IP:PORT&gt;</code> using published community/testnet peer addresses.</li>
+    </ul>
+
+    <h2 id="build">2. Building <code>ombre-p2pool</code> From Source (Debian / Ubuntu)</h2>
+    <div class="callout callout-danger">
+      <p><strong>Do NOT Use <code>git clone --recursive</code>:</strong> <code>.gitmodules</code> retains <code>external/src/grpc</code> solely to pull BoringSSL for Stratum TLS, plus unfetched system-library entries (<code>curl</code>, <code>libuv</code>, <code>libzmq</code>). Cloning with <code>--recursive</code> downloads gigabytes of unneeded gRPC submodules. Clone normally and run only the two targeted <code>git submodule update</code> commands below (~125 MB total).</p>
+    </div>
+
+    <pre data-lang="bash"><code># 1. Install Debian/Ubuntu build packages
+sudo apt update &amp;&amp; sudo apt install -y   build-essential cmake libuv1-dev libzmq3-dev libcurl4-openssl-dev
+
+# 2. Clone WITHOUT --recursive from SourceForge
+git clone https://git.code.sf.net/p/ombre/p2pool ombre-p2pool
+cd ombre-p2pool
+
+# 3. Fetch only the 6 required submodules + BoringSSL (shallow, ~125 MB)
+git submodule update --init --depth 1   external/src/cppzmq   external/src/rapidjson   external/src/robin-hood-hashing   external/src/miniupnp   external/src/grpc   tests/googletest
+git -C external/src/grpc submodule update --init --depth 1   third_party/boringssl-with-bazel
+
+# 4. Build ombre-p2pool (~4 min on 2 cores, ~1.7 GB peak RAM)
+cmake -S . -B build
+make -C build -j4
+
+# 5. Verify version (prints: ombre-p2pool v4.18.1-ombre.1 ...)
+./build/ombre-p2pool --version</code></pre>
+    <p class="muted">
+      Optional: build the 40 unit tests with <code>cmake -S tests -B build/tests &amp;&amp; make -C build/tests -j4</code>. Harmless upstream compiler warnings in RandomX&rsquo;s <code>aes_hash.cpp</code> and <code>lto-wrapper</code> are expected.
+    </p>
+
+    <h2 id="run">3. Running the Complete Decentralized Mining Stack</h2>
+    <p>
+      Mining on <code>ombre-p2pool</code> runs three lightweight processes together: (1) <code>ombred</code> with loopback ZMQ Pub enabled, (2) <code>ombre-p2pool</code>, and (3) <a href="miner.html"><code>ombre-xmrig</code></a> connected to Stratum port <code>3333</code>.
+    </p>
+
+    <h3>Step 1: Start <code>ombred</code> With Loopback ZMQ Pub</h3>
+    <pre data-lang="bash"><code># Mainnet (applies after Phase 6 launch)
+./ombred   --zmq-pub tcp://127.0.0.1:19746   --rpc-bind-ip 127.0.0.1   --rpc-bind-port 19744   --no-igd
+
+# Testnet (Phase 5 testing)
+./ombred --testnet   --zmq-pub tcp://127.0.0.1:29746   --rpc-bind-ip 127.0.0.1   --rpc-bind-port 29744   --no-igd</code></pre>
+
+    <h3>Step 2: Start <code>ombre-p2pool</code></h3>
+    <p>Always supply a <strong>primary</strong> Ombre address (<code>2...</code> on mainnet; never a subaddress unless paired with <code>--subaddress</code>). On testnet/stagenet, pass <code>--rpc-port</code> and <code>--zmq-port</code> explicitly:</p>
+    <pre data-lang="bash"><code># Mainnet (default sidechain, full mode — requires ~2 GB RAM for RandomX dataset)
+./build/ombre-p2pool   --host 127.0.0.1   --rpc-port 19744   --zmq-port 19746   --wallet &lt;YOUR_PRIMARY_2..._OMBRE_ADDRESS&gt;   --addpeers &lt;PEER_IP:19750&gt;
+
+# Mainnet --mini sidechain in --light-mode (low RAM: ~256 MiB, delegates PoW checks)
+./build/ombre-p2pool   --mini   --light-mode   --host 127.0.0.1   --rpc-port 19744   --zmq-port 19746   --wallet &lt;YOUR_PRIMARY_2..._OMBRE_ADDRESS&gt;   --addpeers &lt;PEER_IP:19751&gt;
+
+# Testnet example (explicit RPC 29744 &amp; ZMQ 29746 ports)
+./build/ombre-p2pool   --host 127.0.0.1   --rpc-port 29744   --zmq-port 29746   --wallet &lt;YOUR_TESTNET_PRIMARY_ADDRESS&gt;   --addpeers &lt;TESTNET_PEER_IP:19750&gt;</code></pre>
+
+    <h3>Step 3: Point <code>ombre-xmrig</code> at Your Local P2Pool Stratum Port</h3>
+    <pre data-lang="bash"><code>./ombre-xmrig -o 127.0.0.1:3333 -a rx/ombre -u worker1</code></pre>
+    <p class="muted">
+      P2Pool coinbase payouts unlock after Ombre&rsquo;s standard 60-block coinbase window (~60 minutes) and are scanned automatically by <code>ombre-wallet-cli</code> using Hard Fork v16 view tags.
+    </p>
+
+    <h2 id="options">4. Essential <code>ombre-p2pool</code> CLI Options</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Option</th>
+            <th scope="col">Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>--wallet &lt;ADDR&gt;</code></td>
+            <td>Required: your primary Ombre address where PPLNS coinbase payouts are sent.</td>
+          </tr>
+          <tr>
+            <td><code>--subaddress &lt;SUBADDR&gt;</code></td>
+            <td>Optional: mine payouts to a subaddress belonging to the same wallet as <code>--wallet</code>.</td>
+          </tr>
+          <tr>
+            <td><code>--host &lt;IP&gt;</code> / <code>--rpc-port &lt;PORT&gt;</code> / <code>--zmq-port &lt;PORT&gt;</code></td>
+            <td><code>ombred</code> host (default <code>127.0.0.1</code>), RPC port (default <code>19744</code>), and ZMQ Pub port (default <code>19746</code>).</td>
+          </tr>
+          <tr>
+            <td><code>--mini</code> / <code>--nano</code></td>
+            <td>Connects to the smaller sidechains (P2P ports <code>19751</code> or <code>19752</code>; mutually exclusive).</td>
+          </tr>
+          <tr>
+            <td><code>--light-mode</code></td>
+            <td>Skips allocating the 2 GB RandomX dataset (saves ~2 GB RAM on small VPSes or laptops; slightly slower share validation).</td>
+          </tr>
+          <tr>
+            <td><code>--addpeers &lt;IP:PORT,...&gt;</code></td>
+            <td>Comma-separated peer addresses to connect to the Ombre P2Pool sidechain.</td>
+          </tr>
+          <tr>
+            <td><code>--stratum &lt;IP:PORT&gt;</code> / <code>--p2p &lt;IP:PORT&gt;</code></td>
+            <td>Custom bind addresses/ports for Stratum (default <code>3333</code>) and sidechain P2P (default <code>19750</code>).</td>
+          </tr>
+          <tr>
+            <td><code>--no-upnp</code> (or <code>--no-igd</code>)</td>
+            <td>Disables UPnP router port mapping.</td>
+          </tr>
+          <tr>
+            <td><code>--data-api &lt;DIR&gt;</code> / <code>--local-api</code></td>
+            <td>Exports JSON pool/stratum statistics to a local directory for monitoring dashboards.</td>
+          </tr>
+          <tr>
+            <td><code>--socks5 &lt;IP:PORT&gt;</code></td>
+            <td>Routes outgoing P2Pool P2P connections through a SOCKS5/Tor proxy.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="tests">5. Automated End-to-End Test Gate (11/11 Checks + 40/40 Unit Tests)</h2>
+    <p>
+      The built-in verification suite tests the entire Phase 4 stack together: a light-mode node and a full-mode node connected via <code>--addpeers</code>, two <code>ombre-xmrig</code> miners on Stratum, <code>ombred --zmq-pub</code>, multi-output coinbase verification in <code>ombblocks</code>, and wallet scanning with view tags. Give it at least <strong>4.5 GB of free RAM/swap</strong> (full mode allocates a 2 GB dataset; peak ~4.1 GB):
+    </p>
+    <pre data-lang="bash"><code>python3.15 tests/ombre/run-tests.py selftest
+python3.15 tests/ombre/run-tests.py --ombre /path/to/ombre chain
+python3.15 tests/ombre/run-tests.py   --ombre /path/to/ombre   --miner /path/to/ombre-xmrig/build/ombre-xmrig   --explorer /path/to/explorer/build/ombblocks   checks
+python3.15 tests/ombre/run-tests.py unit</code></pre>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>ombre.cash</strong> &mdash; Ombre (created in 2018) &mdash; No development fund (0% dev fee). Open-source experimental software provided &ldquo;AS IS&rdquo; under the 3-Clause BSD License; no financial advice. Static HTML/CSS/JS, zero trackers, zero CDNs, works without JS and over Tor.</div>
+      <div class="footer-links">
+        <a href="https://sourceforge.net/p/ombre/code/">SourceForge Code</a>
+        <a href="https://t.me/joinchat/GS1FBBHCq6u-LdMIUoCjOw">Telegram Group</a>
+        <a href="https://bitcointalk.org/index.php?topic=3063727.340">BitcoinTalk</a>
+        <a href="why-monero.html">Why Monero</a>
+        <a href="migration.html">Legacy 1.5</a>
+        <a href="tools.html">Other Tools</a>
+        <a href="docs.html">Docs</a>
+        <a href="roadmap.html">Roadmap</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

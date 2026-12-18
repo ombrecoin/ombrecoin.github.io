@@ -795,3 +795,96 @@ details[open] summary {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
+
+/* --- Zero-JS Accessible Navigation Dropdown ("Other Tools") --- */
+.nav-dropdown {
+  position: relative;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-dropdown > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  padding: 0.35rem 0.6rem;
+  border-radius: var(--radius);
+  color: var(--text);
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.nav-dropdown > summary::-webkit-details-marker {
+  display: none;
+}
+
+.nav-dropdown > summary::after {
+  content: "\25BE";
+  font-size: 0.8em;
+  line-height: 1;
+  transition: transform 0.15s ease;
+}
+
+.nav-dropdown[open] > summary {
+  margin-bottom: 0;
+  background: var(--surface-alt);
+  color: var(--accent);
+}
+
+.nav-dropdown[open] > summary::after {
+  transform: rotate(180deg);
+}
+
+.nav-dropdown > summary:hover {
+  background: var(--surface-alt);
+  color: var(--accent);
+}
+
+.nav-dropdown.is-active > summary {
+  color: var(--accent);
+  font-weight: 700;
+  background: var(--surface-alt);
+}
+
+.nav-dropdown-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  margin: 0.25rem 0 0.25rem 0.65rem;
+  padding-left: 0.65rem;
+  border-left: 2px solid var(--border);
+}
+
+.nav-dropdown-menu a {
+  display: block;
+  padding: 0.4rem 0.65rem;
+  border-radius: var(--radius);
+  white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+  .nav-dropdown > summary {
+    display: inline-flex;
+  }
+
+  .nav-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 0.35rem);
+    left: 0;
+    min-width: 17rem;
+    z-index: 60;
+    margin: 0;
+    padding: 0.35rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+  }
+}

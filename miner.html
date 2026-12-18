@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CPU Miner (ombre-xmrig) &mdash; Ombre v2.0.0 | ombre.cash</title>
+  <meta name="description" content="Complete build, configuration, solo/P2Pool mining, low-RAM light mode, and huge-pages tuning guide for ombre-xmrig 6.27.0-ombre.1 (0% donation, rx/ombre).">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="images/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="images/favicon-16x16.png" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" sizes="180x180">
+  <script>
+  (function () {
+    document.documentElement.classList.add('js');
+    try {
+      var stored = localStorage.getItem('theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (stored === 'dark' || (!stored && systemDark)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      } else if (stored === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    } catch (e) {}
+  })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-bar">
+      <div class="header-left">
+        <button id="nav-toggle" class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation menu">&#9776; Menu</button>
+      </div>
+
+      <div class="brand-wrap">
+        <a class="brand" href="index.html">
+          <img class="brand-icon" src="images/ombre-logo.png" alt="" width="24" height="24">
+          <span>Ombre</span>
+          <span class="brand-tag">Phoenix v2.0.0</span>
+        </a>
+      </div>
+
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="why-monero.html">Why Monero</a>
+        <a href="devlog.html">Devlog</a>
+        <a href="migration.html">Legacy 1.5 &amp; Snapshot</a>
+        <a href="docs.html">Docs, Emission &amp; Build</a>
+        <details class="nav-dropdown is-active">
+          <summary>Other Tools</summary>
+          <div class="nav-dropdown-menu">
+            <a href="tools.html">All Tools Overview</a>
+            <a href="explorer.html">Block Explorer (ombblocks)</a>
+            <a href="miner.html" aria-current="page">CPU Miner (ombre-xmrig)</a>
+            <a href="p2pool.html">Decentralized Pool (ombre-p2pool)</a>
+          </div>
+        </details>
+        <a href="roadmap.html">Roadmap &amp; Links</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-pressed="false" aria-label="Switch color theme" title="Switch color theme">&#127769;</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <p><span class="badge badge-done">Phase 4.3 Complete</span> <span class="muted">Version: <code>6.27.0-ombre.1</code> &bull; License: GPL-3.0 &bull; Repository: <a href="https://sourceforge.net/p/ombre/xmrig/">sourceforge.net/p/ombre/xmrig</a></span></p>
+    <h1>Dedicated CPU Miner (<code>ombre-xmrig</code>)</h1>
+    <p class="lead">
+      <code>ombre-xmrig</code> is a clean, stripped-down CPU miner forked from <code>xmrig/xmrig</code> <code>v6.27.0</code> (commit <code>be97bc8f8</code>) built exclusively for Ombre&rsquo;s <code>rx/ombre</code> Proof-of-Work (<code>&quot;OmbreRX1&quot;</code> Argon2 salt). It has <strong>0% developer donation</strong>, removes all non-Ombre algorithms and GPU backends, and mines directly against <a href="p2pool.html"><code>ombre-p2pool</code></a>, Stratum pools, or your own local <code>ombred</code> node.
+    </p>
+
+    <div class="toc-bar">
+      <strong>On this page:</strong>
+      <a href="#why-dedicated">1. Why a Dedicated Miner?</a>
+      <a href="#build">2. Building From Source</a>
+      <a href="#usage">3. Mining Modes &amp; Examples</a>
+      <a href="#options">4. Essential CLI Flags &amp; Tuning</a>
+      <a href="#tests">5. Automated Verification</a>
+    </div>
+
+    <h2 id="why-dedicated">1. What Makes <code>ombre-xmrig</code> Different From Stock XMRig</h2>
+    <div class="grid">
+      <article class="card">
+        <h3>Ombre-Only <code>rx/ombre</code> Salt</h3>
+        <p>Ombre uses RandomX v1 with the dedicated <code>&quot;OmbreRX1&quot;</code> Argon2 salt. Unmodified stock XMRig (<code>rx/0</code>) produces invalid hashes on Ombre; <code>ombre-xmrig</code> targets <code>rx/ombre</code> natively.</p>
+      </article>
+      <article class="card">
+        <h3>0% Developer Donation</h3>
+        <p>XMRig&rsquo;s built-in donation code (<code>DonateStrategy.cpp</code> and <code>DonateStrategy.h</code>) is completely deleted from the repository. <strong>100% of your hashpower mines for your own address.</strong></p>
+      </article>
+      <article class="card">
+        <h3>Lean CPU-Only Build</h3>
+        <p>Non-Ombre coins, algorithms, and CUDA/OpenCL GPU backends are removed. The entire miner compiles in ~1 minute on 2 cores using under <strong>450 MB</strong> peak RAM.</p>
+      </article>
+      <article class="card">
+        <h3>Works on Low-RAM Machines Too</h3>
+        <p>Unlike built-in <code>ombred</code> solo mining (which allocates the 2,080 MiB dataset), <code>ombre-xmrig</code> supports explicit <code>--randomx-mode=light</code> (~256 MiB RAM) for older laptops or small VPS nodes.</p>
+      </article>
+    </div>
+
+    <h2 id="build">2. Building <code>ombre-xmrig</code> From Source (Debian / Ubuntu)</h2>
+    <p>
+      <code>ombre-xmrig</code> requires five standard Debian/Ubuntu packages (note that <code>libuv1-dev</code> and <code>libhwloc-dev</code> are not required by Ombre core, so install them if missing):
+    </p>
+    <pre data-lang="bash"><code># 1. Install build dependencies
+sudo apt update &amp;&amp; sudo apt install -y   build-essential cmake libuv1-dev libssl-dev libhwloc-dev
+
+# 2. Clone and compile from SourceForge
+git clone https://git.code.sf.net/p/ombre/xmrig ombre-xmrig
+cd ombre-xmrig
+cmake -S . -B build
+make -C build -j4
+
+# 3. Verify the build (prints: ombre-xmrig 6.27.0-ombre.1)
+./build/ombre-xmrig --version | head -1</code></pre>
+
+    <h2 id="usage">3. Mining Modes &amp; Ready-to-Use Examples</h2>
+    <p class="muted">
+      Mainnet mining commands below apply after Phase 6 launches; during Phase 5 testing, point <code>ombre-xmrig</code> at a testnet <code>ombre-p2pool</code> instance or testnet <code>ombred</code> (<code>127.0.0.1:29744</code>). Example scripts also ship in <code>scripts/pool_mine_example.cmd</code> and <code>scripts/solo_mine_example.cmd</code>.
+    </p>
+
+    <h3>Mode A: Decentralized Pool Mining With <code>ombre-p2pool</code> (Recommended)</h3>
+    <p>
+      When mining against your local <a href="p2pool.html"><code>ombre-p2pool</code></a> instance on Stratum port <code>3333</code>, your payout address is set on <code>ombre-p2pool</code> itself, so <code>-u</code> can be any worker label (for example, <code>worker1</code>):
+    </p>
+    <pre data-lang="bash"><code>./build/ombre-xmrig   -o 127.0.0.1:3333   -a rx/ombre   -u worker1</code></pre>
+
+    <h3>Mode B: Solo Mining Directly Against Local <code>ombred</code></h3>
+    <p>
+      Mine directly against your own synced <code>ombred</code> daemon (always use a <strong>primary mainnet address starting with <code>2...</code></strong>, not a subaddress):
+    </p>
+    <pre data-lang="bash"><code>./build/ombre-xmrig   --daemon   -o 127.0.0.1:19744   -a rx/ombre   -u &lt;YOUR_PRIMARY_2..._OMBRE_ADDRESS&gt;</code></pre>
+
+    <h3>Mode C: Low-RAM Machine (Explicit RandomX Light Mode &mdash; ~256 MiB RAM)</h3>
+    <pre data-lang="bash"><code>./build/ombre-xmrig   -o 127.0.0.1:3333   -a rx/ombre   -u low-ram-box   --randomx-mode=light   -t 2</code></pre>
+
+    <h3>Mode D: Using a Persistent <code>config.json</code> File</h3>
+    <p>Save a clean <code>config.json</code> next to <code>ombre-xmrig</code> and run <code>./build/ombre-xmrig -c config.json</code>:</p>
+    <pre data-lang="json"><code>{
+  "autosave": false,
+  "cpu": {
+    "enabled": true,
+    "huge-pages": true,
+    "huge-pages-jit": true
+  },
+  "randomx": {
+    "mode": "auto",
+    "1gb-pages": false,
+    "wrmsr": true
+  },
+  "pools": [
+    {
+      "algo": "rx/ombre",
+      "url": "127.0.0.1:3333",
+      "user": "rig1",
+      "pass": "x",
+      "keepalive": true,
+      "daemon": false
+    }
+  ]
+}</code></pre>
+
+    <h2 id="options">4. Essential CLI Options &amp; Performance Tuning</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Option</th>
+            <th scope="col">Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>-o &lt;HOST:PORT&gt;</code> / <code>--url</code></td>
+            <td>Stratum pool endpoint (e.g., <code>127.0.0.1:3333</code> for <code>ombre-p2pool</code>) or <code>ombred</code> RPC URL when combined with <code>--daemon</code>.</td>
+          </tr>
+          <tr>
+            <td><code>-a rx/ombre</code></td>
+            <td>Selects Ombre&rsquo;s RandomX v1 algorithm (<code>&quot;OmbreRX1&quot;</code> salt).</td>
+          </tr>
+          <tr>
+            <td><code>-u &lt;USER&gt;</code></td>
+            <td>Worker label on <code>ombre-p2pool</code>, or your primary <code>2...</code> Ombre address for solo/traditional pool mining.</td>
+          </tr>
+          <tr>
+            <td><code>--daemon</code></td>
+            <td>Switches from Stratum pool protocol to direct <code>ombred</code> daemon RPC solo mining.</td>
+          </tr>
+          <tr>
+            <td><code>--daemon-zmq-port=&lt;PORT&gt;</code></td>
+            <td>Optional: subscribes to <code>ombred</code>&rsquo;s loopback ZMQ Pub port (e.g., <code>19746</code>) for instant new-block templates instead of polling.</td>
+          </tr>
+          <tr>
+            <td><code>-t &lt;N&gt;</code> / <code>--threads=&lt;N&gt;</code></td>
+            <td>Number of CPU mining threads. Optimal count is usually <code>min(physical_cores, floor(L3_cache_MiB / 2))</code>.</td>
+          </tr>
+          <tr>
+            <td><code>--randomx-mode=auto|fast|light</code></td>
+            <td><code>fast</code> uses 2,080 MiB RAM for maximum hashrate; <code>light</code> uses 256 MiB RAM for small-memory systems.</td>
+          </tr>
+          <tr>
+            <td><code>--randomx-1gb-pages</code></td>
+            <td>Enables 1 GiB huge pages on Linux for a small additional RandomX speed boost (requires kernel support).</td>
+          </tr>
+          <tr>
+            <td><code>--pause-on-battery</code> / <code>--pause-on-active=&lt;SEC&gt;</code></td>
+            <td>Automatically pauses mining on battery power or while you are actively using the desktop.</td>
+          </tr>
+          <tr>
+            <td><code>-c &lt;FILE&gt;</code> / <code>--config=&lt;FILE&gt;</code></td>
+            <td>Loads a JSON configuration file.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Linux Huge Pages &amp; L3 Cache Tuning</h3>
+    <pre data-lang="bash"><code># Check physical cores and L3 cache size (RandomX uses 2 MiB L3 cache per thread)
+lscpu | grep -E 'Model name|Core\(s\) per socket|L3 cache'
+
+# Enable 2 MiB Linux huge pages (~15-30% faster RandomX hashing)
+sudo sysctl -w vm.nr_hugepages=1280</code></pre>
+    <p class="muted">
+      Interactive console shortcuts while running: press <code>h</code> for hashrate, <code>p</code> to pause, <code>r</code> to resume, <code>s</code> for results, and <code>c</code> for connection status. Note that antivirus tools on Windows commonly flag CPU miners generically; always verify official SHA-256 checksums when prebuilt releases are published.
+    </p>
+
+    <h2 id="tests">5. Automated Verification Suite (9/9 Checks)</h2>
+    <p>
+      Against a built Ombre core checkout (commit <code>3.14</code>+), run the built-in Python 3.15+ test harness to verify algorithm separation, 0% donation removal, and live block/share mining (~1&ndash;2 minutes, ~300 MB peak RAM):
+    </p>
+    <pre data-lang="bash"><code>python3.15 tests/ombre/run-tests.py selftest
+python3.15 tests/ombre/run-tests.py --ombre /path/to/ombre chain
+python3.15 tests/ombre/run-tests.py --ombre /path/to/ombre checks</code></pre>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>ombre.cash</strong> &mdash; Ombre (created in 2018) &mdash; No development fund (0% dev fee). Open-source experimental software provided &ldquo;AS IS&rdquo; under the 3-Clause BSD License; no financial advice. Static HTML/CSS/JS, zero trackers, zero CDNs, works without JS and over Tor.</div>
+      <div class="footer-links">
+        <a href="https://sourceforge.net/p/ombre/code/">SourceForge Code</a>
+        <a href="https://t.me/joinchat/GS1FBBHCq6u-LdMIUoCjOw">Telegram Group</a>
+        <a href="https://bitcointalk.org/index.php?topic=3063727.340">BitcoinTalk</a>
+        <a href="why-monero.html">Why Monero</a>
+        <a href="migration.html">Legacy 1.5</a>
+        <a href="tools.html">Other Tools</a>
+        <a href="docs.html">Docs</a>
+        <a href="roadmap.html">Roadmap</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

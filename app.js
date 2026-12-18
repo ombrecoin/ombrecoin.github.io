@@ -202,5 +202,33 @@
         }
       });
     }
+
+    // Progressive enhancement for native <details class="nav-dropdown"> menus:
+    // close open dropdowns on outside click or Escape key.
+    var dropdowns = document.querySelectorAll('details.nav-dropdown');
+    if (dropdowns.length > 0) {
+      document.addEventListener('click', function (event) {
+        for (var d = 0; d < dropdowns.length; d++) {
+          if (dropdowns[d].hasAttribute('open') && !dropdowns[d].contains(event.target)) {
+            dropdowns[d].removeAttribute('open');
+          }
+        }
+      });
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key !== 'Escape') {
+          return;
+        }
+        for (var d = 0; d < dropdowns.length; d++) {
+          if (dropdowns[d].hasAttribute('open')) {
+            dropdowns[d].removeAttribute('open');
+            var sum = dropdowns[d].querySelector('summary');
+            if (sum) {
+              sum.focus();
+            }
+          }
+        }
+      });
+    }
   });
 })();

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Onion Block Explorer (ombblocks) &mdash; Ombre v2.0.0 | ombre.cash</title>
+  <meta name="description" content="Complete build, run, CLI option, reverse-proxy, Tor onion, and verification guide for ombblocks, Ombre Phoenix v2.0.0's privacy-first blockchain explorer.">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="images/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="images/favicon-16x16.png" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" sizes="180x180">
+  <script>
+  (function () {
+    document.documentElement.classList.add('js');
+    try {
+      var stored = localStorage.getItem('theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (stored === 'dark' || (!stored && systemDark)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      } else if (stored === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    } catch (e) {}
+  })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-bar">
+      <div class="header-left">
+        <button id="nav-toggle" class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation menu">&#9776; Menu</button>
+      </div>
+
+      <div class="brand-wrap">
+        <a class="brand" href="index.html">
+          <img class="brand-icon" src="images/ombre-logo.png" alt="" width="24" height="24">
+          <span>Ombre</span>
+          <span class="brand-tag">Phoenix v2.0.0</span>
+        </a>
+      </div>
+
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="why-monero.html">Why Monero</a>
+        <a href="devlog.html">Devlog</a>
+        <a href="migration.html">Legacy 1.5 &amp; Snapshot</a>
+        <a href="docs.html">Docs, Emission &amp; Build</a>
+        <details class="nav-dropdown is-active">
+          <summary>Other Tools</summary>
+          <div class="nav-dropdown-menu">
+            <a href="tools.html">All Tools Overview</a>
+            <a href="explorer.html" aria-current="page">Block Explorer (ombblocks)</a>
+            <a href="miner.html">CPU Miner (ombre-xmrig)</a>
+            <a href="p2pool.html">Decentralized Pool (ombre-p2pool)</a>
+          </div>
+        </details>
+        <a href="roadmap.html">Roadmap &amp; Links</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-pressed="false" aria-label="Switch color theme" title="Switch color theme">&#127769;</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <p><span class="badge badge-done">Phase 4.1 &amp; 4.2 Complete</span> <span class="muted">License: BSD-3-Clause &bull; Repository: <a href="https://sourceforge.net/p/ombre/explorer/">sourceforge.net/p/ombre/explorer</a></span></p>
+    <h1>Onion Block Explorer (<code>ombblocks</code>)</h1>
+    <p class="lead">
+      <code>ombblocks</code> is Ombre&rsquo;s privacy-respecting, C++ blockchain explorer forked from <code>onion-monero-blockchain-explorer</code> (commit <code>24060c957</code>) and linked directly against Ombre core&rsquo;s static libraries. It runs with <strong>no JavaScript by default, no cookies, no images, and no third-party analytics</strong>&mdash;making it ideal for clearnet reverse proxies and Tor <code>.onion</code> hidden services.
+    </p>
+
+    <div class="toc-bar">
+      <strong>On this page:</strong>
+      <a href="#features">1. Ombre Features &amp; Fixes</a>
+      <a href="#build">2. Building From Source</a>
+      <a href="#run">3. Running &amp; CLI Options</a>
+      <a href="#proxy-tor">4. Reverse Proxy &amp; Tor Setup</a>
+      <a href="#tests">5. Automated Tests &amp; Notes</a>
+    </div>
+
+    <h2 id="features">1. Key Features &amp; Ombre-Specific Fixes</h2>
+    <div class="grid">
+      <article class="card">
+        <h3>Exact 9-Decimal <code>OMB</code> Math</h3>
+        <p>Replaces upstream&rsquo;s 12-decimal <code>double</code> formatter with exact integer formatting in <code>src/amounts.h</code>, eliminating both 1,000&times; scaling errors and floating-point drift (such as <code>12,345,678.123456789</code> printing as <code>...787</code>).</p>
+      </article>
+      <article class="card">
+        <h3>Block 1 Claims View-Key Exemption</h3>
+        <p>Upstream rejects view-key checks on transactions exceeding 2,048 outputs. <code>ombblocks</code> exempts Block 1&rsquo;s large claims transaction so legacy 1.5 claimants can verify their Block 1 outputs directly with their view key.</p>
+      </article>
+      <article class="card">
+        <h3>Style 2 Address Search &amp; RingCT Fix</h3>
+        <p>Fixes search prefix validation so Ombre&rsquo;s mainnet (<code>2</code>/<code>3</code>), testnet (<code>F</code>/<code>G</code>), and stagenet (<code>K</code>/<code>L</code>) addresses resolve cleanly, fixes RingCT <code>decodeRct</code> decoding, and restores proper mempool receive timestamps.</p>
+      </article>
+      <article class="card">
+        <h3>Safe Defaults &amp; Early-Chain Stability</h3>
+        <p>Pulls RPC ports directly from Ombre&rsquo;s config (<code>19744</code>/<code>29744</code>/<code>39744</code>), reads <code>~/.ombre/lmdb</code>, binds strictly to <code>127.0.0.1</code> by default (never accidental <code>0.0.0.0</code> exposure), fixes early-chain emission-loop wrapping below height 10,000, and updates ring-member time scales for Ombre&rsquo;s chain.</p>
+      </article>
+    </div>
+
+    <h2 id="build">2. Building <code>ombblocks</code> From Source (Debian / Ubuntu)</h2>
+    <p>
+      <code>ombblocks</code> links against the static libraries inside a built Ombre core checkout (commit <code>3.14</code> / <code>9a4555241</code> or later in <code>build/release</code>). Build Ombre core first (<a href="docs.html#static-linux-build">Build Guide</a>), then compile <code>ombblocks</code>:
+    </p>
+    <ul>
+      <li><strong>Peak memory:</strong> Compiling <code>main.cpp</code> alone peaks around <strong>3.1 GB RAM</strong> (~2&ndash;3 minutes on 2 cores). On machines with 4&ndash;6 GB RAM, build with <code>-j1</code> or <code>-j2</code>.</li>
+      <li><strong>Compiler support:</strong> Verified cleanly on both GCC 13 and Debian 13&rsquo;s GCC 14.2 with Boost 1.83 (upstream bundles CrowCpp v1.3.4).</li>
+    </ul>
+    <pre data-lang="bash"><code># 1. Confirm Ombre core (commit 3.14+) is built
+ls /path/to/ombre/build/release/bin/ombred
+
+# 2. Clone the Ombre explorer repository from SourceForge
+git clone https://git.code.sf.net/p/ombre/explorer explorer
+cd explorer
+
+# 3. Configure and build against your Ombre checkout
+cmake -S . -B build -D CMAKE_BUILD_TYPE=Release -D MONERO_DIR=/path/to/ombre
+make -C build -j2
+
+# 4. Verify the binary (prints: ombblocks, Ombre Blockchain Explorer:)
+./build/ombblocks --help | head -1</code></pre>
+    <p class="muted">
+      Note: Linkers may emit a harmless warning from RandomX (<code>jit_compiler_x86_static.S.o: missing .note.GNU-stack section implies executable stack</code>); this matches Ombre core&rsquo;s own build.
+    </p>
+
+    <h2 id="run">3. Running <code>ombblocks</code> &amp; Common Command-Line Options</h2>
+    <div class="callout callout-warn">
+      <p><strong>Important Working-Directory Rule:</strong> Launch <code>./ombblocks</code> from inside the <code>build/</code> directory (which holds its compiled HTML <code>templates/</code> folder), or ensure <code>templates/</code> sits alongside the executable. Always run <code>ombred</code> on the same host so <code>ombblocks</code> can read the local LMDB database and query local RPC.</p>
+    </div>
+
+    <pre data-lang="bash"><code>cd explorer/build
+
+# Basic mainnet explorer on 127.0.0.1:8081 (zero JS, reads ~/.ombre/lmdb)
+./ombblocks
+
+# Full-featured mainnet explorer (JSON API + cumulative emission monitor + tx pusher)
+./ombblocks   --enable-json-api   --enable-emission-monitor   --enable-pusher
+
+# Testnet explorer (uses testnet ~/.ombre/testnet/lmdb and RPC port 29744 automatically)
+./ombblocks --testnet -p 8082 --enable-json-api --enable-emission-monitor</code></pre>
+
+    <h3>Essential CLI Options</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Flag</th>
+            <th scope="col">Purpose &amp; Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>--testnet</code> / <code>--stagenet</code></td>
+            <td>Switches network to Ombre testnet (RPC <code>29744</code>) or stagenet (RPC <code>39744</code>).</td>
+          </tr>
+          <tr>
+            <td><code>-p &lt;PORT&gt;</code> / <code>--port &lt;PORT&gt;</code></td>
+            <td>HTTP listen port (default <code>8081</code>).</td>
+          </tr>
+          <tr>
+            <td><code>-b &lt;PATH&gt;</code> / <code>--bc-path &lt;PATH&gt;</code></td>
+            <td>Custom path to the Ombre LMDB folder (default <code>~/.ombre/lmdb</code>).</td>
+          </tr>
+          <tr>
+            <td><code>--daemon-url &lt;URL&gt;</code></td>
+            <td>URL of your local <code>ombred</code> RPC (default <code>http://127.0.0.1:19744</code> on mainnet).</td>
+          </tr>
+          <tr>
+            <td><code>--enable-json-api</code></td>
+            <td>Enables the JSend JSON REST API (<code>/api/networkinfo</code>, <code>/api/transactions</code>, <code>/api/outputsblocks</code>, etc.; disabled by default).</td>
+          </tr>
+          <tr>
+            <td><code>--enable-emission-monitor</code></td>
+            <td>Runs a background thread summing actual coinbase rewards (including Block 1 claims) and caching checkpoints in <code>&lt;lmdb-dir&gt;/emission_amount.txt</code>. Match against <code>ombred print_coinbase_tx_sum</code>.</td>
+          </tr>
+          <tr>
+            <td><code>--enable-js</code></td>
+            <td>Allows optional client-side JavaScript output decoding/proving so private view or tx keys do not need to be sent to the explorer server.</td>
+          </tr>
+          <tr>
+            <td><code>--enable-pusher</code></td>
+            <td>Enables the web form and API endpoint for broadcasting signed raw transactions via <code>ombred</code>.</td>
+          </tr>
+          <tr>
+            <td><code>--no-blocks-on-index &lt;N&gt;</code></td>
+            <td>Number of recent blocks shown on the home page (default <code>10</code>).</td>
+          </tr>
+          <tr>
+            <td><code>--mempool-refresh-time &lt;SEC&gt;</code></td>
+            <td>Refresh interval in seconds for mempool data (default <code>5</code>).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="proxy-tor">4. Deploying Behind a Reverse Proxy or Tor Onion Service</h2>
+    <p>
+      Because <code>ombblocks</code> binds to <code>127.0.0.1</code> by default, place it behind Caddy, Nginx, or a Tor v3 hidden service for public access:
+    </p>
+    <pre data-lang="text"><code># Example Tor hidden service (/etc/tor/torrc) — zero clearnet exposure required
+HiddenServiceDir /var/lib/tor/ombre-explorer/
+HiddenServicePort 80 127.0.0.1:8081
+
+# Example Caddy reverse proxy (/etc/caddy/Caddyfile) for explorer.ombre.cash
+explorer.ombre.cash {
+    reverse_proxy 127.0.0.1:8081
+}</code></pre>
+    <ul>
+      <li><strong>LMDB &amp; emission cache permissions:</strong> If you enable <code>--enable-emission-monitor</code>, the user running <code>ombblocks</code> needs write permission to save <code>emission_amount.txt</code> inside the LMDB directory (or run without <code>--enable-emission-monitor</code> on strictly read-only mounts).</li>
+      <li><strong>Rate limiting on public servers:</strong> Because Block 1 holds thousands of claim outputs, add reasonable request rate limits in Nginx/Caddy on public VPS deployments.</li>
+    </ul>
+
+    <h2 id="tests">5. Automated Test Suite &amp; Deliberate Upstream Exclusions</h2>
+    <p>
+      The repository ships a Python 3.15+ standard-library test harness (<code>tests/ombre/run-tests.py</code>) that builds a real 65-block private testnet chain (with Block 1&rsquo;s 9,004-output testnet claims block) and runs <strong>23/23 checks</strong> (10 from commit 4.1 + 13 from commit 4.2, including RingCT view-key decoding of <code>12.345678912 OMB</code> and a <code>6,000 OMB</code> Block 1 claim):
+    </p>
+    <pre data-lang="bash"><code># Note: 'chain' mines 65 testnet blocks once (~19 min on 2 cores, ~300 MB RAM)
+# Make sure no other testnet ombred is listening on 127.0.0.1:29744 while running checks
+python3.15 tests/ombre/run-tests.py selftest
+python3.15 tests/ombre/run-tests.py --ombre /path/to/ombre chain
+python3.15 tests/ombre/run-tests.py --ombre /path/to/ombre checks</code></pre>
+    <ul>
+      <li><strong>Intentionally disabled features:</strong> Upstream&rsquo;s experimental RandomX hash page remains forced off, and the two legacy wallet-export checkers cannot parse Ombre&rsquo;s export format so they stay disabled with a clear startup notice.</li>
+    </ul>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>ombre.cash</strong> &mdash; Ombre (created in 2018) &mdash; No development fund (0% dev fee). Open-source experimental software provided &ldquo;AS IS&rdquo; under the 3-Clause BSD License; no financial advice. Static HTML/CSS/JS, zero trackers, zero CDNs, works without JS and over Tor.</div>
+      <div class="footer-links">
+        <a href="https://sourceforge.net/p/ombre/code/">SourceForge Code</a>
+        <a href="https://t.me/joinchat/GS1FBBHCq6u-LdMIUoCjOw">Telegram Group</a>
+        <a href="https://bitcointalk.org/index.php?topic=3063727.340">BitcoinTalk</a>
+        <a href="why-monero.html">Why Monero</a>
+        <a href="migration.html">Legacy 1.5</a>
+        <a href="tools.html">Other Tools</a>
+        <a href="docs.html">Docs</a>
+        <a href="roadmap.html">Roadmap</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -49,6 +49,15 @@
         <a href="devlog.html">Devlog</a>
         <a href="migration.html">Legacy 1.5 &amp; Snapshot</a>
         <a href="docs.html">Docs, Emission &amp; Build</a>
+        <details class="nav-dropdown">
+          <summary>Other Tools</summary>
+          <div class="nav-dropdown-menu">
+            <a href="tools.html">All Tools Overview</a>
+            <a href="explorer.html">Block Explorer (ombblocks)</a>
+            <a href="miner.html">CPU Miner (ombre-xmrig)</a>
+            <a href="p2pool.html">Decentralized Pool (ombre-p2pool)</a>
+          </div>
+        </details>
         <a href="roadmap.html" aria-current="page">Roadmap &amp; Links</a>
       </nav>
 
@@ -92,8 +101,8 @@
           </tr>
           <tr>
             <th scope="row">Phase 4</th>
-            <td><span class="badge badge-active">In Progress (4.1&ndash;4.3 Done)</span></td>
-            <td>Companion ecosystem tools: <strong>Onion Block Explorer (<code>ombblocks</code>, 4.1&ndash;4.2)</strong> and <strong>0%-fee CPU Miner (<code>ombre-xmrig 6.27.0-ombre.1</code>, 4.3)</strong> are <strong>complete</strong>; <strong><code>ombre-p2pool</code> (<code>v4.18.1</code>, 4.4)</strong> + optional Stratum pool and zero-trust client-side <strong>Browser Light Wallet (WASM, 4.5)</strong> are next.</td>
+            <td><span class="badge badge-active">In Progress (4.1&ndash;4.4 Done)</span></td>
+            <td>Companion ecosystem tools: <a href="explorer.html"><strong>Onion Block Explorer (<code>ombblocks</code>, 4.1&ndash;4.2)</strong></a>, <a href="miner.html"><strong>0%-fee CPU Miner (<code>ombre-xmrig</code>, 4.3)</strong></a>, and <a href="p2pool.html"><strong>Decentralized Pool (<code>ombre-p2pool v4.18.1-ombre.1</code>, 4.4)</strong></a> are <strong>complete</strong>; zero-trust client-side <strong>Browser Light Wallet (WASM, 4.5)</strong> is next.</td>
           </tr>
           <tr>
             <th scope="row">Phase 5</th>
@@ -140,10 +149,10 @@
             <td><span class="badge badge-done">Complete</span> Published at <a href="https://sourceforge.net/p/ombre/xmrig/">/p/ombre/xmrig</a>; Ombre-only <code>rx/ombre</code> (<code>&quot;OmbreRX1&quot;</code>), CPU-only, 0% donation (<code>DonateStrategy</code> removed); <strong>9/9</strong> checks passing.</td>
           </tr>
           <tr>
-            <th scope="row">Decentralized Pool (<code>ombre-p2pool</code>) + Reference Stratum</th>
-            <td><code>4.4</code></td>
-            <td><code>SChernykh/p2pool</code> <code>v4.18.1</code></td>
-            <td><span class="badge badge-active">Next</span> Stays on <code>v4.18.1</code> (<code>v0.18.x</code> line; avoids <code>v5.0-beta</code> Monero <code>v0.19</code>/RandomX v2); <code>&quot;OmbreRX1&quot;</code> salt, isolated sidechain &amp; ports, 9-decimal zero-tail accounting, loopback ZMQ Pub (<code>19746</code>/<code>29746</code>/<code>39746</code>).</td>
+            <th scope="row">Decentralized Pool (<a href="p2pool.html"><code>ombre-p2pool</code></a>)</th>
+            <td><code>4.4</code> (<code>v4.18.1-ombre.1</code>)</td>
+            <td><code>SChernykh/p2pool</code> <code>v4.18.1</code> (<code>abc833598</code>)</td>
+            <td><span class="badge badge-done">Complete</span> Published at <a href="https://sourceforge.net/p/ombre/p2pool/">/p/ombre/p2pool</a>; <code>&quot;OmbreRX1&quot;</code> salt, isolated ports (<code>19750</code>/<code>19751</code>/<code>19752</code>), height-2112 early-chain PPLNS fix, Tari merge-mining disabled, 0% pool fee; <strong>11/11</strong> end-to-end checks + <strong>40/40</strong> unit tests passing.</td>
           </tr>
           <tr>
             <th scope="row">Browser Light Wallet (WASM)</th>
@@ -179,6 +188,7 @@ sha256sum -c --ignore-missing SHA256SUMS</code></pre>
           <li><strong>Ombre v2.0.0 Core Source Code (SourceForge):</strong> <a href="https://sourceforge.net/p/ombre/code/">sourceforge.net/p/ombre/code</a></li>
           <li><strong>Block Explorer &mdash; <code>ombblocks</code> (SourceForge):</strong> <a href="https://sourceforge.net/p/ombre/explorer/">sourceforge.net/p/ombre/explorer</a></li>
           <li><strong>CPU Miner &mdash; <code>ombre-xmrig</code> (SourceForge):</strong> <a href="https://sourceforge.net/p/ombre/xmrig/">sourceforge.net/p/ombre/xmrig</a></li>
+          <li><strong>Decentralized Pool &mdash; <code>ombre-p2pool</code> (SourceForge):</strong> <a href="https://sourceforge.net/p/ombre/p2pool/">sourceforge.net/p/ombre/p2pool</a></li>
           <li><strong>Legacy 1.x Releases (Old GitHub):</strong> <a href="https://github.com/ombre-project/ombre/releases">github.com/ombre-project/ombre/releases</a></li>
           <li><strong>Static Website Only (GitHub Pages):</strong> <a href="https://github.com/ombrecoin/ombrecoin.github.io">github.com/ombrecoin/ombrecoin.github.io</a></li>
         </ul>
@@ -213,7 +223,7 @@ sha256sum -c --ignore-missing SHA256SUMS</code></pre>
         <a href="https://bitcointalk.org/index.php?topic=3063727.340">BitcoinTalk</a>
         <a href="why-monero.html">Why Monero</a>
         <a href="migration.html">Legacy 1.5</a>
-        <a href="docs.html#emission">Emission</a>
+        <a href="tools.html">Other Tools</a>
         <a href="docs.html">Docs</a>
       </div>
     </div>
