@@ -77,7 +77,7 @@
       <strong>Jump to:</strong>
       <a href="#catalog">1. Ecosystem Tool Catalog</a>
       <a href="#stack">2. How the Tools Work Together &amp; Port Map</a>
-      <a href="#browser-wallet">3. Upcoming: Browser Light Wallet (WASM)</a>
+      <a href="#browser-wallet">3. WASM Wallet Library (4.5) &amp; Upcoming UI (4.6)</a>
       <a href="#core-scripts">4. Built-In Core Audit &amp; Migration Utilities</a>
     </div>
 
@@ -120,14 +120,14 @@
       </article>
 
       <article class="card">
-        <p><span class="badge badge-active">Upcoming &bull; 4.5</span></p>
-        <h3>Browser Light Wallet (WASM)</h3>
+        <p><span class="badge badge-done">Library Complete &bull; 4.5</span></p>
+        <h3>WASM Wallet Library (<code>web-wallet</code>)</h3>
         <p>
-          Zero-trust client-side WebAssembly wallet (based on <code>monero-cpp</code> / <code>monero-ts</code>) where spend and view keys never leave your browser, connecting to CORS-enabled restricted <code>ombred</code> RPC nodes with TypeScript legacy 1.x recovery and <code>ombblocks</code> TXID links.
+          Client-side WebAssembly wallet library (<code>0.11.23-ombre.1</code>, commit <code>69ca109f</code>) forked from <code>woodser/monero-ts</code> <code>v0.11.23</code> and compiled from Ombre core (<code>3.15</code>+) with Emscripten <code>3.1.66</code>. Single-threaded Web Worker (no COOP/COEP), exact <code>&gt;2<sup>53</sup></code> atomic JSON parsing, zero prod npm vulns; <strong>43/43 checks passing</strong>. <em>Library only &mdash; the <code>wallet.ombre.cash</code> UI comes in Phase 4.6.</em>
         </p>
         <div class="btn-row">
-          <a class="btn" href="#browser-wallet">Architecture Preview</a>
-          <a class="btn" href="roadmap.html#phase-4-breakdown">Phase 4 Status</a>
+          <a class="btn btn-primary" href="#browser-wallet">Library &amp; 4.6 UI Details</a>
+          <a class="btn" href="https://sourceforge.net/p/ombre/web-wallet/">SourceForge Repo</a>
         </div>
       </article>
     </div>
@@ -170,12 +170,20 @@
             <td><a href="p2pool.html">p2pool.html</a></td>
           </tr>
           <tr>
-            <th scope="row">Browser Light Wallet</th>
-            <td>Commit <code>4.5</code> (Upcoming)</td>
-            <td><code>monero-cpp</code> + <code>monero-ts</code> (<code>emsdk 3.1.66</code>)</td>
+            <th scope="row"><code>web-wallet</code> (WASM Library)</th>
+            <td><code>0.11.23-ombre.1</code> (<code>4.5</code> &bull; <code>69ca109f</code>)</td>
+            <td><code>woodser/monero-ts</code> <code>v0.11.23</code> (<code>emsdk 3.1.66</code>)</td>
             <td>MIT / BSD</td>
-            <td>In planning</td>
-            <td><a href="#browser-wallet">Preview below</a></td>
+            <td>43 / 43 checks (Node.js + Chromium)</td>
+            <td><a href="#browser-wallet">Details below</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Browser Wallet UI (<code>wallet.ombre.cash</code>)</th>
+            <td>Commit <code>4.6</code> (Upcoming)</td>
+            <td>Static client-side UI on <code>web-wallet</code></td>
+            <td>Open Source</td>
+            <td>Upcoming (not live yet)</td>
+            <td><a href="#browser-wallet">UI plan below</a></td>
           </tr>
         </tbody>
       </table>
@@ -202,22 +210,26 @@
       <p><strong>Security Best Practice:</strong> Keep <code>ombred</code> unrestricted RPC (<code>19744</code>), <code>ombred</code> ZMQ Pub (<code>19746</code>), and <code>ombblocks</code> (<code>8081</code>) bound to <code>127.0.0.1</code>. Expose only public P2P ports (<code>19743</code> for <code>ombred</code>, <code>19750</code>/<code>19751</code>/<code>19752</code> for <code>ombre-p2pool</code>) and place public explorer web endpoints behind TLS or a Tor onion service.</p>
     </div>
 
-    <h2 id="browser-wallet">3. Upcoming Milestone (4.5): Zero-Trust Browser Light Wallet (WASM)</h2>
+    <h2 id="browser-wallet">3. WebAssembly Wallet Library (<code>web-wallet</code>, 4.5 Complete) &amp; Upcoming Browser UI (4.6)</h2>
     <p>
-      The final Phase 4 code deliverable is a pure client-side WebAssembly light wallet compiled from <code>monero-cpp</code> and <code>monero-ts</code> (built with <code>emsdk 3.1.66</code> against Ombre core commit <code>3.14</code>+):
+      <span class="badge badge-done">Phase 4.5 Complete (Library Only)</span> &mdash; <code>web-wallet</code> (<code>0.11.23-ombre.1</code>, branch <code>main</code>, commit <code>69ca109f</code>) is published at <a href="https://sourceforge.net/p/ombre/web-wallet/">sourceforge.net/p/ombre/web-wallet</a> (<code>git clone https://git.code.sf.net/p/ombre/web-wallet web-wallet</code>). Forked from <code>woodser/monero-ts</code> <code>v0.11.23</code>, its WebAssembly wallet compiles directly from Ombre&rsquo;s own core source (<code>OMBRE_DIR</code>, commit <code>3.15</code>+) using Emscripten <code>3.1.66</code>:
     </p>
     <ul>
-      <li><strong>Zero server custody:</strong> All scanning, key derivation, and transaction signing execute locally inside your browser&rsquo;s WASM sandbox&mdash;private spend and view keys never leave your device.</li>
-      <li><strong>Self-contained static app:</strong> Can be opened locally from disk or hosted statically, connecting to any CORS-enabled restricted <code>ombred</code> RPC node (for example, <code>--rpc-restricted-bind-port 19749</code>) with direct TXID links to <code>ombblocks</code>.</li>
-      <li><strong>Legacy 1.x recovery in TypeScript:</strong> Ports <code>utils/ombre/legacy.py</code>&rsquo;s 12/14/24/25/26-word (<code>kurz</code> and <code>long</code>) derivation to TypeScript so eligible legacy holders can verify and sweep Block 1 claims without installing Python 3.15+.</li>
+      <li><strong>Native Ombre consensus &amp; clean repo:</strong> Follows Ombre&rsquo;s addresses, Hard Fork v16 rules, fees, and <code>1 OMB = 10<sup>9</sup></code> atomic units natively. Vendors <code>monero-cpp</code> directly (zero Git submodules), builds <code>dist/</code> from source rather than committing artifacts to Git, and passes <code>npm audit --omit=dev</code> with zero vulnerabilities.</li>
+      <li><strong>Exact Block 1 precision above <code>2<sup>53</sup></code>:</strong> Fixes upstream daemon-client JSON parsing so amounts above <code>2<sup>53</sup></code> atomic units (<code>9,007,199.254740991 OMB</code>) stay exact to the atomic unit; <code>BigInt</code> formatting is recommended for all display amounts.</li>
+      <li><strong>Single-threaded Web Worker (no COOP/COEP needed):</strong> Runs single-threaded WebAssembly inside a browser Web Worker without cross-origin isolation headers, allowing clean connections to standard CORS-enabled HTTPS <code>ombred</code> nodes.</li>
+      <li><strong>43/43 passing checks:</strong> Verified end to end in both Node.js and headless Chromium across mainnet, testnet, and stagenet (Block 1 claim detection, RingCT type 6 / Bulletproofs+ transactions with view tags and rings of 16, subaddresses, integrated addresses, save/reopen, and CORS against restricted <code>ombred</code> RPC).</li>
     </ul>
+    <div class="callout callout-warn">
+      <p><strong>Not Live Yet &mdash; Browser Wallet Front End Coming in Phase 4.6 (<code>wallet.ombre.cash</code>):</strong> Commit <code>4.5</code> is the <strong>wallet library only</strong>. After <strong>Core Commit <code>3.16</code></strong> backports three upstream <code>wallet2</code> hardening fixes (wallet-cache allocation guard, outgoing total / pending-tx recovery, and daemon checkpoint verification) and rebuilds <code>web-wallet</code>&rsquo;s WASM against it, <strong>Phase 4.6</strong> will deliver the static client-side browser UI at <code>wallet.ombre.cash</code> with build-path scrubbing, strict CSP (<code>wasm-unsafe-eval</code>, zero third-party scripts), published SHA-256 asset checksums, and clear user warnings (keys stay in-browser, remote node sees IP/relayed tx, CLI wallet recommended for large balances).</p>
+    </div>
 
     <h2 id="core-scripts">4. Core Repository Utilities (Included in <code>/p/ombre/code</code>)</h2>
     <p>
       In addition to the standalone repositories above, Ombre&rsquo;s main codebase ships several offline command-line utilities:
     </p>
     <ul>
-      <li><strong><code>utils/ombre/legacy.py</code> &amp; <code>utils/ombre/block1.py</code>:</strong> Standard-library Python 3.15+ scripts for legacy 1.x address/seed conversion and independent Block 1 claims manifest hashing. See the <a href="migration.html#tools">Legacy 1.5 Migration Guide</a>.</li>
+      <li><strong><code>utils/ombre/legacy.py</code> &amp; <code>utils/ombre/block1.py</code>:</strong> Standard-library Python 3.15+ scripts for legacy 1.x address/seed conversion and independent Block 1 claims hashing (including commit <code>3.15</code>&rsquo;s 32-byte mainnet launch-secret verification via <code>--secret</code>). See the <a href="migration.html#tools">Legacy 1.5 Migration Guide</a>.</li>
       <li><strong><code>ombre-blockchain-*</code> (9 binaries):</strong> Offline LMDB utilities for exporting, importing, pruning, checking depth/ancestors, and inspecting chain statistics. See <a href="docs.html#binaries">Core Documentation</a>.</li>
       <li><strong><code>tests/ombre/run-tests.py</code>:</strong> Automated verification harness included across Ombre core, <code>ombblocks</code>, <code>ombre-xmrig</code>, and <code>ombre-p2pool</code> so anyone&mdash;or their favorite AI assistant&mdash;can reproduce every test gate locally.</li>
     </ul>

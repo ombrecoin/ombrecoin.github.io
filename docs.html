@@ -75,7 +75,7 @@
 
     <div class="toc-bar">
       <strong>Sections:</strong>
-      <a href="#specs">1. Protocol Specs</a>
+      <a href="#specs">1. Protocol Specs &amp; Launch Secret</a>
       <a href="#emission">2. Emission Curve, Centuries Table &amp; Spreadsheet Formula</a>
       <a href="#ports">3. Ports &amp; Prefixes</a>
       <a href="#binaries">4. Binaries &amp; Env Vars</a>
@@ -106,8 +106,8 @@
             <td>Ombre &ldquo;Phoenix&rdquo; <code>v2.0.0</code></td>
           </tr>
           <tr>
-            <th scope="row">Upstream Monero Base</th>
-            <td>Monero <code>v0.18.5.5</code> (clean rebuild from <code>v0.18.5.4</code> carrying all <code>v0.18.5.5</code> updates)</td>
+            <th scope="row">Core Baseline &amp; Status</th>
+            <td>Rebuilt on Monero <code>v0.18.5.4</code> <strong>plus all security, consensus, P2P, and wallet fixes of Monero <code>v0.18.5.5</code></strong> (commit <code>3.14</code>) and <strong>Block 1 launch-secret protection</strong> (commit <code>3.15</code> / <code>65555e9f2</code>, merged and synced). Still pre-launch (no public mainnet/testnet live yet; year-2100 mainnet placeholder active).</td>
           </tr>
           <tr>
             <th scope="row">Ticker &amp; Atomic Units</th>
@@ -152,6 +152,22 @@
         </tbody>
       </table>
     </div>
+
+    <h3 id="block1-launch-secret">Block 1 Launch-Secret Anti-Pre-Mine Protection (Core Commit <code>3.15</code> &bull; <code>65555e9f2</code>)</h3>
+    <p>
+      Because the frozen legacy claims manifest is published before mainnet launch, deriving Block 1 solely from the manifest would let anyone reconstruct Block 1 weeks early, privately pre-mine Blocks <code>2+</code> dated at or after <code>LAUNCH_TIMESTAMP</code>, and release that stored-up work at launch to reorg honest miners. Commit <code>3.15</code> adds a <strong>32-byte offline launch secret</strong> to Block 1&rsquo;s deterministic transaction key in <code>utils/ombre/block1.py</code> with <strong>zero C++ consensus changes</strong> and <strong>zero change to Block 1&rsquo;s on-chain format</strong>:
+    </p>
+    <pre data-lang="text"><code>r = H_s("OmbreBlock1TxKey|" || SHA-256(manifest) || secret)</code></pre>
+    <ul>
+      <li><strong>Before mainnet launch:</strong> Verify your legacy address, derived <code>v2.0.0</code> address, exact claim amount, and manifest SHA-256, and test offline recovery via <code>python3.15 utils/ombre/legacy.py</code>. Running <code>block1.py hash</code> on the mainnet manifest without <code>--secret</code> intentionally does not match <code>BLOCK1_CLAIMS_TX_HASH</code> (it prints <code>differs; computed without a launch secret</code>).</li>
+      <li><strong>At and after mainnet launch:</strong> At <code>LAUNCH_TIMESTAMP</code> UTC, <code>block1.hex</code> (kept private like the secret until launch) is submitted first, and <code>launch-secret.txt</code> is published once seed nodes confirm Block 1 (height 2). From that point on, anyone can verify consensus parity locally and check their exact 9-decimal output on <a href="explorer.html"><code>ombblocks</code></a> (Height 1) using their <code>v2.0.0</code> address and private view key:</li>
+    </ul>
+    <pre data-lang="bash"><code># Mainnet (once seed nodes confirm Block 1 at height 2 and launch-secret.txt is published)
+python3.15 utils/ombre/block1.py hash --network mainnet --manifest &lt;manifest.txt&gt; --secret &lt;launch-secret.txt&gt;
+
+# Public Testnet (synthetic testnet claims use NO launch secret — omit --secret)
+python3.15 utils/ombre/block1.py hash --network testnet --manifest &lt;manifest.txt&gt;</code></pre>
+    <p class="muted">See the <a href="migration.html#launch-secret">Legacy 1.5 Migration Guide</a> for the full step-by-step audit and claiming walkthrough.</p>
 
     <h2 id="emission">2. Multi-Century Emission Schedule &amp; Interactive Spreadsheet Formula</h2>
     <p>
@@ -789,14 +805,29 @@ OMBRE_RANDOMX_FULL_MEM=1 ./ombred \
             <td><span class="badge badge-done">Complete</span> 0%-fee PPLNS on <code>v4.18.1</code>, <code>&quot;OmbreRX1&quot;</code>, isolated ports <code>19750</code>/<code>19751</code>/<code>19752</code>, early-chain height-2112 PPLNS fix; <strong>11/11</strong> checks + <strong>40/40</strong> unit tests passing.</td>
             <td><a href="p2pool.html">P2Pool Guide</a></td>
           </tr>
+          <tr id="web-wallet-lib">
+            <th scope="row"><code>web-wallet</code> (WASM Wallet Library)</th>
+            <td><code>0.11.23-ombre.1</code> (<code>4.5</code> &bull; <code>69ca109f</code>)</td>
+            <td><span class="badge badge-done">Complete (Library Only)</span> Fork of <code>woodser/monero-ts</code> <code>v0.11.23</code> compiled from Ombre core (<code>OMBRE_DIR</code>, commit <code>3.15</code>+) with Emscripten <code>3.1.66</code>; zero submodules, <code>&gt;2<sup>53</sup></code> atomic JSON fix, single-threaded Web Worker (no COOP/COEP), zero prod npm vulns; <strong>43/43</strong> checks passing in Node.js and headless Chromium.</td>
+            <td><a href="tools.html#browser-wallet">Library Details</a></td>
+          </tr>
           <tr>
-            <th scope="row">Browser Light Wallet (WASM)</th>
-            <td>Commit <code>4.5</code></td>
-            <td><span class="badge badge-active">Upcoming</span> Client-side WASM (zero server custody of view/spend keys), CORS restricted <code>ombred</code> RPC, TypeScript legacy 1.x recovery.</td>
-            <td><a href="tools.html#browser-wallet">Architecture Preview</a></td>
+            <th scope="row">Browser Wallet Front End (<code>wallet.ombre.cash</code>)</th>
+            <td>Commit <code>4.6</code></td>
+            <td><span class="badge badge-active">Upcoming (Not Live Yet)</span> Static client-side UI built on <code>web-wallet</code> with build-path scrubbing, strict CSP (<code>wasm-unsafe-eval</code>, zero third-party scripts), SHA-256 asset checksums, and clear user warnings.</td>
+            <td><a href="tools.html#browser-wallet">UI Roadmap</a></td>
           </tr>
         </tbody>
       </table>
+    </div>
+
+    <div class="callout">
+      <p><strong><code>web-wallet</code> Library Engineering Notes (Phase 4.5 Complete &mdash; UI Upcoming in 4.6):</strong></p>
+      <ul>
+        <li><strong>Built directly from Ombre core:</strong> Compiles WebAssembly from <code>OMBRE_DIR</code> (commit <code>3.15</code>+) using Emscripten <code>3.1.66</code>, natively enforcing Ombre&rsquo;s addresses, HF v16 rules, fees, and <code>1 OMB = 10<sup>9</sup></code> atomic units, with <code>monero-cpp</code> vendored directly (zero Git submodules) and <code>dist/</code> built from source rather than committed to Git.</li>
+        <li><strong>Exact atomic precision &amp; standard CORS compatibility:</strong> Fixes upstream daemon-client JSON parsing so Block 1 claim amounts above <code>2<sup>53</sup></code> atomic units (<code>9,007,199.254740991 OMB</code>) remain exact to the atomic unit (<code>BigInt</code> formatting recommended for all display amounts), and runs single-threaded WebAssembly in a browser Web Worker&mdash;requiring <strong>no COOP/COEP cross-origin isolation</strong> to connect to standard CORS-enabled HTTPS <code>ombred</code> nodes.</li>
+        <li><strong>Clean dependencies &amp; full test gate:</strong> <code>npm audit --omit=dev</code> reports zero vulnerabilities, and <strong>43/43</strong> end-to-end checks pass across Node.js and headless Chromium (all three networks, Block 1 claims, RingCT type 6 / Bulletproofs+ with view tags and rings of 16, subaddresses, integrated addresses, save/reopen, and restricted <code>ombred</code> CORS RPC). <strong>Note:</strong> <code>wallet.ombre.cash</code> is not live yet; the front end arrives in Phase 4.6 after Core Commit <code>3.16</code>.</li>
+      </ul>
     </div>
 
     <h2 id="atomic-swaps">8. Decentralized Atomic Swaps (Monero Atomic Swap Architecture)</h2>
@@ -838,8 +869,8 @@ OMBRE_RANDOMX_FULL_MEM=1 ./ombred \
       <ul>
         <li><strong>Audit monetary policy &amp; zero dev fund:</strong> Ask your AI to inspect <code>src/cryptonote_config.h</code> and <code>src/cryptonote_basic/cryptonote_basic_impl.cpp</code> to confirm the <code>1,000,000,000 OMB</code> cap, <code>50,000,000</code> divisor, zero tail emission, and zero development fee.</li>
         <li><strong>Audit clean separation from Monero:</strong> Ask your AI to compare Ombre&rsquo;s diff against upstream Monero <code>v0.18.5.5</code> and verify that Monero seeds, checkpoints, MoneroPulse domains, and auto-update endpoints are removed.</li>
-        <li><strong>Audit legacy migration scripts before running them:</strong> Paste <code>utils/ombre/legacy.py</code> or <code>utils/ombre/block1.py</code> into your AI assistant to verify how keys are derived offline and how the Block 1 claims transaction hash is constructed.</li>
-        <li><strong>Audit companion tools too:</strong> Ask your AI to check <a href="https://sourceforge.net/p/ombre/xmrig/"><code>ombre-xmrig</code></a> to confirm <code>DonateStrategy</code> is completely removed (0% miner fee) and <code>&quot;OmbreRX1&quot;</code> is active, inspect <a href="https://sourceforge.net/p/ombre/explorer/"><code>ombblocks</code></a> for exact 9-decimal accounting and <code>127.0.0.1</code> default binding, or inspect <a href="https://sourceforge.net/p/ombre/p2pool/"><code>ombre-p2pool</code></a> for the height-2112 PPLNS rule and disabled Tari merge mining.</li>
+        <li><strong>Audit legacy migration scripts before running them:</strong> Paste <code>utils/ombre/legacy.py</code> or <code>utils/ombre/block1.py</code> into your AI assistant to verify offline key derivation and how commit <code>3.15</code> binds Block 1&rsquo;s deterministic transaction key to both the frozen manifest and the 32-byte launch secret.</li>
+        <li><strong>Audit companion tools too:</strong> Ask your AI to check <a href="https://sourceforge.net/p/ombre/xmrig/"><code>ombre-xmrig</code></a> to confirm <code>DonateStrategy</code> is completely removed (0% miner fee) and <code>&quot;OmbreRX1&quot;</code> is active, inspect <a href="https://sourceforge.net/p/ombre/explorer/"><code>ombblocks</code></a> for exact 9-decimal accounting and <code>127.0.0.1</code> default binding, inspect <a href="https://sourceforge.net/p/ombre/p2pool/"><code>ombre-p2pool</code></a> for the height-2112 PPLNS rule and disabled Tari merge mining, or inspect <a href="https://sourceforge.net/p/ombre/web-wallet/"><code>web-wallet</code></a> for the <code>&gt;2<sup>53</sup></code> atomic JSON fix and single-threaded Web Worker WASM build.</li>
         <li><strong>Ask deep technical questions:</strong> Use AI tools to explore RandomX <code>&quot;OmbreRX1&quot;</code> PoW separation, LMDB read-only legacy guards, or how <code>tests/ombre/run-tests.py</code> validates consensus behavior.</li>
       </ul>
     </div>
@@ -851,6 +882,7 @@ OMBRE_RANDOMX_FULL_MEM=1 ./ombred \
       <li><strong>Ombre Block Explorer &mdash; <code>ombblocks</code> (SourceForge):</strong> <a href="https://sourceforge.net/p/ombre/explorer/">https://sourceforge.net/p/ombre/explorer/</a> (<code>git clone https://git.code.sf.net/p/ombre/explorer explorer</code>)</li>
       <li><strong>Ombre CPU Miner &mdash; <code>ombre-xmrig</code> (SourceForge):</strong> <a href="https://sourceforge.net/p/ombre/xmrig/">https://sourceforge.net/p/ombre/xmrig/</a> (<code>git clone https://git.code.sf.net/p/ombre/xmrig ombre-xmrig</code>)</li>
       <li><strong>Ombre Decentralized Pool &mdash; <code>ombre-p2pool</code> (SourceForge):</strong> <a href="https://sourceforge.net/p/ombre/p2pool/">https://sourceforge.net/p/ombre/p2pool/</a> (<code>git clone https://git.code.sf.net/p/ombre/p2pool ombre-p2pool</code> &mdash; clone without <code>--recursive</code>; see <a href="p2pool.html#build">build steps</a>)</li>
+      <li><strong>Ombre WebAssembly Wallet Library &mdash; <code>web-wallet</code> (SourceForge):</strong> <a href="https://sourceforge.net/p/ombre/web-wallet/">https://sourceforge.net/p/ombre/web-wallet/</a> (<code>git clone https://git.code.sf.net/p/ombre/web-wallet web-wallet</code> &mdash; library only; browser UI coming in Phase 4.6)</li>
       <li><strong>Legacy Ombre 1.x GitHub Releases (offline 1.5 reserve signing):</strong> <a href="https://github.com/ombre-project/ombre/releases">https://github.com/ombre-project/ombre/releases</a></li>
       <li><strong>Website Repository Only (GitHub Pages for <code>ombre.cash</code>):</strong> <a href="https://github.com/ombrecoin/ombrecoin.github.io">https://github.com/ombrecoin/ombrecoin.github.io</a></li>
       <li><strong>BitcoinTalk Community Thread:</strong> <a href="https://bitcointalk.org/index.php?topic=3063727.340">https://bitcointalk.org/index.php?topic=3063727.340</a></li>

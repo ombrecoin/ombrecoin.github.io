@@ -84,6 +84,7 @@
       <a href="#offline-signing">6. Offline Signing in Docker</a>
       <a href="#submit-dm">7. Submit Proof via Telegram DM</a>
       <a href="#block1-inclusion">8. How Block 1 Is Built</a>
+      <a href="#launch-secret">Block 1 Launch Secret (3.15)</a>
       <a href="#claiming-v2">9. Claiming &amp; Using Your Funds</a>
       <a href="#safety">10. Legacy Data Safety</a>
       <a href="#tools">11. Audit Scripts</a>
@@ -453,9 +454,46 @@ ReserveProofV...&lt;COMPLETE_UNMODIFIED_SIGNATURE_STRING&gt;</code></pre>
       <li><strong>Independent Offline Proof Verification:</strong> On an offline machine loaded with the exact mid-October 2026 block <code>3,079,572</code> snapshot, the lead developer runs legacy 1.5 <code>check_reserve_proof</code> against your submission to confirm the cryptographic signature is <strong>good</strong>, the canonical message matches, and <strong><code>spent = 0</code></strong>.</li>
       <li><strong>Deterministic Address Derivation &amp; Merging:</strong> The lead developer independently runs <code>python3.15 utils/ombre/legacy.py address &lt;LEGACY_ADDRESS&gt;</code> to derive your exact Ombre <code>v2.0.0</code> mainnet address (<code>2...</code>, prefix <code>7</code>), converts your verified snapshot balance to 9-decimal atomic units (<code>OMB &times; 10<sup>9</sup></code>), and writes one merged line per unique address into the manifest (<code>&lt;ombre_2..._address&gt; &lt;atomic_amount&gt;</code>).</li>
       <li><strong>Public Draft Manifest &amp; Community Audit Window (Phase 5):</strong> Before Mainnet freezes, the draft claims manifest (plus its SHA-256 checksum) is published publicly. Every claimant can search for their <code>2...</code> address, verify their exact balance, report any discrepancy, and test restoring and spending on <strong>Public Testnet</strong>.</li>
-      <li><strong>Deterministic Block 1 Construction (<code>utils/ombre/block1.py</code>):</strong> Once the audit window closes and the manifest is frozen, <code>utils/ombre/block1.py</code> deterministically builds, hashes, and mines the single Block 1 claims transaction directly from the frozen manifest file. Because Block 1&rsquo;s total (<code>A_1</code>) is counted inside <code>already_generated_coins</code>, it locks the final emission curve without ever exceeding the <code>1,000,000,000 OMB</code> hard cap.</li>
-      <li><strong>Consensus Hash Lock-In (<code>BLOCK1_CLAIMS_TX_HASH</code>):</strong> The deterministic transaction hash is hardcoded as <code>BLOCK1_CLAIMS_TX_HASH</code> in <code>src/cryptonote_config.h</code>. Anyone&mdash;or their favorite AI assistant&mdash;can run <code>block1.py hash</code> locally against the published manifest to confirm byte-for-byte that Block 1 matches consensus and contains zero hidden or unauthorized payouts.</li>
+      <li><strong>Deterministic Block 1 Construction With Launch Secret (<code>utils/ombre/block1.py</code>):</strong> Once the audit window closes and the manifest is frozen, <code>utils/ombre/block1.py</code> deterministically builds, hashes, and mines the single Block 1 claims transaction from the frozen manifest together with a 32-byte offline <strong>launch secret</strong> (Core Commit <code>3.15</code>, <code>65555e9f2</code>). Because Block 1&rsquo;s total (<code>A_1</code>) is counted inside <code>already_generated_coins</code>, it locks the final emission curve without ever exceeding the <code>1,000,000,000 OMB</code> hard cap.</li>
+      <li><strong>Consensus Hash Lock-In (<code>BLOCK1_CLAIMS_TX_HASH</code>) &amp; Launch-Time Reveal:</strong> The resulting deterministic transaction hash is hardcoded as <code>BLOCK1_CLAIMS_TX_HASH</code> in <code>src/cryptonote_config.h</code>, committing to <em>both</em> the frozen manifest and the 32-byte launch secret. At <code>LAUNCH_TIMESTAMP</code> UTC, <code>block1.hex</code> (kept private like the secret until launch) is submitted to the network first, and <code>launch-secret.txt</code> is published once seed nodes confirm Block 1 (height 2), allowing anyone&mdash;or their favorite AI assistant&mdash;to independently rebuild Block 1 and verify byte-for-byte that it matches consensus and contains zero hidden or unauthorized payouts.</li>
     </ol>
+
+    <h3 id="launch-secret">Block 1 Launch-Secret Protection (Core Commit <code>3.15</code> &bull; <code>65555e9f2</code>)</h3>
+    <div class="callout callout-warn">
+      <p><strong>Why Mainnet Uses a 32-Byte Launch Secret (Zero C++ Consensus Changes):</strong></p>
+      <p>
+        Because the frozen legacy claims manifest is published before mainnet launch so holders can audit their entries, deriving Block 1&rsquo;s transaction solely from the manifest would let anyone reconstruct Block 1 weeks early, privately pre-mine Blocks <code>2+</code> dated at or after <code>LAUNCH_TIMESTAMP</code>, and release that stored-up work at launch to reorg honest miners.
+      </p>
+      <p>
+        Commit <code>3.15</code> closes this pre-mine vector inside <code>utils/ombre/block1.py</code> with <strong>zero C++ consensus changes</strong> and <strong>zero change to Block 1&rsquo;s on-chain format</strong>. Block 1&rsquo;s deterministic transaction private key is now:
+      </p>
+      <pre data-lang="text"><code>r = H_s("OmbreBlock1TxKey|" || SHA-256(manifest) || secret)</code></pre>
+      <p>
+        Here <code>secret</code> is a 32-byte launch secret kept strictly offline (alongside <code>block1.hex</code>) until launch. Because <code>BLOCK1_CLAIMS_TX_HASH</code> in <code>src/cryptonote_config.h</code> commits to both the frozen manifest and <code>secret</code>, nobody can build Block 1 or pre-mine Block <code>2+</code> before launch.
+      </p>
+    </div>
+
+    <div class="grid-2">
+      <article class="card">
+        <h3>What to Verify BEFORE Mainnet Launch</h3>
+        <ul>
+          <li>Check your legacy address, derived <code>v2.0.0</code> <code>2...</code> address, and exact claim amount in the published frozen claims manifest, and verify the manifest&rsquo;s SHA-256 checksum.</li>
+          <li>Verify offline seed recovery using <code>python3.15 utils/ombre/legacy.py</code>.</li>
+          <li><strong>Important pre-launch notice:</strong> Before launch, running <code>block1.py hash</code> on the mainnet manifest <em>without</em> <code>--secret</code> will intentionally <strong>not</strong> match <code>BLOCK1_CLAIMS_TX_HASH</code> (it prints <code>differs; computed without a launch secret</code>). That is expected by design.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>What Everyone Verifies AT &amp; AFTER Launch</h3>
+        <ul>
+          <li>At <code>LAUNCH_TIMESTAMP</code> UTC, <code>block1.hex</code> (kept private like the secret until launch) is submitted first; once seed nodes confirm Block 1 (height 2), the 32-byte <code>launch-secret.txt</code> file is published.</li>
+          <li>Rebuild Block 1&rsquo;s claims transaction locally with <code>block1.py hash --network mainnet --manifest &lt;manifest.txt&gt; --secret &lt;launch-secret.txt&gt;</code> and confirm it matches <code>BLOCK1_CLAIMS_TX_HASH</code> in <code>src/cryptonote_config.h</code> and Height 1 on <a href="explorer.html"><code>ombblocks</code></a>.</li>
+          <li>Paste your <code>v2.0.0</code> address and private view key into <code>ombblocks</code> on Block 1&rsquo;s transaction page to confirm your exact 9-decimal <code>OMB</code> output on-chain.</li>
+        </ul>
+      </article>
+    </div>
+    <p class="muted">
+      <strong>Public Testnet Note:</strong> Testnet&rsquo;s synthetic test claims use <strong>no</strong> launch secret&mdash;omit <code>--secret</code> when verifying testnet (<code>python3.15 utils/ombre/block1.py hash --network testnet --manifest &lt;manifest.txt&gt;</code>).
+    </p>
 
     <h2 id="claiming-v2">9. How &amp; When You Can Use Your Migrated Ombre v2.0.0 Funds</h2>
 
@@ -566,13 +604,17 @@ sweep_all &lt;YOUR_NEW_2..._ADDRESS&gt;</code></pre>
     </p>
     <ul>
       <li><strong><code>utils/ombre/legacy.py</code>:</strong> Supports legacy <code>12</code>, <code>14</code>, <code>24</code>, <code>25</code>, and <code>26</code>-word seeds (<code>kurz</code> and <code>long</code>, all 12 word lists) and legacy main addresses (<code>cash...</code>, <code>Shade...</code>, <code>Shad3...</code>). For legacy <code>kurz</code> addresses, Ombre repeats the single key in both spend and view positions; for <code>long</code> addresses, both keys are preserved.</li>
-      <li><strong><code>utils/ombre/block1.py</code>:</strong> Deterministically builds, hashes, and mines the single Block 1 claims transaction from the public manifest so any user can confirm the manifest hash matches <code>BLOCK1_CLAIMS_TX_HASH</code> in <code>src/cryptonote_config.h</code>.</li>
+      <li><strong><code>utils/ombre/block1.py</code>:</strong> Deterministically builds, hashes, and mines the single Block 1 claims transaction using the frozen manifest (plus the 32-byte <code>launch-secret.txt</code> on mainnet, published once seed nodes confirm Block 1 at height 2) so anyone can confirm it matches <code>BLOCK1_CLAIMS_TX_HASH</code> in <code>src/cryptonote_config.h</code> and Height 1 on <a href="explorer.html"><code>ombblocks</code></a>.</li>
     </ul>
-    <pre data-lang="bash"><code># Print the Ombre v2.0.0 (2...) address sharing a legacy address's keys
+    <pre data-lang="bash"><code># 1. Print the Ombre v2.0.0 (2...) address sharing a legacy address's keys
 python3.15 utils/ombre/legacy.py address &lt;LEGACY_ADDRESS&gt;
 
-# Independently verify the published claims manifest against consensus
-python3.15 utils/ombre/block1.py hash --network mainnet --manifest &lt;manifest.txt&gt;</code></pre>
+# 2. Verify Mainnet Block 1 once seed nodes confirm Block 1 (height 2) and launch-secret.txt is published
+#    (Before launch, omitting --secret prints "differs; computed without a launch secret" by design)
+python3.15 utils/ombre/block1.py hash --network mainnet --manifest &lt;manifest.txt&gt; --secret &lt;launch-secret.txt&gt;
+
+# 3. Verify Public Testnet Block 1 (synthetic testnet claims use NO launch secret)
+python3.15 utils/ombre/block1.py hash --network testnet --manifest &lt;manifest.txt&gt;</code></pre>
   </main>
 
   <footer class="site-footer">

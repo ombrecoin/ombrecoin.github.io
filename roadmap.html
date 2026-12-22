@@ -97,22 +97,22 @@
           <tr>
             <th scope="row">Phase 3</th>
             <td><span class="badge badge-done">Complete</span></td>
-            <td>Two-user isolated build/audit workflow, <code>tests/ombre/run-tests.py</code>, full pass across upstream suites (1,270 unit, 18 CTest, 175 core, 19 functional RPC) and 21 custom regression scripts (297 checks), two legacy 1.5.0 data-safety fixes, Monero <code>v0.18.5.5</code> update, pre-2026 Telegram eligibility extraction, and portable static <code>musl</code> Linux release build pipeline.</td>
+            <td>Two-user isolated build/audit workflow, <code>tests/ombre/run-tests.py</code>, full pass across upstream suites (1,270 unit, 18 CTest, 175 core, 19 functional RPC) and 21 custom regression scripts (297 checks), two legacy 1.5.0 data-safety fixes, all security, consensus, P2P, and wallet fixes of Monero <code>v0.18.5.5</code> (commit <code>3.14</code>), Block 1 32-byte launch-secret anti-pre-mine protection (commit <code>3.15</code> / <code>65555e9f2</code>), pre-2026 Telegram eligibility extraction, and portable static <code>musl</code> Linux release build pipeline.</td>
           </tr>
           <tr>
             <th scope="row">Phase 4</th>
-            <td><span class="badge badge-active">In Progress (4.1&ndash;4.4 Done)</span></td>
-            <td>Companion ecosystem tools: <a href="explorer.html"><strong>Onion Block Explorer (<code>ombblocks</code>, 4.1&ndash;4.2)</strong></a>, <a href="miner.html"><strong>0%-fee CPU Miner (<code>ombre-xmrig</code>, 4.3)</strong></a>, and <a href="p2pool.html"><strong>Decentralized Pool (<code>ombre-p2pool v4.18.1-ombre.1</code>, 4.4)</strong></a> are <strong>complete</strong>; zero-trust client-side <strong>Browser Light Wallet (WASM, 4.5)</strong> is next.</td>
+            <td><span class="badge badge-active">In Progress (4.1&ndash;4.5 Done)</span></td>
+            <td>Companion ecosystem tools: <a href="explorer.html"><strong>Onion Block Explorer (<code>ombblocks</code>, 4.1&ndash;4.2)</strong></a>, <a href="miner.html"><strong>0%-fee CPU Miner (<code>ombre-xmrig</code>, 4.3)</strong></a>, <a href="p2pool.html"><strong>Decentralized Pool (<code>ombre-p2pool</code>, 4.4)</strong></a>, and <a href="tools.html#browser-wallet"><strong>WebAssembly Wallet Library (<code>web-wallet 0.11.23-ombre.1</code>, 4.5)</strong></a> are <strong>complete</strong>. Up next: <strong>Core Commit <code>3.16</code></strong> hardening backport and <strong>Phase 4.6</strong> static Browser Wallet Front End (<code>wallet.ombre.cash</code>, not live yet).</td>
           </tr>
           <tr>
             <th scope="row">Phase 5</th>
             <td><span class="badge badge-next">Planned</span></td>
-            <td><strong>Public Testnet &amp; Community Claims Audit</strong>: open verification of legacy 1.5 offline reserve proofs (for eligible pre-2026 Telegram members), finalization of the Block 1 claims manifest and emission curve, and ecosystem stress testing.</td>
+            <td><strong>Public Testnet &amp; Legacy Claims Audit Window</strong>: open verification of legacy 1.5 offline reserve proofs (for eligible pre-2026 Telegram members), public testnet testing (no launch secret needed on testnet), finalization of the frozen mainnet claims manifest and emission curve, and ecosystem stress testing.</td>
           </tr>
           <tr>
             <th scope="row">Phase 6</th>
             <td><span class="badge badge-next">Planned</span></td>
-            <td><strong>Stagenet Rehearsal &amp; <code>v2.0.0</code> Mainnet Launch</strong>: full end-to-end launch rehearsal followed by checksummed, PGP-signed <code>v2.0.0</code> binaries and genesis launch.</td>
+            <td><strong>Stagenet Rehearsal &amp; <code>v2.0.0</code> Mainnet Launch</strong>: full end-to-end launch rehearsal followed by checksummed, PGP-signed <code>v2.0.0</code> binaries, submission of <code>block1.hex</code> at <code>LAUNCH_TIMESTAMP</code> UTC, and publication of <code>launch-secret.txt</code> once seed nodes confirm Block 1 (height 2) for independent verification.</td>
           </tr>
         </tbody>
       </table>
@@ -131,10 +131,16 @@
         </thead>
         <tbody>
           <tr>
-            <th scope="row">Core Baseline</th>
-            <td><code>3.14</code> (<code>9a4555241</code>)</td>
-            <td>Monero <code>v0.18.5.4</code> + <code>v0.18.5.5</code> fixes</td>
-            <td><span class="badge badge-done">Complete</span> All Phase 3 and <code>3.14</code> tests green.</td>
+            <th scope="row">Core Baseline (<code>v2.0.0</code> Phoenix)</th>
+            <td><code>3.14</code> + <code>3.15</code> (<code>65555e9f2</code>)</td>
+            <td>Monero <code>v0.18.5.4</code> + all <code>v0.18.5.5</code> fixes</td>
+            <td><span class="badge badge-done">Complete (Pre-Launch)</span> Live at <a href="https://sourceforge.net/p/ombre/code/">/p/ombre/code</a>; includes Monero <code>v0.18.5.5</code> security/consensus/P2P/wallet fixes (<code>3.14</code>) and merged/synced Block 1 32-byte launch-secret protection (<code>3.15</code>). Still pre-launch (year-2100 mainnet placeholder active until Phase 6).</td>
+          </tr>
+          <tr>
+            <th scope="row">Core Hardening Backport</th>
+            <td><code>3.16</code></td>
+            <td>Upstream <code>monero-ts</code> core <code>wallet2</code> fixes</td>
+            <td><span class="badge badge-active">Next</span> Backport three upstream <code>wallet2</code> hardening fixes (wallet-cache allocation guard, outgoing total / pending-tx recovery, and daemon checkpoint verification) and rebuild <code>web-wallet</code>&rsquo;s WebAssembly against it.</td>
           </tr>
           <tr>
             <th scope="row">Onion Block Explorer (<code>ombblocks</code>)</th>
@@ -155,10 +161,16 @@
             <td><span class="badge badge-done">Complete</span> Published at <a href="https://sourceforge.net/p/ombre/p2pool/">/p/ombre/p2pool</a>; <code>&quot;OmbreRX1&quot;</code> salt, isolated ports (<code>19750</code>/<code>19751</code>/<code>19752</code>), height-2112 early-chain PPLNS fix, Tari merge-mining disabled, 0% pool fee; <strong>11/11</strong> end-to-end checks + <strong>40/40</strong> unit tests passing.</td>
           </tr>
           <tr>
-            <th scope="row">Browser Light Wallet (WASM)</th>
-            <td><code>4.5</code></td>
-            <td><code>woodser/monero-cpp</code> + <code>monero-ts</code> (<code>emsdk 3.1.66</code>)</td>
-            <td><span class="badge badge-next">Upcoming</span> Client-side WASM (zero server custody of view/spend keys), CORS restricted <code>ombred</code> RPC, TypeScript port of <code>utils/ombre/legacy.py</code> recovery, deep-links to <code>ombblocks</code>.</td>
+            <th scope="row">WASM Wallet Library (<a href="tools.html#browser-wallet"><code>web-wallet</code></a>)</th>
+            <td><code>4.5</code> (<code>0.11.23-ombre.1</code> &bull; <code>69ca109f</code>)</td>
+            <td><code>woodser/monero-ts</code> <code>v0.11.23</code> (<code>emsdk 3.1.66</code>)</td>
+            <td><span class="badge badge-done">Complete (Library Only)</span> Published at <a href="https://sourceforge.net/p/ombre/web-wallet/">/p/ombre/web-wallet</a>; compiled from <code>OMBRE_DIR</code> (<code>3.15</code>+), zero submodules (<code>monero-cpp</code> vendored), <code>&gt;2<sup>53</sup></code> atomic JSON fix, single-threaded Web Worker (no COOP/COEP), zero prod npm vulns; <strong>43/43</strong> checks passing in Node.js and headless Chromium.</td>
+          </tr>
+          <tr>
+            <th scope="row">Browser Wallet Front End (<code>wallet.ombre.cash</code>)</th>
+            <td><code>4.6</code></td>
+            <td>Static client-side UI built on <code>web-wallet</code></td>
+            <td><span class="badge badge-next">Upcoming (Not Live Yet)</span> Build-path scrubbing, strict CSP (<code>wasm-unsafe-eval</code>, zero third-party scripts), published SHA-256 asset checksums, and clear user warnings (keys stay in-browser, remote node sees IP/relayed tx, CLI wallet recommended for large balances).</td>
           </tr>
           <tr>
             <th scope="row">Static Web Portal (<code>ombre.cash</code>)</th>
@@ -169,6 +181,13 @@
         </tbody>
       </table>
     </div>
+
+    <h2 id="whats-next">What&rsquo;s Next (Ordered Milestones)</h2>
+    <ol>
+      <li><strong>Core Commit <code>3.16</code> (Next):</strong> Backport three upstream <code>wallet2</code> hardening fixes from <code>monero-ts</code>&rsquo;s core (wallet-cache allocation guard, outgoing total / pending-tx recovery, and daemon checkpoint verification) and rebuild <code>web-wallet</code>&rsquo;s WebAssembly against it.</li>
+      <li><strong>Phase 4.6 &mdash; Browser Wallet Front End (<code>wallet.ombre.cash</code>, Upcoming / Not Live Yet):</strong> Static client-side UI built on <code>web-wallet</code>, featuring build-path scrubbing, strict CSP (<code>wasm-unsafe-eval</code>, zero third-party scripts), published SHA-256 asset checksums, and clear user warnings (keys stay in-browser, remote node sees IP/relayed tx, CLI wallet recommended for large balances).</li>
+      <li><strong>Phase 5 &mdash; Public Testnet &amp; Legacy Claims Audit Window:</strong> Open public testnet operation, offline Docker reserve-proof submissions from eligible pre-2026 Telegram members, and public auditing of the frozen claims manifest ahead of Stagenet rehearsal and Mainnet launch.</li>
+    </ol>
 
     <h2 id="downloads">Downloads &amp; Checksum Verification</h2>
     <div class="callout">
@@ -189,6 +208,7 @@ sha256sum -c --ignore-missing SHA256SUMS</code></pre>
           <li><strong>Block Explorer &mdash; <code>ombblocks</code> (SourceForge):</strong> <a href="https://sourceforge.net/p/ombre/explorer/">sourceforge.net/p/ombre/explorer</a></li>
           <li><strong>CPU Miner &mdash; <code>ombre-xmrig</code> (SourceForge):</strong> <a href="https://sourceforge.net/p/ombre/xmrig/">sourceforge.net/p/ombre/xmrig</a></li>
           <li><strong>Decentralized Pool &mdash; <code>ombre-p2pool</code> (SourceForge):</strong> <a href="https://sourceforge.net/p/ombre/p2pool/">sourceforge.net/p/ombre/p2pool</a></li>
+          <li><strong>WASM Wallet Library &mdash; <code>web-wallet</code> (SourceForge):</strong> <a href="https://sourceforge.net/p/ombre/web-wallet/">sourceforge.net/p/ombre/web-wallet</a></li>
           <li><strong>Legacy 1.x Releases (Old GitHub):</strong> <a href="https://github.com/ombre-project/ombre/releases">github.com/ombre-project/ombre/releases</a></li>
           <li><strong>Static Website Only (GitHub Pages):</strong> <a href="https://github.com/ombrecoin/ombrecoin.github.io">github.com/ombrecoin/ombrecoin.github.io</a></li>
         </ul>
