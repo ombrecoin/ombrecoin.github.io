@@ -71,7 +71,10 @@ Anyone can participate in mining Ombre at any time across decades and centuries.
 * **Block Explorer — `ombblocks` (SourceForge, Phase 4.1–4.2 Complete):** [https://sourceforge.net/p/ombre/explorer/](https://sourceforge.net/p/ombre/explorer/) (`git clone https://git.code.sf.net/p/ombre/explorer explorer`)
 * **CPU Miner — `ombre-xmrig` (SourceForge, Phase 4.3 Complete, 0% Donation):** [https://sourceforge.net/p/ombre/xmrig/](https://sourceforge.net/p/ombre/xmrig/) (`git clone https://git.code.sf.net/p/ombre/xmrig ombre-xmrig`)
 * **Decentralized Pool — `ombre-p2pool` (SourceForge, Phase 4.4 Complete, 0% Fee):** [https://sourceforge.net/p/ombre/p2pool/](https://sourceforge.net/p/ombre/p2pool/) (`git clone https://git.code.sf.net/p/ombre/p2pool ombre-p2pool` — clone without `--recursive`)
-* **WebAssembly Wallet Library — `web-wallet` (SourceForge, Phase 4.5 Complete, Library Only):** [https://sourceforge.net/p/ombre/web-wallet/](https://sourceforge.net/p/ombre/web-wallet/) (`git clone https://git.code.sf.net/p/ombre/web-wallet web-wallet` — `0.11.23-ombre.1`, 43/43 checks; browser UI at `wallet.ombre.cash` upcoming in Phase 4.6)
+* **Web Wallet — `web-wallet` (SourceForge, Commit 4.8 Verified — In Development / Unaudited):** [https://sourceforge.net/p/ombre/web-wallet/](https://sourceforge.net/p/ombre/web-wallet/) (`git clone https://git.code.sf.net/p/ombre/web-wallet web-wallet` — non-custodial browser WASM wallet, no COOP/COEP, watch-only, proofs, encrypted backups)
+* **Ombre Exchange — `exchange` (SourceForge, Commit 1 Verified — Cannot Swap Yet / Unaudited):** [https://sourceforge.net/p/ombre/exchange/](https://sourceforge.net/p/ombre/exchange/) (`git clone https://git.code.sf.net/p/ombre/exchange exchange` — local P2P atomic swaps, 3-Clause BSD, Rust `crates/swap-keys` + Arbitrum One v1 protocol spec)
+* **Android Wallet — `android-wallet` (SourceForge, Commit 1 Underway — Unaudited):** [https://sourceforge.net/p/ombre/android-wallet/](https://sourceforge.net/p/ombre/android-wallet/) (`git clone https://git.code.sf.net/p/ombre/android-wallet android-wallet` — native Kotlin/Compose M3 wallet, zero Google Play Services, F-Droid reproducible APK target)
+* **Desktop Wallet — `desktop-wallet` (In Development / Unaudited):** Tracked alongside Web Wallet and Android Wallet under [https://sourceforge.net/p/ombre/](https://sourceforge.net/p/ombre/)
 * **Ombre SourceForge Project Hub:** [https://sourceforge.net/p/ombre/](https://sourceforge.net/p/ombre/)
 * **Legacy Ombre 1.x GitHub Releases (offline 1.5 reserve signing):** [https://github.com/ombre-project/ombre/releases](https://github.com/ombre-project/ombre/releases)
 * **Official Website Repository (this repo, GitHub Pages only):** [https://github.com/ombrecoin/ombrecoin.github.io](https://github.com/ombrecoin/ombrecoin.github.io)
@@ -89,14 +92,14 @@ Written in **pure HTML, one CSS file, and one vanilla JavaScript file** with zer
 .
 ├── index.html                 # Overview (est. 2018), community & history, v2.0.0 specs, emission preview & links
 ├── why-monero.html            # Base-tech selection (PQ, Bitcoin forks, Zcash, PoS, privacy & Monero v0.18.5.5)
-├── devlog.html                # Development Journey (Phases 1–4.5 engineering log, Core 3.15 & community resilience)
+├── devlog.html                # Development Journey (through Dec 24, 2026: Core 3.17, Web Wallet 4.8, Exchange & Android Wallet)
 ├── migration.html             # Full migration guide: eligibility, Docker install, offline signing, Telegram DM, Block 1 & claiming
 ├── docs.html                  # Specs, centuries emission + Sheets formula, static build, atomic swaps, AI verify
-├── tools.html                 # Other Tools hub: ecosystem overview, port map, web-wallet WASM library (4.5) & upcoming 4.6 UI
+├── tools.html                 # Other Tools hub: Web/Desktop/Android wallets, Ombre Exchange, Explorer, Miner & P2Pool
 ├── explorer.html              # Onion Block Explorer (ombblocks) build, CLI options, reverse proxy & Tor guide
 ├── miner.html                 # Dedicated CPU Miner (ombre-xmrig 6.27.0-ombre.1, 0% donation) build & tuning guide
 ├── p2pool.html                # Decentralized Pool (ombre-p2pool v4.18.1-ombre.1) build, sidechains & stack guide
-├── roadmap.html               # Phases 1–6 plan, Phase 4 breakdown (4.1–4.5 complete), Core 3.16 & 4.6 next, SourceForge repos
+├── roadmap.html               # Phases 1–6 plan, Dec 24, 2026 tracks (Core 3.17, Web 4.8, Exchange, Android, Desktop) & repos
 ├── style.css                  # Full-width layout, light/dark mode, zero-JS Other Tools dropdown, charts & code blocks
 ├── app.js                     # Theme toggle, mobile nav, dropdown outside-click/Esc close, code line numbers & copy
 ├── favicon.ico                # Multi-size Ombre favicon (16/32/48px)

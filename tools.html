@@ -68,26 +68,76 @@
   </header>
 
   <main id="main-content" class="container">
-    <h1>Other Tools &amp; Companion Ecosystem</h1>
+    <h1>Other Tools, Wallets &amp; P2P Exchange</h1>
     <p class="lead">
-      Ombre &ldquo;Phoenix&rdquo; <code>v2.0.0</code> ships with standalone, open-source companion tools hosted on SourceForge so anyone can run a block explorer, CPU miner, or decentralized mining pool with <strong>zero developer fees</strong> and zero reliance on centralized services.
+      Ombre &ldquo;Phoenix&rdquo; <code>v2.0.0</code> ships with standalone, open-source companion repositories hosted on SourceForge&mdash;non-custodial wallets, local peer-to-peer atomic swap software, a zero-JS block explorer, and 0%-fee mining tools. <strong>All components remain pre-mainnet, in development, and unaudited; Ombre Exchange cannot execute live swaps yet.</strong>
     </p>
 
     <div class="toc-bar">
       <strong>Jump to:</strong>
       <a href="#catalog">1. Ecosystem Tool Catalog</a>
-      <a href="#stack">2. How the Tools Work Together &amp; Port Map</a>
-      <a href="#browser-wallet">3. WASM Wallet Library (4.5) &amp; Upcoming UI (4.6)</a>
-      <a href="#core-scripts">4. Built-In Core Audit &amp; Migration Utilities</a>
+      <a href="#stack">2. Port Map &amp; Local Stack</a>
+      <a href="#browser-wallet">3. Web Wallet (4.8)</a>
+      <a href="#exchange">4. Ombre Exchange (P2P Swaps)</a>
+      <a href="#android-wallet">5. Android Wallet</a>
+      <a href="#core-scripts">6. Core Scripts</a>
     </div>
 
-    <h2 id="catalog">1. Companion Ecosystem Tool Catalog</h2>
+    <h2 id="catalog">1. Companion Ecosystem Tool Catalog (As of December 24, 2026)</h2>
     <div class="grid">
+      <article class="card">
+        <p><span class="badge badge-active">Commit 4.8 &bull; In Dev / Unaudited</span></p>
+        <h3>Web Wallet (<code>web-wallet</code>)</h3>
+        <p>
+          Non-custodial browser WebAssembly wallet (commit <code>b194e93a51</code>) running in a Web Worker with <strong>no COOP/COEP or <code>SharedArrayBuffer</code> required</strong>. Custom nodes, multiple accounts, tx notes, QR display &amp; camera reader, encrypted backups (<code>unpack_backup.py</code>), mnemonic/key restore, watch-only wallets, and payment/spend/reserve proofs.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#browser-wallet">Web Wallet Details</a>
+          <a class="btn" href="https://sourceforge.net/p/ombre/web-wallet/">SourceForge Repo</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <p><span class="badge badge-next">In Development / Unaudited</span></p>
+        <h3>Desktop Wallet (<code>desktop-wallet</code>)</h3>
+        <p>
+          Non-custodial desktop wallet planned alongside the Web Wallet and native Android Wallet for local full-node and remote-node usage.
+        </p>
+        <div class="btn-row">
+          <a class="btn" href="roadmap.html#phase-4-breakdown">Roadmap Status</a>
+          <a class="btn" href="https://sourceforge.net/p/ombre/">SourceForge Hub</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <p><span class="badge badge-active">Commit 1 Underway &bull; Unaudited</span></p>
+        <h3>Android Wallet (<code>android-wallet</code>)</h3>
+        <p>
+          Native non-custodial Android wallet (<code>cash.ombre.wallet</code>, 3-Clause BSD) in Kotlin + Jetpack Compose (Material 3) for Android 9+ (API 28+) with a thin C++ JNI bridge over <code>wallet2_api</code>. Zero Google Play Services, Keystore/StrongBox, <code>FLAG_SECURE</code>, reproducible F-Droid / SourceForge / Obtainium APKs.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#android-wallet">Android Wallet Details</a>
+          <a class="btn" href="https://sourceforge.net/p/ombre/android-wallet/">SourceForge Repo</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <p><span class="badge badge-active">Commit 1 Done &bull; Cannot Swap Yet</span></p>
+        <h3>Ombre Exchange (<code>exchange</code>)</h3>
+        <p>
+          Local P2P atomic swap software (3-Clause BSD; commit <code>1743a51d</code>)&mdash;no website, no accounts, no middleman. Swaps OMB &harr; ETH/USDC/USDT(USDT0)/DAI/USDS on Arbitrum One via per-swap isolated escrow contracts and direct on-chain Ed25519 verification. <strong>Unaudited &mdash; cannot execute live swaps yet.</strong>
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#exchange">Exchange Protocol &amp; Risks</a>
+          <a class="btn" href="https://sourceforge.net/p/ombre/exchange/">SourceForge Repo</a>
+        </div>
+      </article>
+
       <article class="card">
         <p><span class="badge badge-done">Complete &bull; 4.1&ndash;4.2</span></p>
         <h3>Onion Block Explorer (<code>ombblocks</code>)</h3>
         <p>
-          Privacy-first, JavaScript-free blockchain explorer built directly against Ombre core. Features exact 9-decimal <code>OMB</code> integer formatting, Style 2 address search, Block 1 claims view-key exemption, and safe <code>127.0.0.1</code> default binding (23/23 automated checks passing).
+          Privacy-first, JavaScript-free blockchain explorer built directly against Ombre core. Exact 9-decimal <code>OMB</code> integer math, Style 2 address search, Block 1 claims view-key exemption, and safe <code>127.0.0.1</code> default bind (23/23 checks passing).
         </p>
         <div class="btn-row">
           <a class="btn btn-primary" href="explorer.html">Explorer Guide &amp; Help</a>
@@ -99,7 +149,7 @@
         <p><span class="badge badge-done">Complete &bull; 4.3</span></p>
         <h3>CPU Miner (<code>ombre-xmrig</code>)</h3>
         <p>
-          Lean, CPU-only fork of XMRig <code>v6.27.0</code> (<code>6.27.0-ombre.1</code>) mining exclusively <code>rx/ombre</code> (<code>&quot;OmbreRX1&quot;</code> salt) with <strong>0% developer donation</strong> (<code>DonateStrategy</code> completely removed). Supports solo daemon mining, <code>ombre-p2pool</code> Stratum, and 256 MiB light mode (9/9 checks passing).
+          Lean, CPU-only fork of XMRig <code>v6.27.0</code> (<code>6.27.0-ombre.1</code>) mining exclusively <code>rx/ombre</code> (<code>&quot;OmbreRX1&quot;</code> salt) with <strong>0% developer donation</strong> (<code>DonateStrategy</code> removed; 9/9 checks passing).
         </p>
         <div class="btn-row">
           <a class="btn btn-primary" href="miner.html">Miner Guide &amp; Help</a>
@@ -111,23 +161,11 @@
         <p><span class="badge badge-done">Complete &bull; 4.4</span></p>
         <h3>Decentralized Pool (<code>ombre-p2pool</code>)</h3>
         <p>
-          Fork of P2Pool <code>v4.18.1</code> (<code>v4.18.1-ombre.1</code>) delivering 0%-fee, non-custodial PPLNS mining directly from block coinbases. Includes Ombre&rsquo;s <code>&quot;OmbreRX1&quot;</code> salt, isolated sidechain ports (<code>19750</code>/<code>19751</code>/<code>19752</code>), early-chain PPLNS fix, and Tari merge-mining disabled (11/11 checks + 40/40 unit tests passing).
+          Fork of P2Pool <code>v4.18.1</code> (<code>v4.18.1-ombre.1</code>) for 0%-fee, non-custodial PPLNS mining with <code>&quot;OmbreRX1&quot;</code>, isolated ports (<code>19750</code>/<code>19751</code>/<code>19752</code>), height-2112 PPLNS fix, and Tari merge-mining disabled (11/11 checks + 40/40 unit tests passing).
         </p>
         <div class="btn-row">
           <a class="btn btn-primary" href="p2pool.html">P2Pool Guide &amp; Help</a>
           <a class="btn" href="https://sourceforge.net/p/ombre/p2pool/">SourceForge Repo</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <p><span class="badge badge-done">Library Complete &bull; 4.5</span></p>
-        <h3>WASM Wallet Library (<code>web-wallet</code>)</h3>
-        <p>
-          Client-side WebAssembly wallet library (<code>0.11.23-ombre.1</code>, commit <code>69ca109f</code>) forked from <code>woodser/monero-ts</code> <code>v0.11.23</code> and compiled from Ombre core (<code>3.15</code>+) with Emscripten <code>3.1.66</code>. Single-threaded Web Worker (no COOP/COEP), exact <code>&gt;2<sup>53</sup></code> atomic JSON parsing, zero prod npm vulns; <strong>43/43 checks passing</strong>. <em>Library only &mdash; the <code>wallet.ombre.cash</code> UI comes in Phase 4.6.</em>
-        </p>
-        <div class="btn-row">
-          <a class="btn btn-primary" href="#browser-wallet">Library &amp; 4.6 UI Details</a>
-          <a class="btn" href="https://sourceforge.net/p/ombre/web-wallet/">SourceForge Repo</a>
         </div>
       </article>
     </div>
@@ -138,13 +176,45 @@
           <tr>
             <th scope="col">Tool</th>
             <th scope="col">Version / Milestone</th>
-            <th scope="col">Upstream Base</th>
+            <th scope="col">Stack / Upstream Base</th>
             <th scope="col">License</th>
-            <th scope="col">Test Gate</th>
+            <th scope="col">Verification / Status</th>
             <th scope="col">Documentation</th>
           </tr>
         </thead>
         <tbody>
+          <tr>
+            <th scope="row"><code>web-wallet</code></th>
+            <td>Commit <code>4.8</code> (<code>b194e93a51</code>)</td>
+            <td>Browser WASM in Web Worker (no COOP/COEP)</td>
+            <td>MIT / BSD</td>
+            <td>Chromium + Node.js + <code>ombre-wallet-rpc</code> (In dev / unaudited)</td>
+            <td><a href="#browser-wallet">Details below</a></td>
+          </tr>
+          <tr>
+            <th scope="row"><code>desktop-wallet</code></th>
+            <td>In Development</td>
+            <td>Non-custodial desktop wallet</td>
+            <td>BSD-3-Clause</td>
+            <td>In development / unaudited</td>
+            <td><a href="roadmap.html#phase-4-breakdown">Roadmap</a></td>
+          </tr>
+          <tr>
+            <th scope="row"><code>android-wallet</code></th>
+            <td>Commit <code>1</code> underway</td>
+            <td>Kotlin + Compose M3 + C++ JNI (<code>wallet2_api</code>)</td>
+            <td>BSD-3-Clause</td>
+            <td>Early dev / unaudited (F-Droid target)</td>
+            <td><a href="#android-wallet">Details below</a></td>
+          </tr>
+          <tr>
+            <th scope="row"><code>exchange</code></th>
+            <td>Commit <code>1</code> (<code>1743a51d</code>)</td>
+            <td>Rust <code>crates/swap-keys</code> + Arbitrum One escrow</td>
+            <td>BSD-3-Clause</td>
+            <td>32 Rust + 271 Python checks (Cannot swap yet / unaudited)</td>
+            <td><a href="#exchange">Details below</a></td>
+          </tr>
           <tr>
             <th scope="row"><code>ombblocks</code></th>
             <td>Commits <code>4.1</code> + <code>4.2</code></td>
@@ -169,29 +239,13 @@
             <td>11 / 11 checks + 40 unit tests</td>
             <td><a href="p2pool.html">p2pool.html</a></td>
           </tr>
-          <tr>
-            <th scope="row"><code>web-wallet</code> (WASM Library)</th>
-            <td><code>0.11.23-ombre.1</code> (<code>4.5</code> &bull; <code>69ca109f</code>)</td>
-            <td><code>woodser/monero-ts</code> <code>v0.11.23</code> (<code>emsdk 3.1.66</code>)</td>
-            <td>MIT / BSD</td>
-            <td>43 / 43 checks (Node.js + Chromium)</td>
-            <td><a href="#browser-wallet">Details below</a></td>
-          </tr>
-          <tr>
-            <th scope="row">Browser Wallet UI (<code>wallet.ombre.cash</code>)</th>
-            <td>Commit <code>4.6</code> (Upcoming)</td>
-            <td>Static client-side UI on <code>web-wallet</code></td>
-            <td>Open Source</td>
-            <td>Upcoming (not live yet)</td>
-            <td><a href="#browser-wallet">UI plan below</a></td>
-          </tr>
         </tbody>
       </table>
     </div>
 
     <h2 id="stack">2. How the Tools Fit Together &amp; Complete Port Map</h2>
     <p>
-      All Phase 4 tools are designed to run together on a single workstation or VPS without colliding with Monero services or exposing sensitive local ports to the public internet:
+      All Ombre tools are designed to run locally on a single workstation or VPS without colliding with Monero services or exposing sensitive local ports to the public internet:
     </p>
     <pre data-lang="text"><code>[ombred Full Node]
    ├── P2P:     19743 (mainnet) / 29743 (testnet) / 39743 (stagenet)
@@ -210,21 +264,40 @@
       <p><strong>Security Best Practice:</strong> Keep <code>ombred</code> unrestricted RPC (<code>19744</code>), <code>ombred</code> ZMQ Pub (<code>19746</code>), and <code>ombblocks</code> (<code>8081</code>) bound to <code>127.0.0.1</code>. Expose only public P2P ports (<code>19743</code> for <code>ombred</code>, <code>19750</code>/<code>19751</code>/<code>19752</code> for <code>ombre-p2pool</code>) and place public explorer web endpoints behind TLS or a Tor onion service.</p>
     </div>
 
-    <h2 id="browser-wallet">3. WebAssembly Wallet Library (<code>web-wallet</code>, 4.5 Complete) &amp; Upcoming Browser UI (4.6)</h2>
+    <h2 id="browser-wallet">3. Ombre Web Wallet (<code>web-wallet</code> &mdash; Commit <code>4.8</code>)</h2>
     <p>
-      <span class="badge badge-done">Phase 4.5 Complete (Library Only)</span> &mdash; <code>web-wallet</code> (<code>0.11.23-ombre.1</code>, branch <code>main</code>, commit <code>69ca109f</code>) is published at <a href="https://sourceforge.net/p/ombre/web-wallet/">sourceforge.net/p/ombre/web-wallet</a> (<code>git clone https://git.code.sf.net/p/ombre/web-wallet web-wallet</code>). Forked from <code>woodser/monero-ts</code> <code>v0.11.23</code>, its WebAssembly wallet compiles directly from Ombre&rsquo;s own core source (<code>OMBRE_DIR</code>, commit <code>3.15</code>+) using Emscripten <code>3.1.66</code>:
+      <span class="badge badge-active">Commit 4.8 Verified &bull; In Development / Unaudited</span> &mdash; Repository: <a href="https://sourceforge.net/p/ombre/web-wallet/">sourceforge.net/p/ombre/web-wallet</a> (commit <code>b194e93a51</code>).
     </p>
     <ul>
-      <li><strong>Native Ombre consensus &amp; clean repo:</strong> Follows Ombre&rsquo;s addresses, Hard Fork v16 rules, fees, and <code>1 OMB = 10<sup>9</sup></code> atomic units natively. Vendors <code>monero-cpp</code> directly (zero Git submodules), builds <code>dist/</code> from source rather than committing artifacts to Git, and passes <code>npm audit --omit=dev</code> with zero vulnerabilities.</li>
-      <li><strong>Exact Block 1 precision above <code>2<sup>53</sup></code>:</strong> Fixes upstream daemon-client JSON parsing so amounts above <code>2<sup>53</sup></code> atomic units (<code>9,007,199.254740991 OMB</code>) stay exact to the atomic unit; <code>BigInt</code> formatting is recommended for all display amounts.</li>
-      <li><strong>Single-threaded Web Worker (no COOP/COEP needed):</strong> Runs single-threaded WebAssembly inside a browser Web Worker without cross-origin isolation headers, allowing clean connections to standard CORS-enabled HTTPS <code>ombred</code> nodes.</li>
-      <li><strong>43/43 passing checks:</strong> Verified end to end in both Node.js and headless Chromium across mainnet, testnet, and stagenet (Block 1 claim detection, RingCT type 6 / Bulletproofs+ transactions with view tags and rings of 16, subaddresses, integrated addresses, save/reopen, and CORS against restricted <code>ombred</code> RPC).</li>
+      <li><strong>Zero cross-origin isolation headaches:</strong> Non-custodial browser WebAssembly wallet running inside a Web Worker with <strong>no COOP/COEP headers or <code>SharedArrayBuffer</code> required</strong>, making it simple to self-host as static files.</li>
+      <li><strong>Full wallet capabilities:</strong> Custom/own node support, multiple accounts, transaction notes, QR code display and camera QR reader, restore from mnemonic or raw keys, <strong>watch-only wallets</strong> (address + view key), and <strong>payment, spend, and reserve proofs</strong>.</li>
+      <li><strong>Verifiable encrypted backups:</strong> Creates encrypted wallet backups paired with a standalone offline verification tool (<code>unpack_backup.py</code>).</li>
+      <li><strong>End-to-end automated testing:</strong> Verified across Chromium, Node.js, and <code>ombre-wallet-rpc</code>. Remains pre-mainnet and unaudited; use CLI wallets for high-value balances once mainnet launches.</li>
     </ul>
-    <div class="callout callout-warn">
-      <p><strong>Not Live Yet &mdash; Browser Wallet Front End Coming in Phase 4.6 (<code>wallet.ombre.cash</code>):</strong> Commit <code>4.5</code> is the <strong>wallet library only</strong>. After <strong>Core Commit <code>3.16</code></strong> backports three upstream <code>wallet2</code> hardening fixes (wallet-cache allocation guard, outgoing total / pending-tx recovery, and daemon checkpoint verification) and rebuilds <code>web-wallet</code>&rsquo;s WASM against it, <strong>Phase 4.6</strong> will deliver the static client-side browser UI at <code>wallet.ombre.cash</code> with build-path scrubbing, strict CSP (<code>wasm-unsafe-eval</code>, zero third-party scripts), published SHA-256 asset checksums, and clear user warnings (keys stay in-browser, remote node sees IP/relayed tx, CLI wallet recommended for large balances).</p>
-    </div>
 
-    <h2 id="core-scripts">4. Core Repository Utilities (Included in <code>/p/ombre/code</code>)</h2>
+    <h2 id="exchange">4. Ombre Exchange (<code>exchange</code> &mdash; Local P2P Atomic Swaps)</h2>
+    <div class="callout callout-warn">
+      <p><strong>In Development &mdash; Cannot Swap Anything Yet &bull; Unaudited:</strong> Repository: <a href="https://sourceforge.net/p/ombre/exchange/">sourceforge.net/p/ombre/exchange</a> (3-Clause BSD, Commit 1 <code>1743a51d</code>). Non-custodial peer-to-peer atomic swap software that runs locally on your own computer&mdash;no trading website, no accounts, no sign-up, and no middleman.</p>
+    </div>
+    <ul>
+      <li><strong>Commit 1 verified foundation:</strong> Complete v1 protocol specification (<code>docs/protocol.md</code>) and memory-safe Rust key, proof, and Ombre address library (<code>crates/swap-keys</code>, <code>unsafe_code = &quot;forbid&quot;</code>, <code>curve25519-dalek 5.1.0</code> serial backend), verified offline by <strong>32 Rust tests</strong> and <strong>271 Python checks</strong> (independent plain-Python reference + live signature checks against <code>ombre-wallet-rpc</code> on mainnet, testnet, and stagenet).</li>
+      <li><strong>v1 Arbitrum One design (chain ID <code>42161</code>):</strong> Swaps <strong>OMB</strong> directly for <strong>ETH, USDC, USDT (USDT0), DAI, or USDS</strong> using per-swap isolated escrow contracts with <strong>direct on-chain Ed25519 verification</strong> (no complex cross-curve proofs; only short Schnorr key-ownership proofs), <strong>20 Ombre confirmations</strong>, <strong>30-hour <code>T1</code></strong>, and <strong>56-hour <code>T2</code></strong> timelocks.</li>
+      <li><strong>Roadmap:</strong> Commit 2 (ownerless Solidity escrow factory + on-chain Ed25519 verifier) &rarr; full swap engine &rarr; Arbitrum Sepolia &harr; Ombre testnet rehearsals &rarr; Arbitrum One v1 &rarr; <strong>Ethereum mainnet</strong> (larger swaps, shorter timelocks, no L2 Security Council risk) &rarr; <strong>Base</strong>.</li>
+      <li><strong>Key caveats:</strong> Users must stay online before timelock deadlines to claim or refund; stablecoin issuers (USDC/USDT; upgradeable USDS) and Arbitrum&rsquo;s Security Council hold freeze/upgrade powers; Arbitrum swap data is public. See <a href="docs.html#ombre-exchange">Docs: Ombre Exchange Risk Model</a>.</li>
+    </ul>
+
+    <h2 id="android-wallet">5. Ombre Android Wallet (<code>android-wallet</code> &mdash; <code>cash.ombre.wallet</code>)</h2>
+    <p>
+      <span class="badge badge-active">Early Development (Commit 1 Underway) &bull; Unaudited</span> &mdash; Repository: <a href="https://sourceforge.net/p/ombre/android-wallet/">sourceforge.net/p/ombre/android-wallet</a> (3-Clause BSD).
+    </p>
+    <ul>
+      <li><strong>Native architecture:</strong> Built in <strong>Kotlin + Jetpack Compose (Material 3)</strong> targeting Android 9+ (API 28+) with a thin C++ <strong>JNI bridge</strong> over Ombre&rsquo;s <code>wallet2_api</code>. Commit 1 begins with the pure-Kotlin protocol core (networks, addresses, keys, 25-word seeds, exact OMB amounts, <code>ombre:</code> URIs, node checks) cross-checked against an independent Python reference and <code>ombre-wallet-rpc</code>.</li>
+      <li><strong>Strict privacy &amp; de-Googled compatibility:</strong> <strong>Zero Google Play Services</strong>, zero Firebase, zero proprietary blobs or telemetry&mdash;works cleanly on GrapheneOS and LineageOS.</li>
+      <li><strong>Device security:</strong> Android Keystore encryption (StrongBox when available) and <code>FLAG_SECURE</code> on sensitive screens.</li>
+      <li><strong>Reproducible distribution &amp; milestones:</strong> Pure-Kotlin core &rarr; Compose shell &amp; Keystore &rarr; JNI bridge &rarr; arm64 NDK reproducible build scripts (16 KB ELF page alignment) &rarr; full wallet features, QR, proofs, Tor/Orbot support, and <strong>reproducible signed APKs</strong> distributed via SourceForge, <strong>F-Droid</strong>, and Obtainium first (Google Play optional later).</li>
+    </ul>
+
+    <h2 id="core-scripts">6. Core Repository Utilities (Included in <code>/p/ombre/code</code>)</h2>
     <p>
       In addition to the standalone repositories above, Ombre&rsquo;s main codebase ships several offline command-line utilities:
     </p>
