@@ -112,7 +112,7 @@
       </article>
       <article class="card">
         <h3>Wallets Under 70,000 OMB</h3>
-        <p>Eligible holders with combined legacy balances <strong>strictly less than <code>70,000 OMB</code></strong> prove ownership completely <strong>offline</strong> by generating a signed reserve proof against the <a href="#snapshot">October 2026 snapshot</a> using the legacy Ombre 1.5 Docker bundle (built from the <a href="https://github.com/ombre-project/ombre/releases">old GitHub releases</a>), then sending the public proof to the lead developer via Telegram DM.</p>
+        <p>Eligible holders with combined legacy balances <strong>strictly less than <code>70,000 OMB</code></strong> prove ownership completely <strong>offline</strong> by generating a signed reserve proof against the <a href="#snapshot">October 2026 snapshot</a> using the legacy Ombre 1.5 Docker bundle from the archived <a href="https://github.com/ombre-project/ombre-legacy"><code>ombre-project/ombre-legacy</code></a> repository (<a href="https://github.com/ombre-project/ombre-legacy/releases">legacy releases</a>), then sending the public proof to the lead developer via Telegram DM.</p>
       </article>
       <article class="card">
         <h3>Wallets With 70,000 OMB or More</h3>
@@ -230,8 +230,8 @@
             <td><a href="https://drive.google.com/file/d/1dO63XA7eKfqqMa4WcBjqrMmNrF7oXf5o/view?usp=sharing">Download from Google Drive</a></td>
           </tr>
           <tr>
-            <th scope="row">Legacy 1.5 Software (for Docker)</th>
-            <td><a href="https://github.com/ombre-project/ombre/releases">github.com/ombre-project/ombre/releases</a></td>
+            <th scope="row">Legacy 1.5.x &amp; Docker Bundle (Archived)</th>
+            <td><a href="https://github.com/ombre-project/ombre-legacy">github.com/ombre-project/ombre-legacy</a> (<a href="https://github.com/ombre-project/ombre-legacy/releases">Releases</a>; read-only archive &mdash; <code>ombre-project/ombre</code> now hosts Phoenix v2.0.0 core; an additional <code>legacy-1.5.x/</code> mirror on SourceForge Files is also planned)</td>
           </tr>
         </tbody>
       </table>
@@ -533,7 +533,7 @@ ReserveProofV...&lt;COMPLETE_UNMODIFIED_SIGNATURE_STRING&gt;</code></pre>
 
     <h3>9.2 Step-by-Step: Restoring, Unlocking, and Sweeping on Ombre v2.0.0</h3>
     <ol>
-      <li><strong>Install verified Ombre <code>v2.0.0</code> binaries:</strong> Download the official release for your OS (from SourceForge once Phase 6 launches) and verify <code>SHA256SUMS</code> and its GPG signature, or build from source via the <a href="docs.html#static-linux-build">Static Linux Build Guide</a>. Sync a fresh <code>ombred</code> node in a separate directory from any legacy 1.x files.</li>
+      <li><strong>Install verified Ombre <code>v2.0.0</code> binaries:</strong> Download the official release for your OS (current pre-release <code>2.0.0-p1</code> binaries are available cleanly on <a href="https://sourceforge.net/projects/ombre/files/2.0.0-p1/">SourceForge Files</a> for testing; final mainnet binaries ship in Phase 6) and verify <code>SHA256SUMS</code> and its GPG signature, or build from source via the <a href="docs.html#static-linux-build">Static Linux Build Guide</a>. Sync a fresh <code>ombred</code> node in a separate directory from any legacy 1.x files.</li>
       <li><strong>Restore your claim wallet according to your legacy seed type (always set restore height = <code>0</code> so Block 1 is scanned):</strong>
         <p class="muted">Run <code>utils/ombre/legacy.py seed</code> strictly <strong>offline</strong> and keep its terminal output completely private.</p>
         <div class="table-wrap">
@@ -600,7 +600,7 @@ sweep_all &lt;YOUR_NEW_2..._ADDRESS&gt;</code></pre>
 
     <h2 id="tools">11. Address Conversion &amp; Deterministic Block 1 Audit (<code>legacy.py</code> &amp; <code>block1.py</code>)</h2>
     <p>
-      Both audit scripts ship in the <a href="https://sourceforge.net/p/ombre/code/">SourceForge repository</a> and use only the Python 3.15+ standard library (zero third-party packages). You can also paste either script into your favorite AI assistant to verify how it derives keys or hashes the manifest before running it offline:
+      Both audit scripts ship in the Phoenix v2.0.0 core repository on <a href="https://sourceforge.net/p/ombre/code/">SourceForge</a> and <a href="https://github.com/ombre-project/ombre">GitHub (<code>ombre-project/ombre</code>)</a> and use only the Python 3.15+ standard library (zero third-party packages). You can also paste either script into your favorite AI assistant to verify how it derives keys or hashes the manifest before running it offline:
     </p>
     <ul>
       <li><strong><code>utils/ombre/legacy.py</code>:</strong> Supports legacy <code>12</code>, <code>14</code>, <code>24</code>, <code>25</code>, and <code>26</code>-word seeds (<code>kurz</code> and <code>long</code>, all 12 word lists) and legacy main addresses (<code>cash...</code>, <code>Shade...</code>, <code>Shad3...</code>). For legacy <code>kurz</code> addresses, Ombre repeats the single key in both spend and view positions; for <code>long</code> addresses, both keys are preserved.</li>

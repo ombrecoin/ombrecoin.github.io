@@ -69,7 +69,7 @@
 
   <main id="main-content" class="container">
     <section class="hero">
-      <p><span class="badge badge-active">Development Status (Dec 24, 2026): Pre-Mainnet &mdash; Core 3.17, Web Wallet 4.8, Exchange &amp; Android Wallet In Development</span></p>
+      <p><span class="badge badge-active">Development Status (Dec 25, 2026): Pre-Mainnet &mdash; Core 3.19 (2.0.0-p1), Desktop v0.1.2, Web 4.9, Android 2 &amp; Exchange 3</span></p>
       <h1>Ombre &ldquo;Phoenix&rdquo; v2.0.0</h1>
       <p class="lead">
         Originally created in <strong>2018</strong> (over eight years of continuous history&mdash;not a brand-new coin), Ombre is a fast, minimalist, privacy-focused Proof-of-Work cryptocurrency rebuilt cleanly on <strong>Monero v0.18.5.5</strong> (forked from <code>v0.18.5.4</code> &ldquo;Fluorine Fermi&rdquo; with all <code>v0.18.5.5</code> updates applied). <strong>Ombre has no development fund anymore (0% dev fee)</strong>, excludes <strong>all legacy 1.x development-fund addresses</strong> from the new blockchain, uses domain-separated <strong>RandomX v1 (<code>&quot;OmbreRX1&quot;</code>)</strong>, supports Monero-compatible decentralized atomic swaps, and protects eligible legacy 1.5 holders through a deterministic, auditable <strong>block 1 claims transaction</strong>.
@@ -86,7 +86,7 @@
     </section>
 
     <div class="callout callout-warn">
-      <p><strong>Pre-Release &amp; Migration Cutoff Notice:</strong> Ombre Phoenix <code>v2.0.0</code> is still in <strong>pre-mainnet development and testing</strong>&mdash;no public mainnet or testnet is live yet (the year-2100 mainnet placeholder remains active). All wallets and Ombre Exchange are <strong>in development and unaudited</strong>, and Ombre Exchange cannot execute live swaps yet. Only users who were members of the <a href="https://t.me/joinchat/GS1FBBHCq6u-LdMIUoCjOw">main Ombre Telegram group</a> (community-owned; not owned by the developer) <strong>before 2026</strong> are eligible for legacy 1.5 migration. <strong>The Telegram member list has already been extracted, so no new user will be considered eligible for migration.</strong></p>
+      <p><strong>Pre-Release &amp; Migration Cutoff Notice:</strong> Ombre Phoenix <code>v2.0.0</code> is still in <strong>pre-mainnet development and testing</strong>&mdash;no public mainnet or testnet is live yet (the year-2100 mainnet placeholder remains active). All software is in active development and has <strong>not yet undergone an external third-party security audit</strong>; <code>desktop-wallet</code>, <code>android-wallet</code>, and <code>exchange</code> are development builds and do not yet hold or move real mainnet funds (and Ombre Exchange cannot execute live swaps yet). Only users who were members of the <a href="https://t.me/joinchat/GS1FBBHCq6u-LdMIUoCjOw">main Ombre Telegram group</a> (community-owned; not owned by the developer) <strong>before 2026</strong> are eligible for legacy 1.5 migration. <strong>The Telegram member list has already been extracted, so no new user will be considered eligible for migration.</strong></p>
     </div>
 
     <h2>Core Principles of Ombre v2.0.0</h2>
@@ -111,61 +111,65 @@
 
     <h2 id="wallets-and-tools">Wallets, P2P Exchange &amp; Ecosystem Tools</h2>
     <p class="muted">
-      All repositories below are open source on SourceForge (pre-mainnet, in development, and unaudited). Mainnet has not launched yet.
+      All active repositories are mirrored on SourceForge and <code>github.com/ombre-project</code> (except <code>exchange</code>, hosted on SourceForge for now). Pre-mainnet, active development, and not yet externally audited.
     </p>
     <div class="grid">
       <article class="card">
-        <p><span class="badge badge-done">Core Commit 3.17</span> <span class="badge badge-next">Pre-Mainnet</span></p>
+        <p><span class="badge badge-done">Commit 3.19 (35b07dc75)</span> <span class="badge badge-next">Pre-Mainnet</span></p>
         <h3>Core Node &amp; CLI (<code>ombre</code>)</h3>
-        <p>Full node (<code>ombred</code>), CLI/RPC wallets, and static multi-platform CI builds (static musl Linux, static Windows, macOS arm64). Verified across <strong>1,302 unit tests</strong>, <strong>26 check scripts</strong>, and <strong>19 functional tests</strong>.</p>
+        <p>Built on Monero <code>v0.18.5.4</code> + <code>v0.18.5.5</code> + 16 upstream/Ombre fixes (clean signal shutdown, URI/proof/key hardening). Pre-release <code>2.0.0-p1</code> binaries published for Linux (<code>x86_64</code>/<code>arm64</code>), Windows (<code>x86_64</code>), and macOS (<code>arm64</code>).</p>
         <div class="btn-row">
-          <a class="btn" href="docs.html">Specs &amp; Build</a>
+          <a class="btn" href="https://sourceforge.net/projects/ombre/files/2.0.0-p1/">2.0.0-p1 Downloads</a>
           <a class="btn" href="https://sourceforge.net/p/ombre/code/">SourceForge</a>
+          <a class="btn" href="https://github.com/ombre-project/ombre">GitHub</a>
         </div>
       </article>
       <article class="card">
-        <p><span class="badge badge-active">Commit 4.8 &bull; In Dev / Unaudited</span></p>
+        <p><span class="badge badge-active">v0.1.2 (ed8093fb3) &bull; Unaudited</span></p>
+        <h3>Desktop Wallet (<code>desktop-wallet</code>)</h3>
+        <p><strong>3-Clause BSD</strong> single-binary Go + local browser UI (<code>--offline</code> foundation), cross-built &amp; CI-tested on Linux (<code>x86_64</code>/<code>arm64</code>), Windows (<code>x86_64</code>, UTF-8 manifest), and macOS (<code>arm64</code>) with isolated process guard. Active dev build; does not move real mainnet funds.</p>
+        <div class="btn-row">
+          <a class="btn" href="tools.html#desktop-wallet">Details</a>
+          <a class="btn" href="https://sourceforge.net/p/ombre/desktop-wallet/">SourceForge</a>
+          <a class="btn" href="https://github.com/ombre-project/desktop-wallet">GitHub</a>
+        </div>
+      </article>
+      <article class="card">
+        <p><span class="badge badge-active">Commit 4.9 (e9c1b8f3) &bull; Unaudited</span></p>
         <h3>Web Wallet (<code>web-wallet</code>)</h3>
-        <p>Non-custodial browser WebAssembly wallet running in a Web Worker with <strong>no COOP/COEP or <code>SharedArrayBuffer</code> required</strong>. Custom nodes, multi-account, tx notes, QR display/camera reader, encrypted backups (<code>unpack_backup.py</code>), watch-only wallets, and payment/spend/reserve proofs.</p>
+        <p>Client-side WebAssembly wallet in a Web Worker (no COOP/COEP required) supporting key restoration, watch-only wallets, offline key-image signing, payment/spend/reserve proofs, and message signing (Commit <code>4.10</code> queued for Core <code>3.19</code>/<code>3.20</code>).</p>
         <div class="btn-row">
           <a class="btn" href="tools.html#browser-wallet">Details</a>
           <a class="btn" href="https://sourceforge.net/p/ombre/web-wallet/">SourceForge</a>
+          <a class="btn" href="https://github.com/ombre-project/web-wallet">GitHub</a>
         </div>
       </article>
       <article class="card">
-        <p><span class="badge badge-next">In Development / Unaudited</span></p>
-        <h3>Desktop Wallet (<code>desktop-wallet</code>)</h3>
-        <p>Non-custodial desktop wallet planned alongside the Web Wallet and native Android Wallet for local full-node and remote-node use.</p>
-        <div class="btn-row">
-          <a class="btn" href="tools.html#catalog">Overview</a>
-          <a class="btn" href="https://sourceforge.net/p/ombre/">SourceForge Hub</a>
-        </div>
-      </article>
-      <article class="card">
-        <p><span class="badge badge-active">Commit 1 Underway &bull; Unaudited</span></p>
+        <p><span class="badge badge-active">Commit 2 (c9c368a) &bull; Unaudited</span></p>
         <h3>Android Wallet (<code>android-wallet</code>)</h3>
-        <p>Native Kotlin + Jetpack Compose (Material 3) wallet (<code>cash.ombre.wallet</code>, Android 9+/API 28+) with a thin C++ JNI bridge over <code>wallet2_api</code>. <strong>Zero Google Play Services</strong>, Keystore/StrongBox, <code>FLAG_SECURE</code>, reproducible F-Droid / SourceForge APKs.</p>
+        <p>Native Kotlin + Jetpack Compose with <strong>zero Google Play Services</strong>, pinned SHA-256 Gradle verification, Keystore/StrongBox vault test, and strict node checks (HTTPS, Android 17 <code>ACCESS_LOCAL_NETWORK</code>, or Tor/Orbot). Wallet JNI bridge next (Commit 3).</p>
         <div class="btn-row">
           <a class="btn" href="tools.html#android-wallet">Details</a>
           <a class="btn" href="https://sourceforge.net/p/ombre/android-wallet/">SourceForge</a>
+          <a class="btn" href="https://github.com/ombre-project/android-wallet">GitHub</a>
         </div>
       </article>
       <article class="card">
-        <p><span class="badge badge-active">Commit 1 Done &bull; Cannot Swap Yet</span></p>
+        <p><span class="badge badge-active">Commit 3 (5e52862d) &bull; Unaudited</span></p>
         <h3>Ombre Exchange (<code>exchange</code>)</h3>
-        <p>Non-custodial P2P atomic swap software running locally on your computer (no website, no accounts, no middleman; 3-Clause BSD). Rust key/proof library + Arbitrum One v1 protocol spec verified by <strong>32 Rust tests</strong> &amp; <strong>271 Python checks</strong>. <strong>Unaudited &mdash; cannot execute live swaps yet.</strong></p>
+        <p>Non-custodial local P2P OMB &harr; Arbitrum One atomic swaps: protocol spec, <code>swap-keys</code>, Solidity escrow contracts, and SQLite-journaled <code>swap-engine</code> (<strong>141 Rust</strong>, <strong>124 contract</strong>, <strong>398 Python</strong> checks &amp; <strong>60,000 simulated worlds</strong>). Real-node integration next; cannot execute live swaps yet.</p>
         <div class="btn-row">
           <a class="btn" href="docs.html#ombre-exchange">Protocol &amp; Risks</a>
           <a class="btn" href="https://sourceforge.net/p/ombre/exchange/">SourceForge</a>
         </div>
       </article>
       <article class="card">
-        <p><span class="badge badge-done">4.1&ndash;4.4 Complete</span></p>
-        <h3>Explorer &amp; Optional Mining Tools</h3>
-        <p>Zero-JS <a href="explorer.html"><strong>Onion Block Explorer (<code>ombblocks</code>)</strong></a>, 0%-donation CPU miner <a href="miner.html"><strong><code>ombre-xmrig</code></strong></a>, and 0%-fee decentralized pool <a href="p2pool.html"><strong><code>ombre-p2pool</code></strong></a>.</p>
+        <p><span class="badge badge-done">Adapted &amp; Mirrored</span></p>
+        <h3>Explorer, XMRig &amp; P2Pool</h3>
+        <p>Zero-JS <a href="explorer.html"><strong>Explorer</strong></a> (<code>f800da45</code>), 0%-donation <a href="miner.html"><strong>XMRig</strong></a> (<code>2c97d81f</code>, repo <code>xmrig</code>), and 0%-fee <a href="p2pool.html"><strong>P2Pool</strong></a> (<code>c5e74806</code>, repo <code>p2pool</code>), dual-hosted on SourceForge and GitHub.</p>
         <div class="btn-row">
           <a class="btn" href="tools.html">All Tools Hub</a>
-          <a class="btn" href="https://sourceforge.net/p/ombre/explorer/">Explorer Repo</a>
+          <a class="btn" href="https://github.com/ombre-project">GitHub Org</a>
         </div>
       </article>
     </div>
@@ -214,7 +218,7 @@
           </tr>
           <tr>
             <th scope="row">Core Baseline</th>
-            <td>Monero <code>v0.18.5.4+</code> (<code>v0.18.5.5</code> fixes integrated) through <strong>Commit <code>3.17</code></strong> (<code>8dd6977b5</code>, 1,302 unit / 26 check / 19 functional tests passing), <a href="migration.html#launch-secret">Block 1 launch secret</a> (<code>3.15</code>), and multi-platform static CI builds (Linux musl, Windows, macOS arm64)</td>
+            <td>Monero <code>v0.18.5.4</code> + <code>v0.18.5.5</code> + 16 additional fixes through <strong>Commit <code>3.19</code></strong> (<code>35b07dc75</code>), <a href="migration.html#launch-secret">Block 1 launch secret</a> (<code>3.15</code>), and clean <a href="https://sourceforge.net/projects/ombre/files/2.0.0-p1/"><code>2.0.0-p1</code> pre-release binaries</a> (Linux <code>x86_64</code>/<code>arm64</code>, Windows <code>x86_64</code>, macOS <code>arm64</code>)</td>
           </tr>
           <tr>
             <th scope="row">Ticker &amp; Precision</th>
@@ -242,7 +246,7 @@
           </tr>
           <tr>
             <th scope="row">Phase 4 Companion Stack</th>
-            <td><a href="explorer.html"><code>ombblocks</code></a>, <a href="miner.html"><code>ombre-xmrig</code></a> (0% donation), <a href="p2pool.html"><code>ombre-p2pool</code></a> (0% fee), <a href="tools.html#browser-wallet"><code>web-wallet</code></a> (Commit <code>4.8</code>), <a href="tools.html#exchange"><code>exchange</code></a> (Commit 1, cannot swap yet), <a href="tools.html#android-wallet"><code>android-wallet</code></a> (Commit 1 underway), and <code>desktop-wallet</code> &mdash; all pre-mainnet &amp; unaudited</td>
+            <td><a href="tools.html#desktop-wallet"><code>desktop-wallet</code></a> (<code>v0.1.2</code>, 3-Clause BSD), <a href="tools.html#browser-wallet"><code>web-wallet</code></a> (<code>4.9</code>), <a href="tools.html#android-wallet"><code>android-wallet</code></a> (Commit 2), <a href="tools.html#exchange"><code>exchange</code></a> (Commit 3, cannot swap yet), <a href="explorer.html"><code>explorer</code></a> (<code>f800da45</code>), <a href="miner.html"><code>xmrig</code></a> (<code>2c97d81f</code>), and <a href="p2pool.html"><code>p2pool</code></a> (<code>c5e74806</code>) &mdash; all pre-mainnet &amp; unaudited</td>
           </tr>
           <tr>
             <th scope="row">Legacy Snapshot (Mid-Oct 2026)</th>
@@ -264,17 +268,17 @@
         </ul>
       </article>
       <article class="card">
-        <h3>Official Repositories</h3>
+        <h3>Official Repositories (SourceForge + GitHub Mirrors)</h3>
         <ul>
-          <li><strong>SourceForge Project Hub:</strong> <a href="https://sourceforge.net/p/ombre/">sourceforge.net/p/ombre</a></li>
-          <li><strong>Ombre v2.0.0 Core Code (SourceForge):</strong> <a href="https://sourceforge.net/p/ombre/code/">sourceforge.net/p/ombre/code</a></li>
-          <li><strong>Block Explorer &mdash; <code>ombblocks</code> (SourceForge):</strong> <a href="https://sourceforge.net/p/ombre/explorer/">sourceforge.net/p/ombre/explorer</a></li>
-          <li><strong>CPU Miner &mdash; <code>ombre-xmrig</code> (SourceForge):</strong> <a href="https://sourceforge.net/p/ombre/xmrig/">sourceforge.net/p/ombre/xmrig</a></li>
-          <li><strong>Decentralized Pool &mdash; <code>ombre-p2pool</code> (SourceForge):</strong> <a href="https://sourceforge.net/p/ombre/p2pool/">sourceforge.net/p/ombre/p2pool</a></li>
-          <li><strong>Web Wallet &mdash; <code>web-wallet</code> (SourceForge):</strong> <a href="https://sourceforge.net/p/ombre/web-wallet/">sourceforge.net/p/ombre/web-wallet</a></li>
-          <li><strong>P2P Atomic Swaps &mdash; <code>exchange</code> (SourceForge):</strong> <a href="https://sourceforge.net/p/ombre/exchange/">sourceforge.net/p/ombre/exchange</a></li>
-          <li><strong>Android Wallet &mdash; <code>android-wallet</code> (SourceForge):</strong> <a href="https://sourceforge.net/p/ombre/android-wallet/">sourceforge.net/p/ombre/android-wallet</a></li>
-          <li><strong>Legacy 1.x Releases (Old GitHub):</strong> <a href="https://github.com/ombre-project/ombre/releases">github.com/ombre-project/ombre/releases</a></li>
+          <li><strong>Core (<code>ombre</code>, Phoenix v2.0.0):</strong> <a href="https://sourceforge.net/p/ombre/code/">SourceForge</a> | <a href="https://github.com/ombre-project/ombre">GitHub</a> | <a href="https://sourceforge.net/projects/ombre/files/2.0.0-p1/"><code>2.0.0-p1</code> Files</a></li>
+          <li><strong>Legacy 1.x &amp; Docker Bundle (Archived):</strong> <a href="https://github.com/ombre-project/ombre-legacy">github.com/ombre-project/ombre-legacy</a></li>
+          <li><strong>Web Wallet (<code>web-wallet</code>):</strong> <a href="https://sourceforge.net/p/ombre/web-wallet/">SourceForge</a> | <a href="https://github.com/ombre-project/web-wallet">GitHub</a></li>
+          <li><strong>Desktop Wallet (<code>desktop-wallet</code>):</strong> <a href="https://sourceforge.net/p/ombre/desktop-wallet/">SourceForge</a> | <a href="https://github.com/ombre-project/desktop-wallet">GitHub</a></li>
+          <li><strong>Android Wallet (<code>android-wallet</code>):</strong> <a href="https://sourceforge.net/p/ombre/android-wallet/">SourceForge</a> | <a href="https://github.com/ombre-project/android-wallet">GitHub</a></li>
+          <li><strong>Explorer (<code>explorer</code>):</strong> <a href="https://sourceforge.net/p/ombre/explorer/">SourceForge</a> | <a href="https://github.com/ombre-project/explorer">GitHub</a></li>
+          <li><strong>Miner (<code>xmrig</code>):</strong> <a href="https://sourceforge.net/p/ombre/xmrig/">SourceForge</a> | <a href="https://github.com/ombre-project/xmrig">GitHub</a></li>
+          <li><strong>Pool (<code>p2pool</code>):</strong> <a href="https://sourceforge.net/p/ombre/p2pool/">SourceForge</a> | <a href="https://github.com/ombre-project/p2pool">GitHub</a></li>
+          <li><strong>Atomic Swap Exchange (<code>exchange</code>):</strong> <a href="https://sourceforge.net/p/ombre/exchange/">SourceForge</a></li>
           <li><strong>Website Source Only (GitHub Pages):</strong> <a href="https://github.com/ombrecoin/ombrecoin.github.io">github.com/ombrecoin/ombrecoin.github.io</a></li>
         </ul>
       </article>

@@ -67,16 +67,17 @@ Anyone can participate in mining Ombre at any time across decades and centuries.
 
 ## Project Repositories & External Links
 
-* **Ombre Core Source Code (SourceForge):** [https://sourceforge.net/p/ombre/code/](https://sourceforge.net/p/ombre/code/) (`git clone https://git.code.sf.net/p/ombre/code ombre`)
-* **Block Explorer — `ombblocks` (SourceForge, Phase 4.1–4.2 Complete):** [https://sourceforge.net/p/ombre/explorer/](https://sourceforge.net/p/ombre/explorer/) (`git clone https://git.code.sf.net/p/ombre/explorer explorer`)
-* **CPU Miner — `ombre-xmrig` (SourceForge, Phase 4.3 Complete, 0% Donation):** [https://sourceforge.net/p/ombre/xmrig/](https://sourceforge.net/p/ombre/xmrig/) (`git clone https://git.code.sf.net/p/ombre/xmrig ombre-xmrig`)
-* **Decentralized Pool — `ombre-p2pool` (SourceForge, Phase 4.4 Complete, 0% Fee):** [https://sourceforge.net/p/ombre/p2pool/](https://sourceforge.net/p/ombre/p2pool/) (`git clone https://git.code.sf.net/p/ombre/p2pool ombre-p2pool` — clone without `--recursive`)
-* **Web Wallet — `web-wallet` (SourceForge, Commit 4.8 Verified — In Development / Unaudited):** [https://sourceforge.net/p/ombre/web-wallet/](https://sourceforge.net/p/ombre/web-wallet/) (`git clone https://git.code.sf.net/p/ombre/web-wallet web-wallet` — non-custodial browser WASM wallet, no COOP/COEP, watch-only, proofs, encrypted backups)
-* **Ombre Exchange — `exchange` (SourceForge, Commit 1 Verified — Cannot Swap Yet / Unaudited):** [https://sourceforge.net/p/ombre/exchange/](https://sourceforge.net/p/ombre/exchange/) (`git clone https://git.code.sf.net/p/ombre/exchange exchange` — local P2P atomic swaps, 3-Clause BSD, Rust `crates/swap-keys` + Arbitrum One v1 protocol spec)
-* **Android Wallet — `android-wallet` (SourceForge, Commit 1 Underway — Unaudited):** [https://sourceforge.net/p/ombre/android-wallet/](https://sourceforge.net/p/ombre/android-wallet/) (`git clone https://git.code.sf.net/p/ombre/android-wallet android-wallet` — native Kotlin/Compose M3 wallet, zero Google Play Services, F-Droid reproducible APK target)
-* **Desktop Wallet — `desktop-wallet` (In Development / Unaudited):** Tracked alongside Web Wallet and Android Wallet under [https://sourceforge.net/p/ombre/](https://sourceforge.net/p/ombre/)
-* **Ombre SourceForge Project Hub:** [https://sourceforge.net/p/ombre/](https://sourceforge.net/p/ombre/)
-* **Legacy Ombre 1.x GitHub Releases (offline 1.5 reserve signing):** [https://github.com/ombre-project/ombre/releases](https://github.com/ombre-project/ombre/releases)
+All active repositories (except `exchange`, on SourceForge for now) are dual-pushed to both **SourceForge** and **`https://github.com/ombre-project/`**. Mainnet and public testnet are not live yet, and all components are active development builds that have not yet undergone an external third-party security audit.
+
+* **Core (`ombre`, Phoenix v2.0.0 — Commit `3.19` / `35b07dc75`):** [SourceForge](https://sourceforge.net/p/ombre/code/) | [GitHub (`ombre-project/ombre`)](https://github.com/ombre-project/ombre) | [`2.0.0-p1` Pre-Release Files](https://sourceforge.net/projects/ombre/files/2.0.0-p1/)
+* **Legacy Core 1.x & Docker Bundle (Archived, Read-Only):** [GitHub (`ombre-project/ombre-legacy`)](https://github.com/ombre-project/ombre-legacy) ([Releases](https://github.com/ombre-project/ombre-legacy/releases))
+* **Desktop Wallet (`desktop-wallet` — `v0.1.2` / `ed8093fb3`, 3-Clause BSD):** [SourceForge](https://sourceforge.net/p/ombre/desktop-wallet/) | [GitHub](https://github.com/ombre-project/desktop-wallet)
+* **Web Wallet (`web-wallet` — Commit `4.9` / `e9c1b8f3`):** [SourceForge](https://sourceforge.net/p/ombre/web-wallet/) | [GitHub](https://github.com/ombre-project/web-wallet)
+* **Android Wallet (`android-wallet` — Commit `2` / `c9c368a`, 3-Clause BSD):** [SourceForge](https://sourceforge.net/p/ombre/android-wallet/) | [GitHub](https://github.com/ombre-project/android-wallet)
+* **Blockchain Explorer (`explorer` / `ombblocks` — `f800da45`):** [SourceForge](https://sourceforge.net/p/ombre/explorer/) | [GitHub](https://github.com/ombre-project/explorer)
+* **CPU Miner (`xmrig` / `ombre-xmrig` — `2c97d81f`, 0% Donation):** [SourceForge](https://sourceforge.net/p/ombre/xmrig/) | [GitHub](https://github.com/ombre-project/xmrig)
+* **Decentralized Pool (`p2pool` / `ombre-p2pool` — `c5e74806`, 0% Fee):** [SourceForge](https://sourceforge.net/p/ombre/p2pool/) | [GitHub](https://github.com/ombre-project/p2pool)
+* **Atomic Swap Exchange (`exchange` — Commit `3` / `5e52862d`, Cannot Swap Yet):** [SourceForge](https://sourceforge.net/p/ombre/exchange/)
 * **Official Website Repository (this repo, GitHub Pages only):** [https://github.com/ombrecoin/ombrecoin.github.io](https://github.com/ombrecoin/ombrecoin.github.io)
 * **Main Community Telegram Group:** [Join Telegram Chat](https://t.me/joinchat/GS1FBBHCq6u-LdMIUoCjOw) *(community-owned; not owned by the developer)*
 * **BitcoinTalk Community Thread:** [https://bitcointalk.org/index.php?topic=3063727.340](https://bitcointalk.org/index.php?topic=3063727.340)
@@ -92,14 +93,14 @@ Written in **pure HTML, one CSS file, and one vanilla JavaScript file** with zer
 .
 ├── index.html                 # Overview (est. 2018), community & history, v2.0.0 specs, emission preview & links
 ├── why-monero.html            # Base-tech selection (PQ, Bitcoin forks, Zcash, PoS, privacy & Monero v0.18.5.5)
-├── devlog.html                # Development Journey (through Dec 24, 2026: Core 3.17, Web Wallet 4.8, Exchange & Android Wallet)
+├── devlog.html                # Development Journey (through Dec 25, 2026: Core 3.19, Desktop v0.1.2, Web 4.9, Android 2 & Exchange 3)
 ├── migration.html             # Full migration guide: eligibility, Docker install, offline signing, Telegram DM, Block 1 & claiming
 ├── docs.html                  # Specs, centuries emission + Sheets formula, static build, atomic swaps, AI verify
 ├── tools.html                 # Other Tools hub: Web/Desktop/Android wallets, Ombre Exchange, Explorer, Miner & P2Pool
 ├── explorer.html              # Onion Block Explorer (ombblocks) build, CLI options, reverse proxy & Tor guide
 ├── miner.html                 # Dedicated CPU Miner (ombre-xmrig 6.27.0-ombre.1, 0% donation) build & tuning guide
 ├── p2pool.html                # Decentralized Pool (ombre-p2pool v4.18.1-ombre.1) build, sidechains & stack guide
-├── roadmap.html               # Phases 1–6 plan, Dec 24, 2026 tracks (Core 3.17, Web 4.8, Exchange, Android, Desktop) & repos
+├── roadmap.html               # Phases 1–6 plan, Dec 25, 2026 tracks (Core 3.19, Desktop v0.1.2, Web 4.9, Android 2, Exchange 3) & mirrors
 ├── style.css                  # Full-width layout, light/dark mode, zero-JS Other Tools dropdown, charts & code blocks
 ├── app.js                     # Theme toggle, mobile nav, dropdown outside-click/Esc close, code line numbers & copy
 ├── favicon.ico                # Multi-size Ombre favicon (16/32/48px)

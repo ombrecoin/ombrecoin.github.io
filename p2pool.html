@@ -68,7 +68,7 @@
   </header>
 
   <main id="main-content" class="container">
-    <p><span class="badge badge-done">Phase 4.4 Complete</span> <span class="muted">Version: <code>v4.18.1-ombre.1</code> &bull; License: GPL-3.0 &bull; Repository: <a href="https://sourceforge.net/p/ombre/p2pool/">sourceforge.net/p/ombre/p2pool</a></span></p>
+    <p><span class="badge badge-done">Adapted &amp; Mirrored &bull; c5e74806</span> <span class="muted">Version: <code>v4.18.1-ombre.1</code> &bull; Repo: <code>p2pool</code> (formerly <code>ombre-p2pool</code>) &bull; License: GPL-3.0 &bull; Mirrors: <a href="https://sourceforge.net/p/ombre/p2pool/">SourceForge</a> | <a href="https://github.com/ombre-project/p2pool">GitHub</a></span></p>
     <h1>Decentralized Mining Pool (<code>ombre-p2pool</code>)</h1>
     <p class="lead">
       <code>ombre-p2pool</code> is a peer-to-peer, non-custodial mining pool forked from <code>SChernykh/p2pool</code> tag <code>v4.18.1</code> (commit <code>abc833598</code>, the Monero <code>v0.18.x</code> line). Miners share rewards proportionally via PPLNS payouts written <strong>directly into each mined block&rsquo;s coinbase transaction</strong>&mdash;with <strong>0% pool fee</strong>, zero pool operator custody, and no minimum withdrawal threshold.
@@ -150,7 +150,7 @@
     <pre data-lang="bash"><code># 1. Install Debian/Ubuntu build packages
 sudo apt update &amp;&amp; sudo apt install -y   build-essential cmake libuv1-dev libzmq3-dev libcurl4-openssl-dev
 
-# 2. Clone WITHOUT --recursive from SourceForge
+# 2. Clone WITHOUT --recursive from SourceForge (or GitHub mirror: https://github.com/ombre-project/p2pool)
 git clone https://git.code.sf.net/p/ombre/p2pool ombre-p2pool
 cd ombre-p2pool
 
@@ -183,13 +183,30 @@ make -C build -j4
     <h3>Step 2: Start <code>ombre-p2pool</code></h3>
     <p>Always supply a <strong>primary</strong> Ombre address (<code>2...</code> on mainnet; never a subaddress unless paired with <code>--subaddress</code>). On testnet/stagenet, pass <code>--rpc-port</code> and <code>--zmq-port</code> explicitly:</p>
     <pre data-lang="bash"><code># Mainnet (default sidechain, full mode — requires ~2 GB RAM for RandomX dataset)
-./build/ombre-p2pool   --host 127.0.0.1   --rpc-port 19744   --zmq-port 19746   --wallet &lt;YOUR_PRIMARY_2..._OMBRE_ADDRESS&gt;   --addpeers &lt;PEER_IP:19750&gt;
+./build/ombre-p2pool \
+  --host 127.0.0.1 \
+  --rpc-port 19744 \
+  --zmq-port 19746 \
+  --wallet &lt;YOUR_PRIMARY_2..._OMBRE_ADDRESS&gt; \
+  --addpeers &lt;PEER_IP:19750&gt;
 
 # Mainnet --mini sidechain in --light-mode (low RAM: ~256 MiB, delegates PoW checks)
-./build/ombre-p2pool   --mini   --light-mode   --host 127.0.0.1   --rpc-port 19744   --zmq-port 19746   --wallet &lt;YOUR_PRIMARY_2..._OMBRE_ADDRESS&gt;   --addpeers &lt;PEER_IP:19751&gt;
+./build/ombre-p2pool \
+  --mini \
+  --light-mode \
+  --host 127.0.0.1 \
+  --rpc-port 19744 \
+  --zmq-port 19746 \
+  --wallet &lt;YOUR_PRIMARY_2..._OMBRE_ADDRESS&gt; \
+  --addpeers &lt;PEER_IP:19751&gt;
 
 # Testnet example (explicit RPC 29744 &amp; ZMQ 29746 ports)
-./build/ombre-p2pool   --host 127.0.0.1   --rpc-port 29744   --zmq-port 29746   --wallet &lt;YOUR_TESTNET_PRIMARY_ADDRESS&gt;   --addpeers &lt;TESTNET_PEER_IP:19750&gt;</code></pre>
+./build/ombre-p2pool \
+  --host 127.0.0.1 \
+  --rpc-port 29744 \
+  --zmq-port 29746 \
+  --wallet &lt;YOUR_TESTNET_PRIMARY_ADDRESS&gt; \
+  --addpeers &lt;TESTNET_PEER_IP:19750&gt;</code></pre>
 
     <h3>Step 3: Point <code>ombre-xmrig</code> at Your Local P2Pool Stratum Port</h3>
     <pre data-lang="bash"><code>./ombre-xmrig -o 127.0.0.1:3333 -a rx/ombre -u worker1</code></pre>
@@ -257,7 +274,11 @@ make -C build -j4
     </p>
     <pre data-lang="bash"><code>python3.15 tests/ombre/run-tests.py selftest
 python3.15 tests/ombre/run-tests.py --ombre /path/to/ombre chain
-python3.15 tests/ombre/run-tests.py   --ombre /path/to/ombre   --miner /path/to/ombre-xmrig/build/ombre-xmrig   --explorer /path/to/explorer/build/ombblocks   checks
+python3.15 tests/ombre/run-tests.py \
+  --ombre /path/to/ombre \
+  --miner /path/to/ombre-xmrig/build/ombre-xmrig \
+  --explorer /path/to/explorer/build/ombblocks \
+  checks
 python3.15 tests/ombre/run-tests.py unit</code></pre>
   </main>
 

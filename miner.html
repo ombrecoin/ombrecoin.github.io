@@ -68,7 +68,7 @@
   </header>
 
   <main id="main-content" class="container">
-    <p><span class="badge badge-done">Phase 4.3 Complete</span> <span class="muted">Version: <code>6.27.0-ombre.1</code> &bull; License: GPL-3.0 &bull; Repository: <a href="https://sourceforge.net/p/ombre/xmrig/">sourceforge.net/p/ombre/xmrig</a></span></p>
+    <p><span class="badge badge-done">Adapted &amp; Mirrored &bull; 2c97d81f</span> <span class="muted">Version: <code>6.27.0-ombre.1</code> &bull; Repo: <code>xmrig</code> (formerly <code>ombre-xmrig</code>) &bull; License: GPL-3.0 &bull; Mirrors: <a href="https://sourceforge.net/p/ombre/xmrig/">SourceForge</a> | <a href="https://github.com/ombre-project/xmrig">GitHub</a></span></p>
     <h1>Dedicated CPU Miner (<code>ombre-xmrig</code>)</h1>
     <p class="lead">
       <code>ombre-xmrig</code> is a clean, stripped-down CPU miner forked from <code>xmrig/xmrig</code> <code>v6.27.0</code> (commit <code>be97bc8f8</code>) built exclusively for Ombre&rsquo;s <code>rx/ombre</code> Proof-of-Work (<code>&quot;OmbreRX1&quot;</code> Argon2 salt). It has <strong>0% developer donation</strong>, removes all non-Ombre algorithms and GPU backends, and mines directly against <a href="p2pool.html"><code>ombre-p2pool</code></a>, Stratum pools, or your own local <code>ombred</code> node.
@@ -110,7 +110,7 @@
     <pre data-lang="bash"><code># 1. Install build dependencies
 sudo apt update &amp;&amp; sudo apt install -y   build-essential cmake libuv1-dev libssl-dev libhwloc-dev
 
-# 2. Clone and compile from SourceForge
+# 2. Clone from SourceForge (or GitHub mirror: https://github.com/ombre-project/xmrig) and compile
 git clone https://git.code.sf.net/p/ombre/xmrig ombre-xmrig
 cd ombre-xmrig
 cmake -S . -B build
@@ -128,16 +128,28 @@ make -C build -j4
     <p>
       When mining against your local <a href="p2pool.html"><code>ombre-p2pool</code></a> instance on Stratum port <code>3333</code>, your payout address is set on <code>ombre-p2pool</code> itself, so <code>-u</code> can be any worker label (for example, <code>worker1</code>):
     </p>
-    <pre data-lang="bash"><code>./build/ombre-xmrig   -o 127.0.0.1:3333   -a rx/ombre   -u worker1</code></pre>
+    <pre data-lang="bash"><code>./build/ombre-xmrig \
+  -o 127.0.0.1:3333 \
+  -a rx/ombre \
+  -u worker1</code></pre>
 
     <h3>Mode B: Solo Mining Directly Against Local <code>ombred</code></h3>
     <p>
       Mine directly against your own synced <code>ombred</code> daemon (always use a <strong>primary mainnet address starting with <code>2...</code></strong>, not a subaddress):
     </p>
-    <pre data-lang="bash"><code>./build/ombre-xmrig   --daemon   -o 127.0.0.1:19744   -a rx/ombre   -u &lt;YOUR_PRIMARY_2..._OMBRE_ADDRESS&gt;</code></pre>
+    <pre data-lang="bash"><code>./build/ombre-xmrig \
+  --daemon \
+  -o 127.0.0.1:19744 \
+  -a rx/ombre \
+  -u &lt;YOUR_PRIMARY_2..._OMBRE_ADDRESS&gt;</code></pre>
 
     <h3>Mode C: Low-RAM Machine (Explicit RandomX Light Mode &mdash; ~256 MiB RAM)</h3>
-    <pre data-lang="bash"><code>./build/ombre-xmrig   -o 127.0.0.1:3333   -a rx/ombre   -u low-ram-box   --randomx-mode=light   -t 2</code></pre>
+    <pre data-lang="bash"><code>./build/ombre-xmrig \
+  -o 127.0.0.1:3333 \
+  -a rx/ombre \
+  -u low-ram-box \
+  --randomx-mode=light \
+  -t 2</code></pre>
 
     <h3>Mode D: Using a Persistent <code>config.json</code> File</h3>
     <p>Save a clean <code>config.json</code> next to <code>ombre-xmrig</code> and run <code>./build/ombre-xmrig -c config.json</code>:</p>
