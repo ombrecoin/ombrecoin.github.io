@@ -69,7 +69,7 @@
 
   <main id="main-content" class="container">
     <section class="hero">
-      <p><span class="badge badge-active">Development Status (Dec 25, 2026): Pre-Mainnet &mdash; Core 3.19 (2.0.0-p1), Desktop v0.1.2, Web 4.9, Android 2 &amp; Exchange 3</span></p>
+      <p><span class="badge badge-active">Development Status (Dec 26, 2026): Pre-Mainnet &mdash; Core v2.0.0-p2 (Commit 3.21), Desktop v0.1.2, Web 4.9, Android 2 &amp; Exchange 3</span></p>
       <h1>Ombre &ldquo;Phoenix&rdquo; v2.0.0</h1>
       <p class="lead">
         Originally created in <strong>2018</strong> (over eight years of continuous history&mdash;not a brand-new coin), Ombre is a fast, minimalist, privacy-focused Proof-of-Work cryptocurrency rebuilt cleanly on <strong>Monero v0.18.5.5</strong> (forked from <code>v0.18.5.4</code> &ldquo;Fluorine Fermi&rdquo; with all <code>v0.18.5.5</code> updates applied). <strong>Ombre has no development fund anymore (0% dev fee)</strong>, excludes <strong>all legacy 1.x development-fund addresses</strong> from the new blockchain, uses domain-separated <strong>RandomX v1 (<code>&quot;OmbreRX1&quot;</code>)</strong>, supports Monero-compatible decentralized atomic swaps, and protects eligible legacy 1.5 holders through a deterministic, auditable <strong>block 1 claims transaction</strong>.
@@ -115,13 +115,13 @@
     </p>
     <div class="grid">
       <article class="card">
-        <p><span class="badge badge-done">Commit 3.19 (35b07dc75)</span> <span class="badge badge-next">Pre-Mainnet</span></p>
+        <p><span class="badge badge-done">v2.0.0-p2 (Commit 3.21 &bull; 269170c2d)</span> <span class="badge badge-next">Pre-Mainnet</span></p>
         <h3>Core Node &amp; CLI (<code>ombre</code>)</h3>
-        <p>Built on Monero <code>v0.18.5.4</code> + <code>v0.18.5.5</code> + 16 upstream/Ombre fixes (clean signal shutdown, URI/proof/key hardening). Pre-release <code>2.0.0-p1</code> binaries published for Linux (<code>x86_64</code>/<code>arm64</code>), Windows (<code>x86_64</code>), and macOS (<code>arm64</code>).</p>
+        <p>Built on Monero <code>v0.18.5.4</code> + <code>v0.18.5.5</code> + 21 later fixes (Core commits <code>3.17</code>&ndash;<code>3.21</code>: wallet <code>.keys</code> guard, 2-of-3 multisig, clock-back mempool/clean <code>SIGTERM</code>, Windows UTF-8 manifest). Pre-release <code>v2.0.0-p2</code> binaries published for Linux (<code>x86_64</code>/<code>arm64</code>), Windows (<code>x86_64</code>), and macOS (<code>arm64</code>).</p>
         <div class="btn-row">
-          <a class="btn" href="https://sourceforge.net/projects/ombre/files/2.0.0-p1/">2.0.0-p1 Downloads</a>
+          <a class="btn btn-primary" href="https://sourceforge.net/projects/ombre/files/ombre/2.0.0-p2/">v2.0.0-p2 Downloads</a>
+          <a class="btn" href="https://github.com/ombre-project/ombre/releases/tag/v2.0.0-p2">GitHub Release</a>
           <a class="btn" href="https://sourceforge.net/p/ombre/code/">SourceForge</a>
-          <a class="btn" href="https://github.com/ombre-project/ombre">GitHub</a>
         </div>
       </article>
       <article class="card">
@@ -137,7 +137,7 @@
       <article class="card">
         <p><span class="badge badge-active">Commit 4.9 (e9c1b8f3) &bull; Unaudited</span></p>
         <h3>Web Wallet (<code>web-wallet</code>)</h3>
-        <p>Client-side WebAssembly wallet in a Web Worker (no COOP/COEP required) supporting key restoration, watch-only wallets, offline key-image signing, payment/spend/reserve proofs, and message signing (Commit <code>4.10</code> queued for Core <code>3.19</code>/<code>3.20</code>).</p>
+        <p>Client-side WebAssembly wallet in a Web Worker (no COOP/COEP required) supporting key restoration, watch-only wallets, offline key-image signing, payment/spend/reserve proofs, and message signing (Commit <code>4.10</code> queued to sync with Core <code>v2.0.0-p2</code> / <code>3.21</code>).</p>
         <div class="btn-row">
           <a class="btn" href="tools.html#browser-wallet">Details</a>
           <a class="btn" href="https://sourceforge.net/p/ombre/web-wallet/">SourceForge</a>
@@ -218,7 +218,7 @@
           </tr>
           <tr>
             <th scope="row">Core Baseline</th>
-            <td>Monero <code>v0.18.5.4</code> + <code>v0.18.5.5</code> + 16 additional fixes through <strong>Commit <code>3.19</code></strong> (<code>35b07dc75</code>), <a href="migration.html#launch-secret">Block 1 launch secret</a> (<code>3.15</code>), and clean <a href="https://sourceforge.net/projects/ombre/files/2.0.0-p1/"><code>2.0.0-p1</code> pre-release binaries</a> (Linux <code>x86_64</code>/<code>arm64</code>, Windows <code>x86_64</code>, macOS <code>arm64</code>)</td>
+            <td>Monero <code>v0.18.5.4</code> + <code>v0.18.5.5</code> + 21 later fixes through <strong><code>v2.0.0-p2</code></strong> (Core commits <code>3.17</code>&ndash;<code>3.21</code>, <code>269170c2d</code>, 2026-12-26), <a href="migration.html#launch-secret">Block 1 launch secret</a> (<code>3.15</code>), and multi-platform pre-release binaries on <a href="https://sourceforge.net/projects/ombre/files/ombre/2.0.0-p2/">SourceForge</a> &amp; <a href="https://github.com/ombre-project/ombre/releases/tag/v2.0.0-p2">GitHub Releases</a></td>
           </tr>
           <tr>
             <th scope="row">Ticker &amp; Precision</th>
@@ -270,7 +270,7 @@
       <article class="card">
         <h3>Official Repositories (SourceForge + GitHub Mirrors)</h3>
         <ul>
-          <li><strong>Core (<code>ombre</code>, Phoenix v2.0.0):</strong> <a href="https://sourceforge.net/p/ombre/code/">SourceForge</a> | <a href="https://github.com/ombre-project/ombre">GitHub</a> | <a href="https://sourceforge.net/projects/ombre/files/2.0.0-p1/"><code>2.0.0-p1</code> Files</a></li>
+          <li><strong>Core (<code>ombre</code>, Phoenix v2.0.0):</strong> <a href="https://sourceforge.net/p/ombre/code/">SourceForge</a> | <a href="https://github.com/ombre-project/ombre">GitHub</a> | <a href="https://sourceforge.net/projects/ombre/files/ombre/2.0.0-p2/"><code>v2.0.0-p2</code> Files</a> | <a href="https://sourceforge.net/projects/ombre/files/ombre/">All Core Releases</a> | <a href="https://github.com/ombre-project/ombre/releases/tag/v2.0.0-p2">GitHub Release</a></li>
           <li><strong>Legacy 1.x &amp; Docker Bundle (Archived):</strong> <a href="https://github.com/ombre-project/ombre-legacy">github.com/ombre-project/ombre-legacy</a></li>
           <li><strong>Web Wallet (<code>web-wallet</code>):</strong> <a href="https://sourceforge.net/p/ombre/web-wallet/">SourceForge</a> | <a href="https://github.com/ombre-project/web-wallet">GitHub</a></li>
           <li><strong>Desktop Wallet (<code>desktop-wallet</code>):</strong> <a href="https://sourceforge.net/p/ombre/desktop-wallet/">SourceForge</a> | <a href="https://github.com/ombre-project/desktop-wallet">GitHub</a></li>

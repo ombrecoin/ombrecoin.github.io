@@ -101,8 +101,8 @@
           </tr>
           <tr>
             <th scope="row">Phase 4</th>
-            <td><span class="badge badge-active">In Progress (Dec 25, 2026)</span></td>
-            <td>Core advanced to <strong>Commit <code>3.19</code></strong> (<code>35b07dc75</code>) with clean <code>2.0.0-p1</code> multi-platform pre-release binaries; <a href="tools.html#desktop-wallet"><strong>Desktop Wallet (<code>v0.1.2</code>, 3-Clause BSD)</strong></a>, <a href="tools.html#browser-wallet"><strong>Web Wallet (<code>4.9</code>)</strong></a>, <a href="tools.html#android-wallet"><strong>Android Wallet (Commit 2)</strong></a>, and <a href="tools.html#exchange"><strong>Ombre Exchange (Commit 3)</strong></a> are actively advancing alongside mirrored <a href="explorer.html"><strong>Explorer</strong></a>, <a href="miner.html"><strong>XMRig</strong></a>, and <a href="p2pool.html"><strong>P2Pool</strong></a> (all pre-mainnet &amp; unaudited).</td>
+            <td><span class="badge badge-active">In Progress (Dec 26, 2026)</span></td>
+            <td>Core tagged <strong><code>v2.0.0-p2</code></strong> (Commit <code>3.21</code>, <code>269170c2d</code>) with reorganized SourceForge release folders and multi-platform pre-release binaries; <a href="tools.html#desktop-wallet"><strong>Desktop Wallet (<code>v0.1.2</code>, 3-Clause BSD)</strong></a>, <a href="tools.html#browser-wallet"><strong>Web Wallet (<code>4.9</code>)</strong></a>, <a href="tools.html#android-wallet"><strong>Android Wallet (Commit 2)</strong></a>, and <a href="tools.html#exchange"><strong>Ombre Exchange (Commit 3)</strong></a> are actively advancing alongside mirrored <a href="explorer.html"><strong>Explorer</strong></a>, <a href="miner.html"><strong>XMRig</strong></a>, and <a href="p2pool.html"><strong>P2Pool</strong></a> (all pre-mainnet &amp; unaudited).</td>
           </tr>
           <tr>
             <th scope="row">Phase 5</th>
@@ -118,7 +118,7 @@
       </table>
     </div>
 
-    <h2 id="phase-4-breakdown">Ecosystem Workstreams &amp; Milestone Breakdown (December 25, 2026)</h2>
+    <h2 id="phase-4-breakdown">Ecosystem Workstreams &amp; Milestone Breakdown (December 26, 2026)</h2>
     <p class="muted">
       Mainnet (year-2100 launch placeholder, no seed nodes) and public testnet are <strong>not live yet</strong>. Software is in active development and has <strong>not yet undergone an external third-party security audit</strong>; <code>desktop-wallet</code>, <code>android-wallet</code>, and <code>exchange</code> do not yet hold or move real mainnet funds.
     </p>
@@ -135,9 +135,9 @@
         <tbody>
           <tr>
             <th scope="row">Ombre Core (<a href="https://sourceforge.net/p/ombre/code/">SF</a> | <a href="https://github.com/ombre-project/ombre">GH</a>)</th>
-            <td><code>3.19</code> (<code>35b07dc75</code>) &bull; <code>2.0.0-p1</code></td>
-            <td>Monero <code>v0.18.5.4</code> + <code>v0.18.5.5</code> + 16 fixes, HF v16, <code>&quot;OmbreRX1&quot;</code>, 3-Clause BSD</td>
-            <td><span class="badge badge-done">3.19 Verified (Pre-Mainnet)</span> Graceful shutdown surviving repeated <code>SIGTERM</code>/<code>SIGINT</code>, URI fixes (<code>#11167</code>, <code>#10883</code>), reserve-proof unconfirmed-spend exclusion (<code>#11213</code>), spend-proof error sanitization (<code>#11465</code>), strict key/address validation, and <code>utils/ombre/legacy.py</code>. Clean <a href="https://sourceforge.net/projects/ombre/files/2.0.0-p1/"><code>2.0.0-p1</code> binaries</a> for Linux (<code>x86_64</code>/<code>arm64</code>), Windows (<code>x86_64</code>), macOS (<code>arm64</code>).</td>
+            <td><code>v2.0.0-p2</code> (Commits <code>3.17</code>&ndash;<code>3.21</code> &bull; <code>269170c2d</code>)</td>
+            <td>Monero <code>v0.18.5.4</code> + <code>v0.18.5.5</code> + 21 later fixes, HF v16, <code>&quot;OmbreRX1&quot;</code>, 3-Clause BSD</td>
+            <td><span class="badge badge-done">v2.0.0-p2 Tagged (2026-12-26 &bull; Pre-Mainnet)</span> Wallet <code>.keys</code> pre-write spend-key guard &amp; pool-tx fix, 2-of-3 multi-round multisig fix, backward-clock mempool stats/eviction fix &amp; clean <code>SIGTERM</code> exit (<code>0</code>), Windows UTF-8 <code>activeCodePage</code> manifest, and accurate <code>v2.0.0-p2</code> <code>--version</code> reporting. Downloads: <a href="https://sourceforge.net/projects/ombre/files/ombre/2.0.0-p2/">SourceForge <code>v2.0.0-p2</code></a> | <a href="https://github.com/ombre-project/ombre/releases/tag/v2.0.0-p2">GitHub Release</a> | <a href="https://sourceforge.net/projects/ombre/files/ombre/">All Core Releases</a>.</td>
           </tr>
           <tr>
             <th scope="row">Desktop Wallet (<a href="tools.html#desktop-wallet"><code>desktop-wallet</code></a>)</th>
@@ -149,7 +149,7 @@
             <th scope="row">Web Wallet (<a href="tools.html#browser-wallet"><code>web-wallet</code></a>)</th>
             <td>Commit <code>4.9</code> (<code>e9c1b8f3</code>)</td>
             <td>Client-side WASM in Web Worker (no COOP/COEP or <code>SharedArrayBuffer</code>)</td>
-            <td><span class="badge badge-active">4.9 Verified &bull; Active Dev / Unaudited</span> Key restoration, watch-only wallets, offline key-image signing, payment/spend/reserve proofs, and message signing. Dual-hosted on <a href="https://sourceforge.net/p/ombre/web-wallet/">SF</a> &amp; <a href="https://github.com/ombre-project/web-wallet">GH</a>. Commit <code>4.10</code> queued to sync with Core <code>3.19</code>/<code>3.20</code>.</td>
+            <td><span class="badge badge-active">4.9 Verified &bull; Active Dev / Unaudited</span> Key restoration, watch-only wallets, offline key-image signing, payment/spend/reserve proofs, and message signing. Dual-hosted on <a href="https://sourceforge.net/p/ombre/web-wallet/">SF</a> &amp; <a href="https://github.com/ombre-project/web-wallet">GH</a>. Commit <code>4.10</code> queued to sync with Core <code>v2.0.0-p2</code> (<code>3.21</code>).</td>
           </tr>
           <tr>
             <th scope="row">Android Wallet (<a href="tools.html#android-wallet"><code>android-wallet</code></a>)</th>
@@ -185,7 +185,7 @@
             <th scope="row">Static Web Portal (<code>ombre.cash</code>)</th>
             <td>Ongoing</td>
             <td>Pure HTML / CSS / vanilla JS</td>
-            <td><span class="badge badge-active">Active</span> Zero frameworks, zero CDNs, zero trackers; updated through Dec 25, 2026 milestones &amp; dual-mirror links.</td>
+            <td><span class="badge badge-active">Active</span> Zero frameworks, zero CDNs, zero trackers; updated through Dec 26, 2026 (<code>v2.0.0-p2</code> &amp; reorganized SourceForge folders).</td>
           </tr>
         </tbody>
       </table>
@@ -193,28 +193,79 @@
 
     <h2 id="whats-next">What&rsquo;s Next (Active Development Tracks)</h2>
     <ol>
-      <li><strong>Web Wallet Commit <code>4.10</code>:</strong> Sync <code>web-wallet</code> with Core <code>3.19</code>/<code>3.20</code> fixes ahead of public testnet testing.</li>
+      <li><strong>Web Wallet Commit <code>4.10</code>:</strong> Sync <code>web-wallet</code> with Core <code>v2.0.0-p2</code> (<code>3.21</code>) fixes ahead of public testnet testing.</li>
       <li><strong>Android Wallet Commit <code>3</code> (<code>android-wallet</code>):</strong> Implement the thin C++ JNI bridge over Ombre&rsquo;s <code>wallet2_api</code> &rarr; arm64 NDK reproducible builds (16 KB ELF page alignment) &rarr; full wallet features, QR, proofs, and reproducible F-Droid / SourceForge / Obtainium APKs.</li>
       <li><strong>Atomic Swap Exchange Commit <code>4</code> (<code>exchange</code>):</strong> Real-node integration testing against Anvil + regtest <code>ombred</code> &rarr; Arbitrum Sepolia &harr; Ombre testnet rehearsals &rarr; Arbitrum One v1 (followed post-v1 by <strong>Ethereum mainnet</strong> and <strong>Base</strong>).</li>
       <li><strong>Desktop Wallet Continuation (<code>desktop-wallet</code>):</strong> Build out online node sync, signing, and full wallet features on top of the verified <code>v0.1.2</code> <code>--offline</code> single-binary foundation.</li>
       <li><strong>Phase 5 &mdash; Public Testnet &amp; Legacy Claims Audit Window:</strong> Open public testnet operation, offline Docker reserve-proof submissions from eligible pre-2026 Telegram members (using <a href="https://github.com/ombre-project/ombre-legacy"><code>ombre-project/ombre-legacy</code></a>), and public auditing of the frozen claims manifest ahead of Stagenet rehearsal and Phase 6 Mainnet launch.</li>
     </ol>
 
-    <h2 id="downloads">Downloads &amp; Checksum Verification</h2>
-    <div class="callout">
-      <p><strong>Pre-Release Downloads (Not Mainnet Yet):</strong> Multi-platform pre-release binaries (<code>2.0.0-p1</code>) for Linux (<code>x86_64</code>, <code>arm64</code>), Windows (<code>x86_64</code>), and macOS (<code>arm64</code>) are published cleanly on <a href="https://sourceforge.net/projects/ombre/files/2.0.0-p1/">SourceForge Files (<code>2.0.0-p1</code>)</a> (the earlier false-positive antivirus banner has been resolved by SourceForge Support). Eligible pre-2026 legacy 1.5 holders can download the <a href="migration.html#snapshot">October 2026 blockchain snapshot</a> and legacy 1.5.x binaries / Docker bundle from the archived <a href="https://github.com/ombre-project/ombre-legacy/releases"><code>ombre-project/ombre-legacy</code> releases</a>, or build <code>v2.0.0</code> from source using the <a href="docs.html#static-linux-build">Static Linux Release Build Guide</a>. Mainnet binaries will be published in Phase 6.</p>
+    <h2 id="downloads">Downloads &amp; Checksum Verification (Pre-Release <code>v2.0.0-p2</code>)</h2>
+    <div class="callout callout-warn">
+      <p><strong>Pre-Release Only &mdash; No Public Mainnet or Public Testnet Yet:</strong> <strong>Ombre &ldquo;Phoenix&rdquo; <code>v2.0.0-p2</code></strong> (tagged <strong>2026-12-26</strong>, commit <code>269170c2d95d37cd902178a710117ec1559ea88c</code>) is an unaudited development pre-release for local testing and verification. Mainnet uses a year-2100 launch placeholder with no seed nodes; public testnet is planned for Phase 5. SourceForge release folders are now organized per repository under <code>/files/ombre/</code>.</p>
     </div>
 
-    <pre data-lang="bash"><code># Verify signed release manifests when binaries are published
-gpg --verify SHA256SUMS.asc SHA256SUMS
-sha256sum -c --ignore-missing SHA256SUMS</code></pre>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="https://sourceforge.net/projects/ombre/files/ombre/2.0.0-p2/">SourceForge <code>v2.0.0-p2</code> Folder</a>
+      <a class="btn" href="https://sourceforge.net/projects/ombre/files/latest/download">OS-Routed Latest Download (SourceForge)</a>
+      <a class="btn" href="https://github.com/ombre-project/ombre/releases/tag/v2.0.0-p2">GitHub Release Mirror (<code>v2.0.0-p2</code>)</a>
+      <a class="btn" href="https://sourceforge.net/projects/ombre/files/ombre/">All Core Releases (SourceForge)</a>
+    </div>
+
+    <h3>Exact <code>v2.0.0-p2</code> Release Archives</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Platform</th>
+            <th scope="col">Archive Filename</th>
+            <th scope="col">Build &amp; Compatibility Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Linux <code>x86_64</code></th>
+            <td><code>ombre-linux-x86_64-v2.0.0-p2.tar.xz</code></td>
+            <td>100% static <code>musl</code> build (portable across modern &amp; older <code>x86_64</code> Linux distros, kernel 4.9+).</td>
+          </tr>
+          <tr>
+            <th scope="row">Linux <code>ARM64</code></th>
+            <td><code>ombre-linux-arm64-v2.0.0-p2.tar.xz</code></td>
+            <td>100% static <code>musl</code> build for 64-bit ARM Linux systems.</td>
+          </tr>
+          <tr>
+            <th scope="row">Windows <code>x86_64</code></th>
+            <td><code>ombre-windows-x86_64-v2.0.0-p2.zip</code></td>
+            <td>Static MinGW-w64 build with embedded UTF-8 <code>activeCodePage</code> manifest (Unicode/non-ASCII paths require Windows 10 1903+).</td>
+          </tr>
+          <tr>
+            <th scope="row">macOS Apple Silicon (<code>arm64</code>)</th>
+            <td><code>ombre-macos-arm64-v2.0.0-p2.tar.xz</code></td>
+            <td>Apple Silicon (<code>arm64</code>) build with static <code>libunbound</code> / OpenSSL 3.</td>
+          </tr>
+          <tr>
+            <th scope="row">Checksums &amp; Signatures</th>
+            <td><code>SHA256SUMS</code> (and <code>SHA256SUMS.asc</code> if GPG-signed)</td>
+            <td>Published inside <a href="https://sourceforge.net/projects/ombre/files/ombre/2.0.0-p2/"><code>/files/ombre/2.0.0-p2/</code></a> and on <a href="https://github.com/ombre-project/ombre/releases/tag/v2.0.0-p2">GitHub Releases</a>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="muted">
+      Eligible pre-2026 legacy 1.5 holders can download the <a href="migration.html#snapshot">October 2026 blockchain snapshot</a> and legacy 1.5.x binaries / Docker bundle from the archived <a href="https://github.com/ombre-project/ombre-legacy/releases"><code>ombre-project/ombre-legacy</code> releases</a>, or build <code>v2.0.0</code> from source using the <a href="docs.html#static-linux-build">Static Linux Release Build Guide</a>.
+    </p>
+
+    <pre data-lang="bash"><code># Verify downloaded v2.0.0-p2 archive checksums (and GPG signature when SHA256SUMS.asc is published)
+sha256sum -c --ignore-missing SHA256SUMS
+gpg --verify SHA256SUMS.asc SHA256SUMS</code></pre>
 
     <h2>Repositories, Community &amp; Trackers</h2>
     <div class="grid">
       <article class="card">
         <h3>Official Repositories (SourceForge + GitHub Mirrors)</h3>
         <ul>
-          <li><strong>Core (<code>ombre</code>, Phoenix v2.0.0):</strong> <a href="https://sourceforge.net/p/ombre/code/">SourceForge</a> | <a href="https://github.com/ombre-project/ombre">GitHub</a> | <a href="https://sourceforge.net/projects/ombre/files/2.0.0-p1/"><code>2.0.0-p1</code> Files</a></li>
+          <li><strong>Core (<code>ombre</code>, Phoenix v2.0.0):</strong> <a href="https://sourceforge.net/p/ombre/code/">SourceForge</a> | <a href="https://github.com/ombre-project/ombre">GitHub</a> | <a href="https://sourceforge.net/projects/ombre/files/ombre/2.0.0-p2/"><code>v2.0.0-p2</code> Files</a> | <a href="https://sourceforge.net/projects/ombre/files/ombre/">All Core Releases</a> | <a href="https://github.com/ombre-project/ombre/releases/tag/v2.0.0-p2">GitHub Release</a></li>
           <li><strong>Legacy 1.x &amp; Docker Bundle (Archived):</strong> <a href="https://github.com/ombre-project/ombre-legacy">github.com/ombre-project/ombre-legacy</a></li>
           <li><strong>Web Wallet (<code>web-wallet</code>):</strong> <a href="https://sourceforge.net/p/ombre/web-wallet/">SourceForge</a> | <a href="https://github.com/ombre-project/web-wallet">GitHub</a></li>
           <li><strong>Desktop Wallet (<code>desktop-wallet</code>):</strong> <a href="https://sourceforge.net/p/ombre/desktop-wallet/">SourceForge</a> | <a href="https://github.com/ombre-project/desktop-wallet">GitHub</a></li>

@@ -107,7 +107,7 @@
           </tr>
           <tr>
             <th scope="row">Core Baseline &amp; Status</th>
-            <td>Rebuilt on Monero <code>v0.18.5.4</code> + <code>v0.18.5.5</code> + 16 additional upstream/Ombre fixes through <strong>Commit <code>3.19</code></strong> (<code>35b07dc75</code>: clean shutdown under repeated <code>SIGTERM</code>/<code>SIGINT</code>, URI fixes <code>#11167</code>/<code>#10883</code>, reserve-proof unconfirmed-spend exclusion <code>#11213</code>, spend-proof sanitization <code>#11465</code>, strict key/address validation) and <a href="#block1-launch-secret">Block 1 launch-secret protection</a> (<code>3.15</code> / <code>65555e9f2</code>). Pre-release <code>2.0.0-p1</code> binaries on <a href="https://sourceforge.net/projects/ombre/files/2.0.0-p1/">SourceForge Files</a>. <strong>Pre-mainnet &amp; unaudited</strong> (year-2100 mainnet placeholder with no seed nodes; public testnet in Phase 5).</td>
+            <td>Tagged <strong><code>v2.0.0-p2</code></strong> (2026-12-26, commit <code>269170c2d95d37cd902178a710117ec1559ea88c</code>): Monero <code>v0.18.5.4</code> + <code>v0.18.5.5</code> + 21 later fixes (Core commits <code>3.17</code>&ndash;<code>3.21</code>: wallet <code>.keys</code> pre-write spend-key guard &amp; pool-tx fix, 2-of-3 multisig, clock-back mempool/clean <code>SIGTERM</code> exit, Windows UTF-8 <code>activeCodePage</code> manifest, accurate <code>v2.0.0-p2</code> <code>--version</code>) plus <a href="#block1-launch-secret">Block 1 launch-secret protection</a> (<code>3.15</code> / <code>65555e9f2</code>). Pre-release binaries: <a href="https://sourceforge.net/projects/ombre/files/ombre/2.0.0-p2/">SourceForge <code>v2.0.0-p2</code></a> | <a href="https://github.com/ombre-project/ombre/releases/tag/v2.0.0-p2">GitHub Release</a> | <a href="https://sourceforge.net/projects/ombre/files/ombre/">All Core Releases</a>. <strong>Pre-mainnet &amp; unaudited</strong> (year-2100 mainnet placeholder with no seed nodes; public testnet in Phase 5).</td>
           </tr>
           <tr>
             <th scope="row">Ticker &amp; Atomic Units</th>
@@ -796,7 +796,7 @@ OMBRE_RANDOMX_FULL_MEM=1 ./ombred \
           <tr id="web-wallet-lib">
             <th scope="row"><code>web-wallet</code> (Browser WASM Wallet)</th>
             <td>Commit <code>4.9</code> (<code>e9c1b8f3</code>)</td>
-            <td><span class="badge badge-active">4.9 &bull; Active Dev / Unaudited</span> Client-side WASM in Web Worker (no COOP/COEP or <code>SharedArrayBuffer</code>), key restoration, watch-only wallets, offline key-image signing, payment/spend/reserve proofs, message signing, QR &amp; encrypted backups (<code>unpack_backup.py</code>). Commit <code>4.10</code> queued for Core <code>3.19</code>/<code>3.20</code>.</td>
+            <td><span class="badge badge-active">4.9 &bull; Active Dev / Unaudited</span> Client-side WASM in Web Worker (no COOP/COEP or <code>SharedArrayBuffer</code>), key restoration, watch-only wallets, offline key-image signing, payment/spend/reserve proofs, message signing, QR &amp; encrypted backups (<code>unpack_backup.py</code>). Commit <code>4.10</code> queued to sync with Core <code>v2.0.0-p2</code> (<code>3.21</code>).</td>
             <td><a href="tools.html#browser-wallet">Details</a> &bull; <a href="https://sourceforge.net/p/ombre/web-wallet/">SF</a> | <a href="https://github.com/ombre-project/web-wallet">GH</a></td>
           </tr>
           <tr id="android-wallet-ref">
@@ -847,7 +847,7 @@ OMBRE_RANDOMX_FULL_MEM=1 ./ombred \
         <ul>
           <li><strong>Static self-hosting:</strong> Runs WebAssembly inside a browser Web Worker with <strong>no COOP/COEP headers or <code>SharedArrayBuffer</code> required</strong>.</li>
           <li><strong>Capabilities:</strong> Key restoration, watch-only wallets, offline key-image signing, payment/spend/reserve proofs, message signing, custom nodes, multi-account, QR display/reader, and encrypted backups (<code>unpack_backup.py</code>).</li>
-          <li><strong>Next:</strong> Commit <code>4.10</code> queued to sync with Core <code>3.19</code>/<code>3.20</code>. Pre-mainnet and unaudited.</li>
+          <li><strong>Next:</strong> Commit <code>4.10</code> queued to sync with Core <code>v2.0.0-p2</code> (<code>3.21</code>). Pre-mainnet and unaudited.</li>
         </ul>
       </article>
       <article class="card">
@@ -930,7 +930,7 @@ OMBRE_RANDOMX_FULL_MEM=1 ./ombred \
       All active repositories (except <code>exchange</code>, currently on SourceForge only) are dual-pushed to both SourceForge and <code>https://github.com/ombre-project/</code>.
     </p>
     <ul>
-      <li><strong>Ombre SourceForge Project Hub &amp; Pre-Release Files:</strong> <a href="https://sourceforge.net/p/ombre/">sourceforge.net/p/ombre/</a> | <a href="https://sourceforge.net/projects/ombre/files/2.0.0-p1/"><code>2.0.0-p1</code> Pre-Release Binaries</a></li>
+      <li><strong>Ombre SourceForge Project Hub &amp; Core Releases:</strong> <a href="https://sourceforge.net/p/ombre/">sourceforge.net/p/ombre/</a> | <a href="https://sourceforge.net/projects/ombre/files/ombre/2.0.0-p2/"><code>v2.0.0-p2</code> Pre-Release Binaries</a> | <a href="https://sourceforge.net/projects/ombre/files/ombre/">All Core Releases</a> | <a href="https://sourceforge.net/projects/ombre/files/latest/download">OS-Routed Latest Download</a> | <a href="https://github.com/ombre-project/ombre/releases/tag/v2.0.0-p2">GitHub Release Mirror</a></li>
       <li><strong>Ombre Core (<code>ombre</code>, Phoenix v2.0.0):</strong> <a href="https://sourceforge.net/p/ombre/code/">SourceForge</a> | <a href="https://github.com/ombre-project/ombre">GitHub (<code>ombre-project/ombre</code>)</a> (<code>git clone https://git.code.sf.net/p/ombre/code ombre</code>)</li>
       <li><strong>Legacy Core 1.x &amp; Docker Bundle (Archived, Read-Only):</strong> <a href="https://github.com/ombre-project/ombre-legacy">github.com/ombre-project/ombre-legacy</a> (<a href="https://github.com/ombre-project/ombre-legacy/releases">Releases</a>)</li>
       <li><strong>Desktop Wallet (<code>desktop-wallet</code>):</strong> <a href="https://sourceforge.net/p/ombre/desktop-wallet/">SourceForge</a> | <a href="https://github.com/ombre-project/desktop-wallet">GitHub</a></li>
