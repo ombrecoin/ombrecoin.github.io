@@ -77,6 +77,23 @@
       <p><strong>Full History, Nothing Hidden:</strong> Created in <strong>2018</strong> (over eight years ago), Ombre is not a new coin. Its story did not begin with Phase 1 of Phoenix <code>v2.0.0</code>&mdash;it spans more than eight years of real difficulties preserved openly in our <a href="https://t.me/joinchat/GS1FBBHCq6u-LdMIUoCjOw">Telegram group</a>. Because that group stays strictly on-topic (only Ombre, never comparing other coins, never unrelated chatter), anyone or their AI tool can review the entire history effortlessly. Code can be forked or audited in a day; the long-term members who stayed through the hard years are what make Ombre irreplaceable.</p>
     </div>
 
+    <article id="v2-0-0-p3-testnet" class="devlog-entry">
+      <div class="entry-meta">
+        <span class="badge badge-active">2027-01-01 &bull; Pre-Release v2.0.0-p3 &amp; TestNet Launch</span>
+        <span>Commit <code>35b41fcef</code> &bull; TestNet Launching 2027-01-03 10:00:00 UTC &bull; Legacy Toolkit v2 Live</span>
+      </div>
+      <h2>Ombre &ldquo;Phoenix&rdquo; <code>v2.0.0-p3</code> Ready for TestNet Launch (Jan 3, 2027) &amp; Offline Legacy Migration Live</h2>
+      <p>
+        <strong>Ombre &ldquo;Phoenix&rdquo; <code>v2.0.0-p3</code></strong> (Commit <code>35b41fcef</code>) is live in the <a href="https://sourceforge.net/projects/ombre/files/ombre/2.0.0-p3/">SourceForge <code>2.0.0-p3</code> folder</a> (<em>Linux binaries are available now; Windows and macOS builds, plus a GitHub Release mirror, will be added shortly</em>). This release is ready both for <strong>offline MainNet address generation</strong> by legacy 1.x holders and for the <strong>Public TestNet launch on January 3, 2027 at 10:00:00 UTC</strong>. MainNet remains pre-launch, and all software is still in active development and unaudited.
+      </p>
+      <ul>
+        <li><strong>TestNet mining behavior:</strong> Miners can start <code>ombred --testnet --start-mining &lt;YOUR_TESTNET_ADDRESS&gt;</code> ahead of launch; the miner automatically waits for Block 1 (the claims block) and begins mining at Block 2. Pools report <code>Block not accepted</code> until Block 1 arrives and then proceed automatically. See <a href="docs.html#testnet-quickstart">TestNet Quickstart</a>.</li>
+        <li><strong>Legacy Docker Toolkit <code>v1.5.0.2</code> (<code>ombre-toolkit:v2</code>) live:</strong> Published on <a href="https://sourceforge.net/projects/ombre/files/ombre/1.5.1-docker-legacy/docker_ombre_toolkit_v2.tar.gz/download">SourceForge</a> and <a href="https://github.com/ombre-project/ombre-legacy/releases/tag/v1.5.0.2">GitHub</a> (<code>62738948</code> bytes, SHA-256 <code>1953a40d9d1a9778e8983e98e61cdc67513b9d9afd35b4e87ba562e37cef64d7</code>, Image ID <code>8d4b66713726</code>). Replaces <code>v1</code>, which was missing <code>libboost-locale1.65.1</code>.</li>
+        <li><strong>Canonical uncompressed <code>data.mdb</code> snapshot live:</strong> Hosted on <a href="https://mega.nz/folder/QJtFwRBT#-nPC3PPI5QLtgGTxcw8xgw">Mega.nz</a> and <a href="https://drive.google.com/drive/folders/1Rb0-iNCyWXrKk5Ld3WdAy11goIKC_z4C?usp=sharing">Google Drive</a> (<code>18110193664</code> bytes, SHA-256 <code>733439c9f0a3c14429eb948dc648f5c5d46c8d8340495d143ea775f51f0c38ff</code>, height <code>3079572/3079572</code>, block <code>3079571</code> hash <code>ddc2e138272b6df30252d0919a2e3f36f08607467bb60a10c96009e4052087e2</code>). Follow the complete offline Step 0&ndash;7 walkthrough and transparent verification rules in <a href="migration.html">Legacy Migration</a>.</li>
+        <li><strong>Ecosystem tools advancing in parallel:</strong> Desktop Wallet (<code>v0.1.2</code>), Web Wallet (Commit <code>4.9</code>), Android Wallet (Commit <code>2</code>), and Peer-to-Peer Exchange (Commit <code>3</code>) remain in active development alongside mirrored Explorer, XMRig, and P2Pool repositories.</li>
+      </ul>
+    </article>
+
     <article id="v2-0-0-p2" class="devlog-entry">
       <div class="entry-meta">
         <span class="badge badge-done">2026-12-26 &bull; Pre-Release v2.0.0-p2</span>
@@ -215,7 +232,7 @@
         We also finalized a reproducible, self-contained <strong>Bootlin <code>musl</code> static release pipeline</strong> that compiles all 14 <code>x86_64</code> binaries with zero <code>PT_INTERP</code> dynamic-loader dependencies (peaking near <code>6 GB</code> RAM at <code>JOBS=4</code>), enabling a single release archive to run across roughly a decade of Linux distributions with kernel 4.9+. See the complete guide, multi-century emission chart, and interactive Google Sheets formula in <a href="docs.html#emission">Documentation</a>.
       </p>
       <p>
-        In parallel, we published the mid-October 2026 legacy 1.5 blockchain snapshot at block height <code>3,079,572</code> (SHA-256 <code>7a096793f5d0a6ff2d3da93b20f2e16e1e41dd7f96612d3b3aae568939c2fe01</code>), extracted the pre-2026 member list of the main Telegram group (closing eligibility to new joiners), and confirmed that <strong>no legacy development-fund addresses</strong> will be migrated and <strong>the project has no development fund anymore</strong>.
+        In parallel, we captured the legacy 1.5 blockchain snapshot at block height <code>3,079,572</code> (now published as the canonical uncompressed <code>data.mdb</code> with SHA-256 <code>733439c9f0a3c14429eb948dc648f5c5d46c8d8340495d143ea775f51f0c38ff</code> in <a href="migration.html#snapshot">Legacy Migration</a>), extracted the pre-2026 member list of the main Telegram group (closing eligibility to new joiners), and confirmed that <strong>no legacy development-fund addresses</strong> will be migrated and <strong>the project has no development fund anymore</strong>.
       </p>
     </article>
 

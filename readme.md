@@ -67,10 +67,10 @@ Anyone can participate in mining Ombre at any time across decades and centuries.
 
 ## Project Repositories & External Links
 
-All active repositories (except `exchange`, on SourceForge for now) are dual-pushed to both **SourceForge** and **`https://github.com/ombre-project/`**. Mainnet and public testnet are not live yet, and all components are active development builds that have not yet undergone an external third-party security audit.
+All active repositories (except `exchange`, on SourceForge for now) are dual-pushed to both **SourceForge** and **`https://github.com/ombre-project/`**. MainNet is not live yet (Public TestNet launches **January 3, 2027 at 10:00:00 UTC** on `v2.0.0-p3`), and all components are active development builds that have not yet undergone an external third-party security audit.
 
-* **Core (`ombre`, Phoenix `v2.0.0-p2` — 2026-12-26, Core commits `3.17`–`3.21`, `269170c2d`):** [SourceForge Code](https://sourceforge.net/p/ombre/code/) | [GitHub (`ombre-project/ombre`)](https://github.com/ombre-project/ombre) | [`v2.0.0-p2` SourceForge Files](https://sourceforge.net/projects/ombre/files/ombre/2.0.0-p2/) | [All Core Releases](https://sourceforge.net/projects/ombre/files/ombre/) | [OS-Routed Latest](https://sourceforge.net/projects/ombre/files/latest/download) | [GitHub Release](https://github.com/ombre-project/ombre/releases/tag/v2.0.0-p2)
-* **Legacy Core 1.x & Docker Bundle (Archived, Read-Only):** [GitHub (`ombre-project/ombre-legacy`)](https://github.com/ombre-project/ombre-legacy) ([Releases](https://github.com/ombre-project/ombre-legacy/releases))
+* **Core (`ombre`, Phoenix `v2.0.0-p3` — Commit `35b41fcef`, TestNet 2027-01-03 10:00 UTC):** [SourceForge Code](https://sourceforge.net/p/ombre/code/) | [GitHub (`ombre-project/ombre`)](https://github.com/ombre-project/ombre) | [`v2.0.0-p3` SourceForge Folder](https://sourceforge.net/projects/ombre/files/ombre/2.0.0-p3/) *(Linux now; Windows/macOS & GitHub mirror shortly)* | [All Core Releases](https://sourceforge.net/projects/ombre/files/ombre/)
+* **Legacy Core 1.x & `ombre-toolkit:v2` (`v1.5.0.2`, Archived):** [SourceForge Download](https://sourceforge.net/projects/ombre/files/ombre/1.5.1-docker-legacy/docker_ombre_toolkit_v2.tar.gz/download) | [GitHub `v1.5.0.2`](https://github.com/ombre-project/ombre-legacy/releases/tag/v1.5.0.2) | [Archived Repo](https://github.com/ombre-project/ombre-legacy)
 * **Desktop Wallet (`desktop-wallet` — `v0.1.2` / `ed8093fb3`, 3-Clause BSD):** [SourceForge](https://sourceforge.net/p/ombre/desktop-wallet/) | [GitHub](https://github.com/ombre-project/desktop-wallet)
 * **Web Wallet (`web-wallet` — Commit `4.9` / `e9c1b8f3`):** [SourceForge](https://sourceforge.net/p/ombre/web-wallet/) | [GitHub](https://github.com/ombre-project/web-wallet)
 * **Android Wallet (`android-wallet` — Commit `2` / `c9c368a`, 3-Clause BSD):** [SourceForge](https://sourceforge.net/p/ombre/android-wallet/) | [GitHub](https://github.com/ombre-project/android-wallet)
@@ -93,14 +93,14 @@ Written in **pure HTML, one CSS file, and one vanilla JavaScript file** with zer
 .
 ├── index.html                 # Overview (est. 2018), community & history, v2.0.0 specs, emission preview & links
 ├── why-monero.html            # Base-tech selection (PQ, Bitcoin forks, Zcash, PoS, privacy & Monero v0.18.5.5)
-├── devlog.html                # Development Journey (through Dec 26, 2026: Core v2.0.0-p2, Desktop v0.1.2, Web 4.9, Android 2 & Exchange 3)
-├── migration.html             # Full migration guide: eligibility, Docker install, offline signing, Telegram DM, Block 1 & claiming
+├── devlog.html                # Development Journey (through Jan 1, 2027: v2.0.0-p3, TestNet Jan 3, Legacy Toolkit v2 & ecosystem)
+├── migration.html             # Offline v2 address + ombre-toolkit:v2 reserve-proof guide, canonical data.mdb & verification rules
 ├── docs.html                  # Specs, centuries emission + Sheets formula, static build, atomic swaps, AI verify
 ├── tools.html                 # Other Tools hub: Web/Desktop/Android wallets, Ombre Exchange, Explorer, Miner & P2Pool
 ├── explorer.html              # Onion Block Explorer (ombblocks) build, CLI options, reverse proxy & Tor guide
 ├── miner.html                 # Dedicated CPU Miner (ombre-xmrig 6.27.0-ombre.1, 0% donation) build & tuning guide
 ├── p2pool.html                # Decentralized Pool (ombre-p2pool v4.18.1-ombre.1) build, sidechains & stack guide
-├── roadmap.html               # Phases 1–6 plan, Dec 26, 2026 tracks (Core v2.0.0-p2 downloads, Desktop v0.1.2, Web 4.9, Android 2, Exchange 3)
+├── roadmap.html               # Phases 1–6 plan, TestNet Jan 3, 2027, v2.0.0-p3 folder, legacy toolkit v2 & ecosystem tracks
 ├── style.css                  # Full-width layout, light/dark mode, zero-JS Other Tools dropdown, charts & code blocks
 ├── app.js                     # Theme toggle, mobile nav, dropdown outside-click/Esc close, code line numbers & copy
 ├── favicon.ico                # Multi-size Ombre favicon (16/32/48px)

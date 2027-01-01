@@ -70,7 +70,7 @@
   <main id="main-content" class="container">
     <h1>Other Tools, Wallets &amp; P2P Exchange</h1>
     <p class="lead">
-      Ombre &ldquo;Phoenix&rdquo; <code>v2.0.0</code> ships with standalone, open-source companion repositories dual-hosted on SourceForge and <code>github.com/ombre-project</code> (except <code>exchange</code>, on SourceForge for now). <strong>Mainnet and public testnet are not live yet, the software has not yet undergone an external third-party security audit, and <code>desktop-wallet</code>, <code>android-wallet</code>, and <code>exchange</code> do not yet hold or move real mainnet funds.</strong>
+      Ombre &ldquo;Phoenix&rdquo; <code>v2.0.0</code> ships with standalone, open-source companion repositories dual-hosted on SourceForge and <code>github.com/ombre-project</code> (except <code>exchange</code>, on SourceForge for now). <strong>MainNet has not launched yet (Public TestNet launches January 3, 2027 at 10:00:00 UTC on <code>v2.0.0-p3</code>), the software has not yet undergone an external third-party security audit, and <code>desktop-wallet</code>, <code>android-wallet</code>, and <code>exchange</code> do not yet hold or move real mainnet funds.</strong>
     </p>
 
     <div class="toc-bar">
@@ -84,7 +84,7 @@
       <a href="#core-scripts">7. Core Scripts</a>
     </div>
 
-    <h2 id="catalog">1. Companion Ecosystem Tool Catalog (As of December 26, 2026)</h2>
+    <h2 id="catalog">1. Companion Ecosystem Tool Catalog (As of January 1, 2027)</h2>
     <div class="grid">
       <article class="card">
         <p><span class="badge badge-active">v0.1.2 (ed8093fb3) &bull; Active Dev / Unaudited</span></p>
@@ -103,7 +103,7 @@
         <p><span class="badge badge-active">Commit 4.9 (e9c1b8f3) &bull; Active Dev / Unaudited</span></p>
         <h3>Web Wallet (<code>web-wallet</code>)</h3>
         <p>
-          Client-side WebAssembly wallet running in a Web Worker (no COOP/COEP required) supporting key restoration, watch-only wallets, offline key-image signing, payment/spend/reserve proofs, and message signing (Commit <code>4.10</code> queued to sync with Core <code>v2.0.0-p2</code> / <code>3.21</code>).
+          Client-side WebAssembly wallet running in a Web Worker (no COOP/COEP required) supporting key restoration, watch-only wallets, offline key-image signing, payment/spend/reserve proofs, and message signing (Commit <code>4.10</code> queued to sync with Core <code>v2.0.0-p3</code>).
         </p>
         <div class="btn-row">
           <a class="btn btn-primary" href="#browser-wallet">Details</a>
@@ -281,7 +281,7 @@
     <ul>
       <li><strong>Zero cross-origin isolation headaches:</strong> Non-custodial browser WebAssembly wallet running inside a Web Worker with <strong>no COOP/COEP headers or <code>SharedArrayBuffer</code> required</strong>, making it simple to self-host as static files.</li>
       <li><strong>Full wallet &amp; proof capabilities:</strong> Key restoration, watch-only wallets (address + view key), <strong>offline key-image signing</strong>, <strong>payment, spend, and reserve proofs</strong>, <strong>message signing</strong>, custom/own nodes, multiple accounts, transaction notes, QR display/camera reader, and verifiable encrypted backups (<code>unpack_backup.py</code>).</li>
-      <li><strong>Next:</strong> Commit <code>4.10</code> is queued to sync with Core <code>v2.0.0-p2</code> (<code>3.21</code>). Remains pre-mainnet and unaudited; use CLI wallets for high-value balances once mainnet launches.</li>
+      <li><strong>Next:</strong> Commit <code>4.10</code> is queued to sync with Core <code>v2.0.0-p3</code>. Remains pre-mainnet and unaudited; use CLI wallets for high-value balances once mainnet launches.</li>
     </ul>
 
     <h2 id="android-wallet">5. Ombre Android Wallet (<code>android-wallet</code> &mdash; Commit <code>2</code>)</h2>
